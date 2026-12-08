@@ -1,0 +1,1148 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 9
+Classes and Objects - part 2
+
+Arguments – Constructors – Scope –
+  Packages – Design
+
+
+
+                                 Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+   Unit 9: Classes and Objects (Part 2)
+
+
+
+9.1: Classes and Passing Arguments (continued)
+
+9.2: Instance Fields and Methods
+
+9.3: Constructors
+
+9.4: Classes, Variables, and Scope
+
+9.5: Packages and import Statements
+
+9.6: Introduction to Object Oriented Design
+
+
+
+
+
+                                                                                                                                          Unit 9 - 2
+===== PAGE 3 =====
+               Recap: The Rectangle Class
+
+❑A class is a blueprint; each object created from it is an instance with its own fields.
+❑Fields are private; accessors (getters) read them and mutators (setters) change them.
+❑A driver class with main (RectangleDemo) creates objects and tests the class.
+
+
+
+
+                        Rectangle                                                     Rectangle r = new Rectangle();
+                                                    r.setLength(10.0);
+ - length : double
+                                                    r.setWidth(5.0);
+ - width : double
+                                                     System.out.println(r.getArea());
+
+ + setLength(len : double) : void
+ + setWidth(w : double) : void
+                                                                    Output                           Part 2 builds on this class: more parameters,
+ + getLength() : double                                                                                                                        constructors, scope and packages.
+ + getWidth() : double                              50.0
+ + getArea() : double
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 36
+===== PAGE 4 =====
+               A Driver Program
+
+❑An application in Java is a collection of classes that
+   interact.                                                   RectangleDemo.java
+❑The class that starts the application must have a
+                                                                           has main: the driver
+  main method.
+❑This class can be used as a driver to test the
+                                                                                                                                  creates and tests
+   capabilities of other classes.
+❑In the Rectangle class example, notice that
+   there was no main method.                                  Rectangle.java
+
+                                                                      no main: the class being tested
+
+
+
+                                                                      Both files go in the same folder.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 37
+===== PAGE 5 =====
+               A Driver Program
+
+
+
+                                                                              public class Rectangle  public class RectangleDemo
+                                                                           {  {
+                                                                                 private double length;     public static void main(String[] args)
+                                                                                 private double width;
+      {
+        Rectangle r = new Rectangle();
+                                                                                 public void setWidth(double w)
+                                                                              {
+        r.setWidth(10);                                                                                   width = w;
+        r.setLength(10);                                                     }
+                                                                                 public void setLength(double len)
+        System.out.println("Width = " + r.getWidth());                      {
+        System.out.println("Length = " + r.getLength());                        length = len;
+        System.out.println("Area = " + r.getArea());                         }
+      }                                                                          public double getWidth()
+  }                                                                           {
+                                                                                    return width;
+                                                                              }
+Output                                After the two set calls:                           public double getLength()
+                                                                              {
+                                                    Rectangle                  return length;  Width = 10.0
+  Length = 10.0             r  address                                }                                                     length  10.0           public double getArea()
+  Area = 100.0                                                              {
+                                                     width   10.0
+                                                                                    return length * width;
+                                                                              }
+Rectangle.java and RectangleDemo.java go in the same folder.                           }
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 38
+===== PAGE 6 =====
+                Creating a Rectangle Object
+
+
+  Rectangle r = new Rectangle();
+
+                                                        Same drawing as Part 1: a reference variable is a
+                                                               box labelled address with an arrow to the object.
+❑new creates a Rectangle object in memory; its
+   fields start at 0.0.
+❑The r variable holds the address of the
+  Rectangle object.
+
+
+
+                          A Rectangle object
+
+    r  address                  length      0.0
+
+                             width       0.0
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 39
+===== PAGE 7 =====
+                 Calling the setLength Method
+
+
+  r.setLength(10.0);                                             A Rectangle object
+
+                                                     r  address            length     10.0
+
+                                                                       width       0.0  public void setLength(double len)
+  {
+     length = len;
+  }
+                                    ❑The r variable holds the address of the
+len receives 10.0, then length = len; stores it in the object.         Rectangle object.
+                                            ❑This is the state of the Rectangle
+                                                         object after the setLength method
+                                                         executes.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 40
+===== PAGE 8 =====
+                       Multiple Arguments
+
+❑Methods can have multiple parameters.
+❑The format for a multiple parameter method is:
+
+
+                                                                                          The call
+     AccessModifier ReturnType MethodName(ParamType ParamName,
+                                          ParamType ParamName,                                                                        box.set(10.0, 5.0);
+                                          etc)
+     {
+     }
+
+                                                                                          The method header
+
+                                                                             public void set(double boxLength,❑Parameters in methods are treated as local variables
+                                                                                              double boxWidth)
+   within the method.
+❑Example: examine the following MultipleArgs class     Arguments are copied into the parameters in order: first
+                                                                                                         to first, second to second.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 41
+===== PAGE 9 =====
+              Multiple Arguments: Rectangle.java
+
+
+
+  public class Rectangle                                         public double getWidth()
+  {                                                             {
+     private double length;                                         return width;
+     private double width;                                       }
+                                                                 public double getLength()
+     public void setWidth(double w)                              {
+     {                                                              return length;
+        width = w;                                              }
+     }                                                           public double getArea()
+     public void setLength(double len)                           {
+     {                                                              return length * width;
+        length = len;                                           }
+     }                                                           public void set(double boxLength, double boxWidth)
+                                                                {
+                                                                    length = boxLength;
+                                                                    width = boxWidth;
+                                                                }
+                                                             }
+
+
+
+
+New: the set method takes two parameters and sets both fields. The file continues in the right column.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 42
+===== PAGE 10 =====
+            Multiple Arguments: MultipleArgs.java
+
+
+import java.util.Scanner;  // Needed for the Scanner class              Output
+
+public class MultipleArgs
+{                                                           What is the box's length? 10
+   public static void main(String[] args)
+   {                                                         What is the box's width? 5
+      double boxLength,  // To hold the box's length                 The box's area is 50.0
+             boxWidth;   // To hold the box's width
+
+      // Create a Scanner object for keyboard input.
+      Scanner keyboard = new Scanner(System.in);
+                                                                                         Inside set, during the call:
+      // Create a Rectangle object.
+      Rectangle box = new Rectangle();
+      // Get the box's length.                              boxLength 10.0       copy from main
+      System.out.print("What is the box's length? ");
+      boxLength = keyboard.nextDouble();
+      // Get the box's width.                               boxWidth 5.0         copy from main
+      System.out.print("What is the box's width? ");
+      boxWidth = keyboard.nextDouble();
+
+      // Pass boxLength and boxWidth to the set method.           Rectangle.java (previous slide) and
+      box.set(boxLength, boxWidth);
+                                               MultipleArgs.java go in the same folder.
+      // Display the box's area.
+      System.out.println("The box's area is " + box.getArea());
+   }
+}
+
+
+
+
+
+                                                                                                                                                                   Unit 9 - 43
+===== PAGE 11 =====
+              Arguments Passed By Value
+
+❑In Java, all arguments to a method are passed               primitive
+  “by value”.                                                                                in main                                   in the method
+❑If the argument is a reference to an object, it is                                                   len 10.0            len 10.0
+   the reference that is passed to the method.
+                                                                            two separate copies of the value
+❑If the argument is a primitive, a copy of the
+  value is passed to the method.
+                                                                                   reference
+
+                                                                                                             in main
+
+                                                       r  address
+                                                                                                           Rectangle
+
+                                                                                             length    10.0
+  More precisely: for an object, a copy of the reference is passed. The
+                                                                                                             in the method                      width      5.0  method reaches the same object, but cannot change which object the
+   caller's variable refers to.
+                                                    rect  address
+                                                                                                                     one object
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 44
+===== PAGE 12 =====
+               Check: Passing Arguments
+
+
+                                                                      1. What does this code print?
+Rectangle r = new Rectangle();
+r.set(4.0, 2.5);
+r.setLength(6.0);
+System.out.println(r.getArea());
+
+
+                                                                      2. In r.set(4.0, 2.5), which parameter receives 2.5? Why?
+
+Hint: draw r and its object, and update the fields after each
+line.
+
+
+
+                                                                      3. If a method changes a double parameter, does the caller's
+                                                                variable change?
+
+
+
+
+
+                                                                                                                                                                   Unit 9 - 45
+===== PAGE 13 =====
+9.2: Instance Fields and Methods
+
+
+
+
+
+                                                                                                                       Unit 9 - 46
+===== PAGE 14 =====
+                Instance Fields and Methods
+
+❑Fields and methods that are declared as previously                                                                 // static (Unit 7):
+                                                                 // called on the class  shown are called instance fields and instance
+                                                                  double root = Math.sqrt(16.0);
+  methods.
+❑Objects created from a class each have their own       // instance: called on an object
+                                                                  double a = kitchen.getArea();
+  copy of instance fields.
+❑Instance methods are methods that are not
+  declared with a special keyword, static.
+❑Instance fields and instance methods require an
+   object to be created in order to be used.                   static         no object needed
+❑Examine the following Example:                                                                                       instance          needs an object
+
+
+                                                                                              kitchen is a Rectangle object (next slide).
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 47
+===== PAGE 15 =====
+        Instance Fields and Methods: RoomAreas.java
+
+
+
+  import java.util.Scanner;  // Needed for the Scanner class                 // Get and store the dimensions of the bedroom.
+                                                                              System.out.print("What is the bedroom's length? ");
+  public class RoomAreas                                                      number = keyboard.nextDouble();
+  {                                                                          bedroom.setLength(number);
+     public static void main(String[] args)                                   System.out.print("What is the bedroom's width? ");
+     {                                                                        number = keyboard.nextDouble();
+        double number;     // To hold numeric input                           bedroom.setWidth(number);
+        double totalArea;  // The total area of all rooms
+                                                                           // Calculate the total area of the rooms.
+        // Create a Scanner object for keyboard input.                        totalArea = kitchen.getArea() + bedroom.getArea();
+        Scanner keyboard = new Scanner(System.in);
+                                                                           // Display the total area of the rooms.
+        // Create two Rectangle objects.                                      System.out.println("The total area of the rooms is "
+        Rectangle kitchen = new Rectangle();                                                   + totalArea);
+        Rectangle bedroom = new Rectangle();                              }
+                                                                     }
+        // Get and store the dimensions of the kitchen.
+        System.out.print("What is the kitchen's length? ");          Output
+        number = keyboard.nextDouble();
+        kitchen.setLength(number);
+        System.out.print("What is the kitchen's width? ");            What is the kitchen's length? 7
+        number = keyboard.nextDouble();                             What is the kitchen's width? 5
+        kitchen.setWidth(number);                                                                 What is the bedroom's length? 10
+                                                                 What is the bedroom's width? 8
+continues in the right column; uses Rectangle.java from 9.1                   The total area of the rooms is 115.0
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 48
+===== PAGE 16 =====
+                Instance Fields and Methods
+
+❑Note that each room represented in this example can have different dimensions.
+
+
+
+  Rectangle kitchen = new Rectangle();
+  Rectangle bedroom = new Rectangle();
+
+
+
+                                         Rectangle object
+                                                                  The kitchen variable holds the address of a Rectangle  kitchen  address                                 length       7.0
+                                                                       Object.
+                                 width        5.0
+
+
+                                         Rectangle object
+                                                                  The bedroom variable holds the address of a Rectangle  bedroom  address                                 length      10.0
+                                                                       Object.
+                                 width        8.0
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 49
+===== PAGE 17 =====
+           Check: Instance Fields and Methods
+
+
+                                                                      1. What are the length and width of each object at the end?
+Rectangle a = new Rectangle();
+Rectangle b = new Rectangle();
+a.setLength(3.0);
+b.setLength(4.0);
+a.setWidth(2.0);
+b.setWidth(a.getWidth());
+                                                                      2. How many length fields exist in memory? Why?
+
+
+
+
+
+Hint: draw both objects with their own fields.
+                                                                      3. Why can't we write Rectangle.getArea()?
+
+
+
+
+
+                                                                                                                                                                   Unit 9 - 50
+===== PAGE 18 =====
+9.3: Constructors
+
+
+
+
+
+                                                                                                   Unit 9 - 51
+===== PAGE 19 =====
+               Why Constructors?
+
+
+
+        Without a constructor                                               With a constructor
+
+
+   Rectangle box = new Rectangle();                     Rectangle box = new Rectangle(5.0, 15.0);
+   box.setLength(5.0);
+   box.setWidth(15.0);
+
+
+  Three statements; forget one and that field stays 0.0.               The object is ready to use the moment it is created.
+
+
+
+❑A constructor runs automatically when new creates the object.
+❑It lets us give every object valid starting values in one step.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 52
+===== PAGE 20 =====
+                        Constructors
+
+❑Classes can have special methods called constructors. They are called when an object is
+   created.
+❑Constructors are used to perform operations at the time an object is created.
+❑Constructors typically initialize instance fields and perform other object initialization tasks.
+
+
+
+
+ new Rectangle(5.0, 15.0)
+
+
+
+   1                                   2                                   3
+
+ Memory is reserved for a new              The constructor runs: length = 5.0,           The object's address is returned (and
+  Rectangle object.                           width = 15.0.                               stored in a variable).
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 53
+===== PAGE 21 =====
+                        Constructors
+
+❑Constructors have a few special properties that set                                                                   public Rectangle(double len, double w)
+  them apart from normal methods.                          {
+   ➢Constructors have the same name as the class.                 length = len;
+                                                                      width = w;
+   ➢Constructors have no return type (not even void).             }
+   ➢Constructors may not return any values.
+   ➢Constructors are typically public.
+❑Example: examine the following
+  ConstructorDemo class and                            same name as the class
+
+                                                                                                                                            nothing before the name  RoomConstructor class                                                                       no return type                                                                                                                                           but public
+
+                                                                                               typically public
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 54
+===== PAGE 22 =====
+                 Constructors: Rectangle.java
+
+
+
+  public class Rectangle                                         public double getWidth()
+  {                                                             {
+     private double length;                                         return width;
+     private double width;                                       }
+                                                                 public double getLength()
+     // Constructor                                             {
+     public Rectangle(double len, double w)                         return length;
+     {                                                          }
+        length = len;                                            public double getArea()
+        width = w;                                              {
+     }                                                              return length * width;
+                                                                }
+     public void setWidth(double w)                              public void set(double boxLength, double boxWidth)
+     {                                                          {
+        width = w;                                                  length = boxLength;
+     }                                                              width = boxWidth;
+     public void setLength(double len)                           }
+     {                                                       }
+        length = len;
+     }
+
+
+
+
+New: the constructor (highlighted). The file continues in the right column.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 55
+===== PAGE 23 =====
+             Constructors: ConstructorDemo.java
+
+
+                                                                                                  Right after new:
+  public class ConstructorDemo
+  {
+     public static void main(String[] args)                                                             Rectangle
+     {
+                                                         box  address        Rectangle box = new Rectangle(5.0, 15.0);                                            length    5.0
+
+        System.out.println("The box's length is " + box.getLength());                           width    15.0
+        System.out.println("The box's width is " + box.getWidth());
+        System.out.println("The box's area is " + box.getArea());
+     }                                                                     The constructor set both fields before any other
+  }                                                                  method was called.
+
+
+
+
+Output
+
+
+ The box's length is 5.0                                        Rectangle.java (previous slide) and ConstructorDemo.java
+ The box's width is 15.0
+                                              go in the same folder. The box's area is 75.0
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 56
+===== PAGE 24 =====
+             Constructors: RoomConstructor.java
+
+
+
+  import java.util.Scanner;  // Needed for the Scanner class                 // Get and store the dimensions of the bedroom.
+                                                                              System.out.print("What is the bedroom's length? ");
+  public class RoomConstructor                                               roomLength = keyboard.nextDouble();
+  {                                                                          System.out.print("What is the bedroom's width? ");
+     public static void main(String[] args)                                   roomWidth = keyboard.nextDouble();
+     {                                                                       bedroom = new Rectangle(roomLength, roomWidth);
+        double roomLength, roomWidth, totalArea;
+                                                                           // Calculate the total area of the rooms.
+        // Declare Rectangle variables to reference                           totalArea = kitchen.getArea() + bedroom.getArea();
+        // objects for the kitchen and bedroom.
+        Rectangle kitchen, bedroom;                                         // Display the total area of the rooms.
+                                                                              System.out.println("The total area of the rooms is "
+        // Create a Scanner object for keyboard input.                                         + totalArea);
+        Scanner keyboard = new Scanner(System.in);                        }
+                                                                     }
+        // Get and store the dimensions of the kitchen.
+        System.out.print("What is the kitchen's length? ");          Output
+        roomLength = keyboard.nextDouble();
+        System.out.print("What is the kitchen's width? ");
+        roomWidth = keyboard.nextDouble();                          What is the kitchen's length? 7
+        kitchen = new Rectangle(roomLength, roomWidth);               What is the kitchen's width? 5
+                                                                 What is the bedroom's length? 10
+continues in the right column; uses Rectangle.java with the constructor           What is the bedroom's width? 8
+                                                                 The total area of the rooms is 115.0
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 57
+===== PAGE 25 =====
+               The Default Constructor
+
+❑When an object is created, its constructor is always called.                              0 · false · null
+❑If a constructor is not defined, Java provides a default constructor.
+   ➢It sets all of the class’ numeric fields to 0.
+   ➢It sets all of the class’ boolean fields to false.
+   ➢It sets all of the class’ reference variables to the special value null.
+❑The default constructor is a constructor with no parameters.
+❑Default constructors are used to initialize an object in a default configuration.
+❑The default constructor is only provided when you do not write ANY constructor.
+
+
+
+
+
+  More precisely: Java gives every field these default values before any constructor runs; the default constructor itself has an empty body.
+  See the next slides for what happens once you write a constructor.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 58
+===== PAGE 26 =====
+                    Constructors in UML
+
+❑In UML, the most common way constructors are defined is:
+
+
+                              Rectangle
+
+     - width : double
+
+     - length : double
+
+     + Rectangle(len : double, w : double)                    Notice there is no return type listed for constructors.
+
+     + setWidth(w : double) : void
+
+     + setLength(len : double) : void
+     + getWidth() : double                                 Compare: + getArea() : double ends with its
+                                                                                return type; the constructor does not.     + getLength() : double
+
+     + getArea() : double
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 59
+===== PAGE 27 =====
+                 Writing a No-Arg Constructor
+
+❑A constructor that does not accept arguments is known
+                                                            public Rectangle()
+  as a no-arg constructor.                                 {
+                                                               length = 1.0;❑The default constructor (provided by Java) is a no-
+  arg constructor.                                             width = 1.0;
+                                                           }
+❑We can write our own no-arg constructor
+
+
+
+  Careful: once a class has any constructor, Java no longer provides the default one. If Rectangle only has the two-parameter constructor, this
+   line fails:
+
+Compiler error
+
+
+  RectangleDemo.java:5: error: constructor Rectangle in class Rectangle cannot be applied to given types;
+        Rectangle r = new Rectangle();
+                      ^
+    required: double,double
+    found:    no arguments
+    reason: actual and formal argument lists differ in length
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 60
+===== PAGE 28 =====
+             The String Class Constructor
+
+❑One of the String class constructors accepts a string
+   literal as an argument.
+❑This string literal is used to initialize a String object.
+
+                                                                                                  address❑For instance:                                             name                      String                                                                                                "Michael Long"
+
+
+    String name = new String("Michael Long");
+                                                                                 Both lines give the same picture: a reference to a
+                                                                                         String object.
+❑This creates a new reference variable name that points
+   to a String object that represents the name “Michael
+  Long”
+❑Because they are used so often, Strings can be created
+   with a shorthand:
+
+    String name = "Michael Long";
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 61
+===== PAGE 29 =====
+       The BankAccount Example
+
+
+
+                              BankAccount
+
+- balance : double
+
+- accountNumber : String
+
++ BankAccount(startBalance : double, acNumber : String)
+
++ deposit(amount : double) : void
+
++ withdraw(amount : double) : void
+
++ getBankAccountInfo() : String
+
+
+ Practice: write this class in Java, then a driver program that creates an account and tests
+ each method.
+
+
+
+
+
+                                                                                                                                           Unit 9 - 62
+===== PAGE 30 =====
+                 Check: Constructors
+
+
+                                                                      1. What happens with Box b = new Box(); ? Why?
+public class Box
+{
+   private double side;
+
+   public Box(double s)
+   {
+      side = s;
+   }                                                                 2. Write a no-arg constructor that sets side to 1.0.
+   public double getSide()
+   {
+      return side;
+   }
+}
+
+
+                                                                      3. Write the constructor's entry in a UML diagram.
+
+
+
+
+
+                                                                                                                                                                   Unit 9 - 63
+===== PAGE 31 =====
+9.4: Classes, Variables, and Scope
+
+
+
+
+
+                                                                                                                          Unit 9 - 64
+===== PAGE 32 =====
+               Classes, Variables and Scope
+
+❑The list below shows the scope of a variable depending on where it is declared.
+
+
+
+                  Inside a method:                                     public class Scope
+                                                                     {
+  ✓ Visible only within that method.                                      private double length;   // instance field
+                                                                        private double width;    // instance field  ✓ Called a local variable.
+
+                                                                        public void setLength(double len)  // parameter
+                                                                        {
+                In a method parameter:                                        length = len;
+  ✓ Called a parameter variable.                                       }public double getArea()
+  ✓ Same as a local variable                                           {
+  ✓ Visible only within that method.                                         double area = length * width;  // local
+                                                                           return area;
+                                                                        }
+                                                                     }
+         Inside the class but not in a method:
+  ✓ Visible to all methods of the class.
+  ✓ Called an instance field.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 65
+===== PAGE 33 =====
+                     Shadowing
+
+❑A parameter variable is, in effect, a local variable.                                                                     public class Rectangle
+                                                                      {❑Within a method, variable names must be unique.                                                                         private double length;
+❑A method may have a local variable with the same
+                                                                        public void setLength(double length)
+                                                                          {  name as an instance field.
+                                                                            length = length;
+                                                                          }❑This is called shadowing.
+                                                                        public double getLength()
+❑The local variable will hide the value of the instance        {
+                                                                            return length;
+   field.                                                                }
+❑Shadowing is discouraged and local variable names     }
+   should not be the same as instance field names.
+
+                                                                                       r.setLength(10.0); then r.getLength() returns
+
+
+                                                                                                       Both names mean the parameter; the field is
+                                                              0.0                                                                                                          never set.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 66
+===== PAGE 34 =====
+             Check: Scope and Shadowing
+
+
+                                                                      1. What does c.getCount() return? Why?
+public class Counter
+{
+   private int count;
+
+   public void add(int amount)
+   {
+      int count = amount;
+                                                                      2. In add, which variable is a parameter, which is local, and   }
+                                                       which is a field?   public int getCount()
+   {
+      return count;
+   }
+}
+
+                                                                      3. Fix add so that the count goes up by amount.
+Assume: Counter c = new Counter();
+c.add(5);
+
+
+
+
+
+                                                                                                                                                                   Unit 9 - 67
+===== PAGE 35 =====
+9.5: Packages and import Statements
+
+
+
+
+
+                                                                                                                             Unit 9 - 68
+===== PAGE 36 =====
+            Packages and import Statements
+
+❑A package is a group of related classes.
+                                                                import java.util.Scanner;
+❑The classes in the Java API are organized into
+  packages.                                                  public class RoomAreas
+                                                                 {
+   ➢For example, the Scanner class is in the java.util                                                                   ...
+      package.                                                  }
+❑Many of the API classes must be imported before
+  they can be used. For example, the following
+  statement is required to import the Scanner class:
+
+
+                                                                                               This statement appears at the top of the
+                                                                          program's source code.    import java.util.Scanner;
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 69
+===== PAGE 37 =====
+           Packages and import Statements
+
+
+
+          Explicit import Statements                                    Wildcard import Statements
+
+❑An explicit import statement specifies a    ❑A wildcard import statement imports all
+   single class:                                     of the classes in a package:
+
+
+
+
+ import java.util.Scanner;                     import java.util.*;
+
+
+Imports: Scanner only                                                     Imports: Scanner, Random, and every other class in java.util
+
+
+
+
+
+                                                                                                                                                                   Unit 9 - 70
+===== PAGE 38 =====
+            Packages and import Statements
+
+❑The java.lang package
+   ➢Automatically imported into every Java program.           java.lang
+   ➢Contains general classes such as String and System.
+  ➢You do not have to write an import statement for the                                                             String      System       Math
+    java.lang package.
+                                                                                        always available
+
+
+
+
+
+                                                                         // no import needed:
+                                                                       String name = "Ada";
+                                                                       System.out.println(Math.sqrt(16.0));
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 71
+===== PAGE 39 =====
+            Packages and import Statements
+
+❑You will use other packages as you learn more about Java.
+❑A few examples:
+
+ Package                   Description
+
+                             Provides classes for the Abstract Windowing Toolkit. These classes are used in drawing images and creating
+ java.awt
+                             graphical user interfaces.
+
+ java.io                  Provides classes that perform various types of input and output.
+
+ java.lang               Provides general classes for the Java language. This package is automatically imported.
+
+ java.net                Provides classes for network communications.
+
+ java.security          Provides classes that implement security features.
+
+ java.sql                Provides classes for accessing databases using structured query language.
+
+ java.text               Provides various classes for formatting text.
+
+ java.util               Provides various utility classes.
+
+ javax.swing            Provides classes for creating graphical user interfaces.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 72
+===== PAGE 40 =====
+              Check: Packages and import
+
+
+                                                                         1. Which import statement(s) does it need?
+public class Dice
+{
+   public static void main(String[] args)
+   {
+      Scanner keyboard = new Scanner(System.in);
+      Random rand = new Random();
+      String name = keyboard.nextLine();
+   }
+                                                                         2. Could one wildcard import replace them? Which?}
+
+
+
+
+
+                                                                         3. Why does String not need an import?This file does not compile yet.
+
+
+
+
+
+                                                                                                                                                                   Unit 9 - 73
+===== PAGE 41 =====
+9.6: Introduction to Object Oriented Design
+
+
+
+
+
+                                                                                                                                    Unit 9 - 74
+===== PAGE 42 =====
+                  Object Oriented Design
+
+Finding Classes and Their Responsibilities
+
+❑Finding the classes                                                                                       description        nouns            classes
+  ➢Get written description of the problem domain
+   ➢Identify all nouns, each is a potential class
+   ➢Refine list to include only classes relevant to the problem     A class's responsibilities
+❑Identify the responsibilities
+   ➢Things a class is responsible for knowing                           knowing   → fields
+   ➢Things a class is responsible for doing
+                                                                                 doing    → methods
+
+
+                                                                                            These become the attribute and method sections of the
+                                                                 UML diagram.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 75
+===== PAGE 43 =====
+         Object Oriented Design: a Person Example
+
+
+
+                                                                                            Person
+  Problem: A program stores each person's name and year of
+                                                             - myName : String
+  birth, and can report the person's age.
+                                                             - yearOfBirth : int
+
+
+                                                             + setMyName(personName : String) : void
+          person                 the class: Person                     + setYearOfBirth(personYOB : int) : void
+                                                             + getMyName() : String
+
+                                                             + getYearOfBirth() : int
+                                 knowing: fields myName,    name, year of birth
+                                 yearOfBirth                        + getAge() : int
+
+
+                                   doing: getAge() (calculated, not        report the age
+                                    stored)
+
+
+Age changes every year, so storing it would make stale data.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 76
+===== PAGE 44 =====
+             Check: Object Oriented Design
+
+
+                                                                      1. List the nouns. Which are good candidate classes?
+
+
+A library lends books to members. Each book has a title and
+an ISBN; each member has a name and a member number. A
+member can borrow and return books.
+
+                                                                      2. For Book: what does it know, and what does it do?
+
+
+
+Hint: underline every noun first.
+
+
+
+                                                                      3. Draw the UML class diagram for Member.
+
+
+
+
+
+                                                                                                                                                                   Unit 9 - 77
+===== PAGE 45 =====
+                   Unit 9 Part 2 Summary
+
+
+
+         Multiple arguments                                             Instance fields and methods
+
+Arguments are copied to parameters in order; Java always        Each object has its own fields; instance methods (no static)
+passes by value.                                          need an object.
+
+
+
+
+             Constructors                                              Scope and shadowing
+
+Same name as the class, no return type; Java's default one          Local and parameter variables live in their method; avoid
+disappears once you write any.                                     reusing field names.
+
+
+
+
+       Packages and import                                             Object oriented design
+
+import java.util.Scanner; or java.util.*; java.lang is always         Nouns give classes; knowing gives fields, doing gives methods.
+imported.
+
+
+
+
+
+                                                                                                                                                                   Unit 9 - 78

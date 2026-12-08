@@ -1,0 +1,261 @@
+
+===== PAGE 1 =====
+                     WESTERN UNIVERSITY
+                     FACULTY OF ENGINEERING
+         DEPARTMENT OF ELECTRICAL & COMPUTER ENGINEERING
+
+               ES1036a – Programming Fundamentals for Engineers
+
+                            FINAL EXAMINATION
+       Monday, December 20, 2021, Location: Online – Monitored by Proctortrack
+                       Time: 3 hours (2:00pm-5:00pm)
+
+
+IMPORTANT NOTES
+ 1.  You are to complete this exam independently and alone. Collaborating, discussing, or sharing of
+      information during the exam is not permitted. The mark given on this exam applies to you alone
+     and the material you supply in this exam must be uniquely produced by you.
+ 2.   University policy states that cheating and plagiarism are both scholastic offences. Plagiarism is
+      the act or an instance of copying, using, borrowing, sharing, or stealing another’s words or ideas
+     and attributing them as one’s own.  It does not matter if permission has been given by another
+      party or not or if that party is a member of the university or not.
+ 3.  The commission of a scholastic offence on an exam is attended by academic penalties that might
+      include failure on the exam (at minimum), failure of the course and expulsion from the program
+       (at maximum).  If you are caught cheating or plagiarizing, there will be no second warning.
+
+
+EXAM INSTRUCTIONS
+  1.  There are five programming questions with different levels of complexity in this exam, where
+     each question is worth 20 points.
+  2. Use IntelliJ IDEA IDE software to answer all questions.
+  3.  For each question you will create a new IntelliJ Java project file and name it
+     yourUwoId_FinalExam_Qx, where yourUwoId is the first part of your UWO email address
+      before the @ sign, and x is 1, 2, 3, 4, or 5 based on the question number.
+      for example, if yourUwoId is aouda you will have at the end of the exam 5 projects files
+     aouda_FinalExam_Q1, aouda_FinalExam_Q2, aouda_FinalExam_Q3,
+     aouda_FinalExam_Q4, and aouda_FinalExam_Q5.
+  4.  This exam will be available on OWL Proctortrack option on Monday, December 20 at 2:00PM
+     and is due on the same day at 5:00PM.
+  5. Once you click "Begin Assessment," you will have 3 hours or until the time expires at 5:00PM,
+     whatever is shorter.
+  6. To submit your answers:
+      ▪  For each question, export your Java project file, click on the “Browse” button, navigate to
+         and upload this exported zip file.
+      ▪  After uploading the last project zip file, click on the “Submit for Grading” button. You
+        must click the “Submit for Grading” button after you are uploading all zip files,
+         otherwise your submission is not complete.
+  7. The submitted codes are considered complete only if they do not have any syntax or run-
+     time errors and provide the expected outputs. Otherwise, partial marks will be given.
+  8. No student may end or submit the project files during the first thirty minutes of the examination.
+  9. No submissions will be accepted from the students who are starting the exam later than thirty
+     minutes after the commencement of the examination.
+  10. Please note that students experiencing unique technical difficulties may require more than 30
+     minutes to access the exam. For these unique instances, it is important that the students affected
+     reach out to Western Exam Chat Support for assistance and documentation of their issues. If the
+     documentation shows that there was insufficient time for the student to complete their exam,
+     they may qualify for a makeup exam.
+===== PAGE 2 =====
+Q1: (20 marks) Use IntelliJ IDE to create a new Java project named yourUwoId_FinalExam_Q1, where
+yourUwoId is the first part of your UWO email address before the @ sign. In this project write a Java
+program that
+            a)  creates an array which can hold 10 numbers,
+           b)  populates the array with random numbers from 1 to 100, using Java class Random,
+            c)  displays these numbers in the array on the screen,
+           d)  then it finds the largest number in the array and displays it on the screen.
+
+     Sample run:
+
+    The array elements are:
+    42 45 90 13 65 98 24 4 79 30
+    The largest number is: 98
+
+     Don’t forget to add comments, then export your project into yourUwoId_FinalExam_Q1.zip, again
+     where yourUwoId is the first part of your UWO email address before the @ sign. Click the
+     “Browse” button below, navigate to and upload the exported project file, then click on "save" button
+     and move to the next question.
+
+
+Q2: (20 marks) Use IntelliJ IDE to create a new Java project named yourUwoId_FinalExam_Q2, where
+yourUwoId is the first part of your UWO email address before the @ sign.
+
+
+
+
+
+      a.  Write the corresponding Java code for this diagram such that:
+       -  The constructor accepts the employee’s name n and the employee’s idNumber id as arguments,
+       and initializes the instance fields as follows:
+      o  the argument id initializes the idNumber field
+      o  the argument n initializes the name field
+      o  assign empty string to the department and the position fields.
+      o  using the Random class, assign a random number in the range from 30 to 50 (inclusive) to
+             the age field.
+       -  The accessors methods setDepartment and setPosition store values for the fields department
+       and position correspondingly.
+       -  The mutators methods getName, getAge, getIdNumber, getDepartment, and getPosition return
+         the employee’s name, idNumber, department, and position correspondingly.
+
+     b.  Write a new Java class with a main method to demonstrate the usage of the code you developed
+        above. The main method performs the following:
+          -  Use the data shown in the table below to declare two objects of type Employee. The class
+            constructor will initialize the values for the fields name, age, and idNumber. The mutators
+          methods will set the values for the rest of the instance fields.
+
+         Name             ID Number    Department         Position
+           Susan Meyers       47899         Accounting        Vice President
+          Mark Jones         39119         IT               Programmer
+===== PAGE 3 =====
+           -  Using the printf method, the program will display the following employees’ information
+            using accessors methods and the isYounger method of the two objects you created above.
+          The output should follow the following format such that the younger employee will be
+            displayed first.
+
+      Name                 Age ID number Department      Position
+      ==================== === ========= =============== ===============
+      Mark Jones           36  39119     IT              Programmer
+      Susan Meyers         50  47899     Accounting      Vice President
+
+
+     Don’t forget to add comments, then export your project into yourUwoId_FinalExam_Q2.zip, again
+     where yourUwoId is the first part of your UWO email address before the @ sign. Click the
+     “Browse” button below, navigate to and upload the exported project file, then click on "save" button
+     and move to the next question.
+
+
+
+Q3: (10 marks) Suppose you are given two text files, “deposits.txt”, and “withdrawals.txt”. The following
+is a sample of the first file (it may hold more or less lines, but one value per line):
+
+100.00
+125.00
+78.92
+37.55
+
+The following is a sample of the second file (it may hold more or less lines, but one value per line):
+
+29.88
+110.00
+27.52
+50.00
+12.90
+
+The numbers in the “deposits.txt” file are the amounts of deposits that were made to a bank account during
+the month, and the numbers in the “withdrawals.txt” file are the amounts of withdrawals that were made
+during the month.
+
+
+a.    Use IntelliJ IDE to create a new Java project named yourUwoId_FinalExam_Q3, where
+      yourUwoId is the first part of your UWO email address before the @ sign. in this project write a
+       Java class to represent the BankAccount class shown below, such that:
+     -  The constructor uses the given arguments to initialize the values of the balance field.
+     -  The withdraw method should subtract the give amount (in the augment) from the current balance.
+     -  The deposit method should add the given amount (in the augment) to the current balance.
+
+
+
+
+
+b.     Write a new Java class with a main method to do the following:
+
+     -   Creates an object of type BankAccount with a starting balance 500.00.
+     -  Open and read the numeric values from the “deposits.txt” file and use the object’s method to add
+       these values to the account balance.
+     -  Open and read the numeric values from the “withdrawals.txt” file and use the object’s method to
+        subtract these values from the account balance.
+===== PAGE 4 =====
+     -  The program then displays the ending balance.
+
+       Sample run:
+
+      The ending balance is: $611.17
+
+      Don’t forget to add comments, then export your project into yourUwoId_FinalExam_Q3.zip, again
+      where yourUwoId is the first part of your UWO email address before the @ sign. Click the
+      “Browse” button below, navigate to and upload the exported project file, then click on "save"
+       button and move to the next question.
+
+Q4: (20 marks) Consider the above UML class diagram and the Announcement program shown below.
+Write four Java classes to represent this UML diagram such that when we run the Announcement
+program it displays the following output.
+
+
+
+
+
+Use IntelliJ IDE to create a new Java project named yourUwoId_FinalExam_Q4, where yourUwoId is the
+first part of your UWO email address before the @ sign. In this project write four Java classes to represent
+this UML diagram such that when we run the Announcement program it displays the following output.
+
+
+     Congratulations John! you have won the first place
+     Congratulations Mike! you have won the second place
+     Congratulations Jane! you have won the third place
+
+
+
+public class Announcement {
+    public static void main(String[] args) {
+        Winners[] winners = {new First("John"), new Second("Mike"), new
+Third("Jane")};
+        for (int i = 0; i < 3; i++) {
+            System.out.println(winners[i].congratulate());
+        }
+    }
+}
+
+
+Don’t forget to add comments, then export your project into yourUwoId_FinalExam_Q4.zip, again where
+yourUwoId is the first part of your UWO email address before the @ sign. Click the “Browse” button
+below, navigate to and upload the exported project file, then click on "save" button and move to the next
+question.
+===== PAGE 5 =====
+Q5: (20 marks) Use IntelliJ IDE to create a new Java project named yourUwoId_FinalExam_Q5, where
+yourUwoId is the first part of your UWO email address before the @ sign. In this project file, write two
+Java classes to represent this UML class diagram. Afterwards, you will create one more class named
+DepartmentInfo to represent the main program.
+
+
+
+
+
+The constructor of the class FacultyMember uses its parameters to initialize the respective class fields.
+The constructor of the class Department initializes the class fields as follows:
+
+-       the argument id initializes the departmentID field,
+-       the argument n initializes the departmentName field,
+-       the filed departmentSize is set to 0
+-       set the size of the members array to 10
+
+      The addMember method stores the value of m parameter into the members array. Note that, the
+       departmentSize field maintains the actual number of the faculty members.
+      The DepartmentInfo class should create one object of type Department, and two objects of type
+      FacultyMember to be added into the members array. Use the following data to populate the
+       Department’s object:
+
+
+                   departmentID is 123
+                  departmentName is “Software Engineering”
+
+                     Faculty member1:
+                           id is 111, name is “Jane Doe”, and rank is “Associate Professor”
+
+                     Faculty member2:
+                           id is 222, name is “John Doe”, and rank is “Professor”
+
+      The DepartmentInfo class should then print out the value of this Department’s object. The
+      toString() methods of the Department and FacultyMember classes need to be implemented so
+        that the output of this print should be as follows.
+
+
+Department ID: 123
+Department Name: Software Engineering
+Faculty Members:
+     No. ID        Name                 Rank
+     === ========= ==================== ===============
+     1   111       Jane Doe             Associate Professor
+     2   222       John Doe             Professor
+===== PAGE 6 =====
+Don’t forget to add comments, then export your project into yourUwoId_FinalExam_Q5.zip, again where
+yourUwoId is the first part of your UWO email address before the @ sign. Click the “Browse” button
+below, navigate to and upload the exported project file, click on "save" button and then click the “Submit
+for Grading” button.

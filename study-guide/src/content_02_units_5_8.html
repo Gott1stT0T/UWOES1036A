@@ -1,0 +1,1381 @@
+<!-- ============================================================ UNIT 5 -->
+<section class="chapter" id="u5" aria-labelledby="u5-title">
+  <h2 class="chapter-title" id="u5-title" data-num="05" data-toc="选择结构">
+    <span class="ch-num">05</span>
+    <span>选择结构：if、逻辑运算与 switch<span class="ch-en">Decisions · boolean logic · switch · Random</span></span>
+  </h2>
+
+  <p class="lead">
+    选择结构让程序“根据条件走不同的路”。这一单元的重点不是记住语法，而是能准确判断：
+    <strong>哪个条件先被求值、哪个分支会被执行、字符串到底该用什么比较</strong>。这些判断会直接出现在代码输出题里。
+  </p>
+
+  <div class="unit-meta">
+    <span class="chip accent"><b>必考</b> 输出追踪</span>
+    <span class="chip"><b>必考</b> equals vs ==</span>
+    <span class="chip"><b>易错</b> dangling else</span>
+    <span class="chip"><b>易错</b> switch fall-through</span>
+  </div>
+
+  <h3 class="sub-title" id="u5-1" data-num="5.1"><span class="sn">5.1</span>if 语句与 boolean 表达式</h3>
+  <p><code>if</code> 根据一个 boolean 表达式决定是否执行后面的语句或语句块。条件为 true 才执行。</p>
+  ```java title="SimpleIf.java"
+import java.util.Scanner;
+
+public class SimpleIf {
+    public static void main(String[] args) {
+        int x, y;
+        Scanner keyboard = new Scanner(System.in);
+
+        System.out.print("Enter value X: ");
+        x = keyboard.nextInt();
+        System.out.print("Enter value Y: ");
+        y = keyboard.nextInt();
+
+        if (x > y)
+            System.out.println("X is greater than Y");
+
+        if (x == y)
+            System.out.println("X is equal to Y");
+
+        if (x != y) {
+            System.out.println("X is not equal to Y");
+            x = y;
+            System.out.println("However, now it is.");
+        }
+    }
+}
+```
+
+  <h4>关系运算符</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>&gt;</code></td><td>大于</td><td><code>x &gt; y</code></td></tr>
+        <tr><td><code>&lt;</code></td><td>小于</td><td><code>x &lt; y</code></td></tr>
+        <tr><td><code>&gt;=</code></td><td>大于或等于</td><td><code>x &gt;= y</code></td></tr>
+        <tr><td><code>&lt;=</code></td><td>小于或等于</td><td><code>x &lt;= y</code></td></tr>
+        <tr><td><code>==</code></td><td>等于（比较）</td><td><code>x == y</code></td></tr>
+        <tr><td><code>!=</code></td><td>不等于</td><td><code>x != y</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>boolean expression</strong> 是任何能求出 true/false 的变量或计算。注意 <code>=</code> 是赋值，<code>==</code> 才是比较；<code>if (x = 5)</code> 在 Java 中通常编译错误（除非是 boolean 变量）。</p>
+
+  <h4>语句块与缩进</h4>
+  <p>如果条件成立时要执行多条语句，必须用 <code>{ }</code> 包成 block。没有花括号时，<strong>只有紧跟 if 的第一条语句</strong>受条件控制；if 语句在第一个分号处结束。</p>
+  ```java title="OnlyOneStatement.java"
+if (expression)
+    statement1;      // 只有这一句受 if 控制
+    statement2;      // 无论条件真假都会执行
+    statement3;
+```
+  <div class="callout warn">
+    <p><strong>不要在 if 条件后加分号：</strong><code>if (x &gt; 0);</code> 表示“条件成立时执行空语句”，后面的语句永远执行。这是非常常见的逻辑错误。</p>
+  </div>
+
+  <h4>Flag（旗标）</h4>
+  <p>flag 是一个 boolean 变量，用来记录某个条件是否发生，尤其适合条件很复杂、需要在后面多个位置判断的情况。</p>
+  ```java title="FlagDemo.java"
+boolean highScore = false;
+if (average > 95)
+    highScore = true;
+
+// later...
+if (highScore)
+    System.out.println("That's a high score!");
+```
+
+  <h4>字符比较</h4>
+  <p>char 在计算机中用 Unicode 数字存储，字符是 ordinal（有顺序）的，因此可以用关系运算符比较。例如 <code>'A' &lt; 'Z'</code> 为 true。</p>
+  ```java title="CompareChar.java"
+char c = 'A';
+if (c < 'Z')
+    System.out.println("A is less than Z");
+```
+
+  <h3 class="sub-title" id="u5-2" data-num="5.2"><span class="sn">5.2</span>if-else、嵌套与 if-else-if</h3>
+  <p><code>if-else</code> 在条件为 false 时执行另一段代码。二选一，必有且仅有一个分支执行。</p>
+  ```java title="IfElseDemo.java"
+if (hoursWorked > 40) {
+    grossPay = 40 * payRate;
+    overtimePay = (hoursWorked - 40) * (payRate * 1.5);
+    grossPay += overtimePay;
+} else {
+    grossPay = payRate * hoursWorked;
+}
+```
+
+  <h4>嵌套 if 与 dangling else</h4>
+  <p>一个 if 出现在另一个 if 内部，称为 nested if；内层只在 friendly outer 条件为 true 时才可能执行。</p>
+  <div class="callout danger">
+    <p><strong>else 匹配规则：</strong>else 与<strong>最近的、尚未匹配的 if</strong> 配对，而不是看缩进。缩进只是给人看的。写嵌套时务必加花括号，避免“看起来属于外层，实际属于内层”的 bug。</p>
+  </div>
+  ```java title="DanglingElse.java"
+if (employed == 'y') {
+    if (recentGrad == 'y') {
+        System.out.println("You qualify for the special interest rate.");
+    } else {
+        System.out.println("You must be a recent college graduate.");
+    }
+} else {
+    System.out.println("You must be employed.");
+}
+```
+
+  <h4>if-else-if 链</h4>
+  <p>从上到下依次判断，<strong>一旦某个条件为 true，执行对应块，后面的分支全部跳过</strong>。最后可以有一个 else 兜底。</p>
+  ```java title="GradeCalculator.java"
+public class GradeCalculator {
+    public static void main(String[] args) {
+        int score = 86;
+        char grade;
+
+        if (score < 60) {
+            grade = 'F';
+        } else if (score < 70) {
+            grade = 'D';
+        } else if (score < 80) {
+            grade = 'C';
+        } else if (score < 90) {
+            grade = 'B';
+        } else {
+            grade = 'A';
+        }
+
+        System.out.println("Your grade is " + grade);
+    }
+}
+```
+  <div class="console"><span class="tag">Program output</span>Your grade is B</div>
+  <div class="callout tip">
+    <p><strong>条件顺序很重要。</strong>如果把 <code>score &lt; 90</code> 放在最前面，那么 85 会先命中它，永远到不了更具体的分支。范围判断要从最严格/最靠边的条件开始，或者用互斥的上下界。</p>
+  </div>
+
+  <h3 class="sub-title" id="u5-3" data-num="5.3"><span class="sn">5.3</span>String 比较：equals、compareTo 与 ==</h3>
+  <p>引用变量保存地址。用 <code>==</code> 比较两个 String 时，比较的是<strong>是否指向同一个对象</strong>，不是内容。内容比较必须用 <code>equals</code>。</p>
+  ```java title="StringCompare.java"
+String s1 = "ES1036a";
+String s2 = "ES1036a";
+String s3 = new String("ES1036a");
+
+System.out.println(s1.equals(s2));  // true
+System.out.println(s1 == s2);       // true（字面量共用同一对象时）
+System.out.println(s1.equals(s3));  // true
+System.out.println(s1 == s3);       // false（两个不同对象）
+```
+  <div class="callout exam">
+    <p><strong>考试默认规则：</strong>比较 String 内容用 <code>equals</code>；<code>==</code> 只用于判断两个引用是否指向同一个对象。不要因为 <code>s1 == s2</code> 在小例子里碰巧为 true 就依赖它。</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>行为</th><th>示例</th></tr></thead>
+      <tbody>
+        <tr><td><code>equals(other)</code></td><td>区分大小写比较内容</td><td><code>"Java".equals("java")</code> → false</td></tr>
+        <tr><td><code>equalsIgnoreCase(other)</code></td><td>忽略大小写比较内容</td><td><code>"Java".equalsIgnoreCase("java")</code> → true</td></tr>
+        <tr><td><code>compareTo(other)</code></td><td>字典序比较，返回负 / 0 / 正</td><td><code>"A".compareTo("C")</code> → 负数</td></tr>
+        <tr><td><code>compareToIgnoreCase(other)</code></td><td>忽略大小写的字典序比较</td><td><code>"A".compareToIgnoreCase("a")</code> → 0</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  ```java title="SecretWord.java"
+System.out.print("Enter the secret word: ");
+String input = keyboard.nextLine();
+
+if (input.equalsIgnoreCase("PROSPERO")) {
+    System.out.println("Congratulations! You know the secret word!");
+} else {
+    System.out.println("Sorry, that is NOT the secret word!");
+}
+```
+
+  <h3 class="sub-title" id="u5-4" data-num="5.4"><span class="sn">5.4</span>逻辑运算符与短路求值</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Operator</th><th>Name</th><th>规则</th></tr></thead>
+      <tbody>
+        <tr><td><code>&amp;&amp;</code></td><td>AND</td><td>两边都为 true，结果才为 true。</td></tr>
+        <tr><td><code>||</code></td><td>OR</td><td>至少一边为 true，结果就是 true；两边都 false 才 false。</td></tr>
+        <tr><td><code>!</code></td><td>NOT</td><td>反转 boolean：<code>!true</code> 为 false，<code>!false</code> 为 true。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="compare">
+    <div class="card">
+      <h4>AND 真值表</h4>
+      <p><code>true &amp;&amp; true</code> → true<br><code>true &amp;&amp; false</code> → false<br><code>false &amp;&amp; true</code> → false<br><code>false &amp;&amp; false</code> → false</p>
+    </div>
+    <div class="card">
+      <h4>OR 真值表</h4>
+      <p><code>true || true</code> → true<br><code>true || false</code> → true<br><code>false || true</code> → true<br><code>false || false</code> → false</p>
+    </div>
+  </div>
+
+  <h4>短路（short-circuit）</h4>
+  <ul>
+    <li><code>&amp;&amp;</code>：只要左边为 false，右边<strong>不再求值</strong>，整个表达式直接为 false。</li>
+    <li><code>||</code>：只要左边为 true，右边<strong>不再求值</strong>，整个表达式直接为 true。</li>
+  </ul>
+  <p>这可以用来避免非法运算。例如 <code>if (temp == 30 &amp;&amp; temp / 0 == 4)</code>：左边为 false，右边根本不会执行，因此不会抛除以 0 的异常。若把 <code>&amp;&amp;</code> 换成 <code>&amp;</code>（非短路），右边会被求值并抛异常。</p>
+
+  ```java title="LogicalAnd.java"
+if (salary >= 50000 && yearsOnJob >= 2) {
+    System.out.println("You qualify for the loan.");
+} else {
+    System.out.println("You do not qualify.");
+}
+```
+
+  <h4>优先级</h4>
+  <p><code>!</code> 高于 <code>&amp;&amp;</code>，<code>&amp;&amp;</code> 高于 <code>||</code>；关系运算符又高于逻辑运算符。不要依赖记忆，复杂条件加括号。</p>
+  <div class="formula">! &gt; 算术 &gt; 关系 &gt; == / != &gt; &amp;&amp; &gt; || &gt; ?: &gt; 赋值</div>
+
+  <h3 class="sub-title" id="u5-5" data-num="5.5"><span class="sn">5.5</span>switch 语句</h3>
+  <p><code>switch</code> 根据一个 ordinal value 分支。可接受的类型：<code>char</code>、<code>byte</code>、<code>short</code>、<code>int</code>、<code>String</code>（以及对应的包装类型/枚举；课程重点在前五种）。<strong>不能</strong>用 double、boolean。</p>
+
+  ```java title="SwitchDemo.java"
+switch (choice) {
+    case 'A':
+        System.out.println("You entered A.");
+        break;
+    case 'B':
+        System.out.println("You entered B.");
+        break;
+    case 'C':
+        System.out.println("You entered C.");
+        break;
+    default:
+        System.out.println("That's not A, B, or C!");
+}
+```
+
+  <ul>
+    <li>每个 case 的值必须唯一，并且与 switch 表达式的类型兼容。</li>
+    <li><code>break</code> 结束当前 case；<strong>没有 break 会继续执行下一个 case</strong>（fall-through）。</li>
+    <li><code>default</code> 可选；没有匹配的 case 时执行。</li>
+    <li>case 值必须是 compile-time constant；不能写变量范围，例如 <code>case score &gt;= 90</code> 不合法。</li>
+  </ul>
+
+  <h4>把范围判断改写成 switch</h4>
+  <p>switch 不能直接判断 <code>score &lt; 60</code> 这样的范围，但可以先做整数除法，把分数映射到十位：</p>
+  ```java title="GradeSwitch.java"
+public static char getLetterGrade(double score) {
+    char grade;
+    switch ((int) score / 10) {
+        case 10:
+        case 9:
+            grade = 'A';
+            break;
+        case 8:
+            grade = 'B';
+            break;
+        case 7:
+            grade = 'C';
+            break;
+        case 6:
+            grade = 'D';
+            break;
+        default:
+            grade = 'F';
+    }
+    return grade;
+}
+```
+  <div class="callout note">
+    <p>上例把 90–100 都映射为 A；60–69 为 D；低于 60 为 F。注意 <code>score = 100</code> 时 <code>(int) 100 / 10 == 10</code>，所以 case 10 必须处理。若分数可能超过 100 或为负，需要额外验证输入。</p>
+  </div>
+
+  <h4>多值 case</h4>
+  <p>Java 12 起可以用逗号在一个 case 中列多个值：</p>
+  ```java title="MultiCase.java"
+switch (number) {
+    case 1, 3, 5, 7, 9:
+        System.out.println("Odd");
+        break;
+    case 2, 4, 6, 8, 10:
+        System.out.println("Even");
+        break;
+    default:
+        System.out.println("Number out of range");
+}
+```
+
+  <div class="callout danger">
+    <p><strong>fall-through 是考点：</strong>如果 case 'A' 没有 break，输入 A 会依次执行 A、B、C 和 default 的语句。除非你故意利用 fall-through（如上面的 case 10 落到 case 9），否则每个 case 都要写 break。</p>
+  </div>
+
+  <h3 class="sub-title" id="u5-6" data-num="5.6"><span class="sn">5.6</span>三元运算符与 Random</h3>
+  <h4>条件运算符 <code>?:</code></h4>
+  <p>三元运算符有三个 operand：<code>condition ? valueIfTrue : valueIfFalse</code>。它可以返回值，也可以当作简短的 if-else。</p>
+  ```java title="TernaryDemo.java"
+int number = x > y ? 10 : 5;
+
+// 等价于：
+if (x > y)
+    number = 10;
+else
+    number = 5;
+
+// 保证小时数至少为 5
+hours = hours < 5 ? 5 : hours;
+```
+
+  <h4>Random 类</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>返回</th><th>范围</th></tr></thead>
+      <tbody>
+        <tr><td><code>nextDouble()</code></td><td>double</td><td>0.0 ≤ x &lt; 1.0</td></tr>
+        <tr><td><code>nextFloat()</code></td><td>float</td><td>0.0 ≤ x &lt; 1.0</td></tr>
+        <tr><td><code>nextInt()</code></td><td>int</td><td>整个 int 范围（含负数）</td></tr>
+        <tr><td><code>nextInt(n)</code></td><td>int</td><td>0 ≤ x &lt; n，即 0 到 n−1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  ```java title="MathTutor.java"
+import java.util.Random;
+import java.util.Scanner;
+
+public class MathTutor {
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);
+        Random randomNumbers = new Random();
+
+        int number1 = randomNumbers.nextInt(100); // 0..99
+        int number2 = randomNumbers.nextInt(100);
+        int sum = number1 + number2;
+
+        System.out.print(number1 + " + " + number2 + " = ? ");
+        int userAnswer = keyboard.nextInt();
+
+        if (userAnswer == sum)
+            System.out.println("Correct!");
+        else
+            System.out.println("Sorry, wrong answer. The correct answer is " + sum);
+    }
+}
+```
+  <p>要生成 1–100（含）的随机数：<code>randomNumbers.nextInt(100) + 1</code>。要生成 [min, max]，用 <code>nextInt(max - min + 1) + min</code>。</p>
+
+  <h3 class="sub-title" id="u5-7" data-num="5.7"><span class="sn">5.7</span>Unit 5 易错点与考点清单</h3>
+  <div class="callout danger">
+    <p><strong>1.</strong> <code>if (x = 5)</code> 是赋值，不是比较；Java 要求条件必须是 boolean。</p>
+    <p><strong>2.</strong> 没有花括号时，if 只控制下一条语句；不要被缩进骗了。</p>
+    <p><strong>3.</strong> else 与最近的未匹配 if 配对，不看缩进。</p>
+    <p><strong>4.</strong> 字符串比较用 <code>equals</code>；<code>==</code> 比较地址。</p>
+    <p><strong>5.</strong> <code>&amp;&amp;</code>/<code>||</code> 短路；这会影响右侧是否执行、是否抛异常。</p>
+    <p><strong>6.</strong> switch 的 case 需要 break；类型不能是 double/boolean；case 值必须唯一且为常量。</p>
+    <p><strong>7.</strong> <code>nextInt(n)</code> 生成 0..n−1，不包含 n。</p>
+  </div>
+  <div class="callout exam">
+    <p><strong>输出追踪题做法：</strong>把变量值列成表，按语句顺序一行一行改；遇到 <code>&amp;&amp;</code>/<code>||</code> 先判断左边是否可以短路；遇到字符串比较先判断是内容还是地址。</p>
+  </div>
+</section>
+
+<!-- ============================================================ UNIT 6 -->
+<section class="chapter" id="u6" aria-labelledby="u6-title">
+  <h2 class="chapter-title" id="u6-title" data-num="06" data-toc="循环结构">
+    <span class="ch-num">06</span>
+    <span>循环结构：while、do-while 与 for<span class="ch-en">Repetition · traces · nested loops · sentinels</span></span>
+  </h2>
+
+  <p class="lead">
+    循环是“让同一段代码执行多次”。所有循环都包含四件事：<strong>初始化、条件、循环体、更新</strong>。
+    Unit 6 的考试价值在于：能不能手动追踪循环次数、嵌套循环的总执行次数，以及会不会写出死循环/差一错误。
+  </p>
+
+  <div class="unit-meta">
+    <span class="chip accent"><b>必考</b> 循环次数追踪</span>
+    <span class="chip"><b>必考</b> 嵌套循环</span>
+    <span class="chip"><b>易错</b> 差一错误</span>
+    <span class="chip"><b>易错</b> 死循环</span>
+  </div>
+
+  <h3 class="sub-title" id="u6-1" data-num="6.1"><span class="sn">6.1</span>循环的四个组成部分</h3>
+  <div class="card-grid">
+    <div class="card"><span class="big">1</span><h4>Initialization</h4><p>设置起点，例如 <code>int i = 0;</code> 或 <code>int number = 1;</code>。</p></div>
+    <div class="card"><span class="big">2</span><h4>Condition</h4><p>每轮开始（或结束）时判断，为 true 才继续。</p></div>
+    <div class="card"><span class="big">3</span><h4>Body</h4><p>要重复执行的语句；多条语句必须用 <code>{ }</code> 包成 block。</p></div>
+    <div class="card"><span class="big">4</span><h4>Update</h4><p>让条件最终变为 false，例如 <code>i++</code>、<code>number--</code>、重新读输入。</p></div>
+  </div>
+
+  <p>自增/自减运算符：<code>number++</code> / <code>++number</code>、<code>number--</code> / <code>--number</code>。单独作为语句时没有区别；参与表达式时，前缀先改后用，后缀先用后改（详见 Unit 3）。</p>
+
+  <h3 class="sub-title" id="u6-2" data-num="6.2"><span class="sn">6.2</span>while 循环（pre-test，0 次或多次）</h3>
+  ```java title="WhileLoop.java"
+public class WhileLoop {
+    public static void main(String[] args) {
+        int number = 1;
+        while (number <= 3) {
+            System.out.println("Hello");
+            number++;
+        }
+        System.out.println("That's all!");
+    }
+}
+```
+  <div class="console"><span class="tag">Program output</span>Hello
+Hello
+Hello
+That's all!</div>
+
+  <ul>
+    <li>while 是 <strong>pretest loop</strong>：先判断条件，再执行循环体；条件一开始就 false 时执行 0 次。</li>
+    <li>必须在循环体里让条件有机会变为 false，否则是 <strong>infinite loop</strong>。</li>
+    <li>循环体多条语句要加花括号；否则只有第一条被重复。</li>
+  </ul>
+
+  <div class="compare">
+    <div class="card bad">
+      <h4>死循环</h4>
+      <p><code>int x = 20;<br>while (x &gt; 0) {<br>&nbsp;&nbsp;System.out.println("x is greater than 0");<br>}</code><br>x 永远不会减小。</p>
+    </div>
+    <div class="card good">
+      <h4>修复</h4>
+      <p>在循环体最后加 <code>x--;</code>，让 x 最终降到 0。</p>
+    </div>
+  </div>
+
+  <h4>while 用于输入验证</h4>
+  <p>只要输入不合法就重复提示，直到用户给出合法值。这是 while 最典型的用途之一。</p>
+  ```java title="ValidateInput.java"
+System.out.print("Enter a number in the range of 1 through 100: ");
+number = keyboard.nextInt();
+
+while (number < 1 || number > 100) {
+    System.out.println("That number is invalid.");
+    System.out.print("Enter a number in the range of 1 through 100: ");
+    number = keyboard.nextInt();
+}
+```
+
+  ```java title="SoccerTeams.java"
+final int MIN_PLAYERS = 9, MAX_PLAYERS = 15;
+int teamSize;
+
+System.out.print("Enter the number of players per team: ");
+teamSize = keyboard.nextInt();
+
+while (teamSize < MIN_PLAYERS || teamSize > MAX_PLAYERS) {
+    System.out.println("You should have at least " + MIN_PLAYERS +
+                       " but no more than " + MAX_PLAYERS + " per team.");
+    System.out.print("Enter the number of players per team: ");
+    teamSize = keyboard.nextInt();
+}
+```
+
+  <h3 class="sub-title" id="u6-3" data-num="6.3"><span class="sn">6.3</span>do-while 循环（post-test，至少 1 次）</h3>
+  <p>do-while 先执行循环体，再判断条件，因此<strong>至少执行一次</strong>。语法上 <code>while (condition);</code> 末尾有分号。</p>
+  ```java title="TestAverage1.java"
+import java.util.Scanner;
+
+public class TestAverage1 {
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);
+        double score1, score2, score3, average;
+        String input;
+        char repeat;
+
+        do {
+            System.out.print("Enter score #1: ");
+            score1 = keyboard.nextDouble();
+            System.out.print("Enter score #2: ");
+            score2 = keyboard.nextDouble();
+            System.out.print("Enter score #3: ");
+            score3 = keyboard.nextDouble();
+
+            average = (score1 + score2 + score3) / 3.0;
+            System.out.println("The average is " + average + "\n");
+
+            System.out.print("Average another set? (Y/N): ");
+            input = keyboard.next();
+            repeat = input.charAt(0);
+        } while (repeat == 'Y' || repeat == 'y');
+    }
+}
+```
+  <div class="callout warn">
+    <p><strong>do-while 末尾的分号不能省。</strong><code>} while (condition);</code> 是一个完整语句。少写分号会编译错误。</p>
+  </div>
+
+  <h3 class="sub-title" id="u6-4" data-num="6.4"><span class="sn">6.4</span>for 循环（计数循环）</h3>
+  ```java title="for (initialization; test; update)"
+for (int number = 1; number <= 10; number++) {
+    System.out.println(number + "\t\t" + number * number);
+}
+```
+  <ul>
+    <li><strong>Initialization</strong>：只执行一次，通常声明并初始化计数器；变量作用域限于 for 结构。</li>
+    <li><strong>Test</strong>：每轮开始前判断；true 才进入循环体。</li>
+    <li><strong>Update</strong>：每轮循环体结束后执行，通常 <code>i++</code>。</li>
+    <li>执行顺序：init → test → body → update → test → body → … → test false → 退出。</li>
+  </ul>
+
+  ```java title="Squares.java"
+public class Squares {
+    public static void main(String[] args) {
+        System.out.println("Number   Number Squared");
+        System.out.println("-----------------------");
+
+        for (int number = 1; number <= 10; number++) {
+            System.out.println(number + "\t\t" + number * number);
+        }
+    }
+}
+```
+
+  <h4>for 的细节</h4>
+  <ul>
+    <li>初始化部分可省略，但分号必须保留：<code>for (; i &lt; 10; i++)</code>。</li>
+    <li>可以初始化/更新多个变量：<code>for (int i = 0, j = 10; i &lt; j; i++, j--)</code>。</li>
+    <li><code>for (;;)</code> 是无限循环，因为 test 省略时默认为 true。</li>
+    <li>不要在循环体内修改控制变量；更新应放在 update 部分，否则难以维护和调试。</li>
+    <li>for header 中声明的变量在循环外不可见（scope 仅限 for）。</li>
+  </ul>
+
+  ```java title="MultipleVariables.java"
+for (int i = 5, j = 0; i < 10 || j < 20; i++, j += 2) {
+    System.out.println("i=" + i + ", j=" + j);
+}
+```
+
+  <h4>循环次数追踪练习</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>循环</th><th>执行次数</th><th>原因</th></tr></thead>
+      <tbody>
+        <tr><td><code>for (int k = 3; k &lt;= 10; k++)</code></td><td>8</td><td>3,4,5,6,7,8,9,10</td></tr>
+        <tr><td><code>for (int k = 3; k &lt;= 10; ++k) { k = k + 2; }</code></td><td>3</td><td>k: 3→6, 6→9, 9→12 后退出</td></tr>
+        <tr><td><code>for (int count = -2; count &lt;= 10; count++)</code></td><td>13</td><td>−2 到 10 共 13 个</td></tr>
+        <tr><td><code>for (int i = 0; i &lt; 10; i++)</code> 嵌套 <code>for (int j = 0; j &lt; 10; j++)</code></td><td>100</td><td>外层每执行 1 次，内层执行 10 次</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title" id="u6-5" data-num="6.5"><span class="sn">6.5</span>Running total、sentinel 与嵌套循环</h3>
+  <h4>Running total（累加）</h4>
+  <p>累加器必须在循环前初始化为 0（或加法的单位元），然后在循环体内用 <code>+=</code> 累加。</p>
+  ```java title="TotalSales.java"
+double totalSales = 0.0;
+
+for (int count = 1; count <= days; count++) {
+    System.out.print("Enter the sales for day " + count + ": ");
+    double sales = keyboard.nextDouble();
+    totalSales += sales;
+}
+System.out.printf("The total sales are $%,.2f%n", totalSales);
+```
+  <div class="callout warn">
+    <p>如果把 <code>totalSales = 0.0;</code> 放进循环体，每次都会清零，最后只保留最后一次的值。累加器初始化必须在循环<strong>外面</strong>。</p>
+  </div>
+
+  <h4>Sentinel value（哨兵值）</h4>
+  <p>当输入数据个数未知时，用一个“正常数据范围之外”的值通知程序停止。例如分数都是正数，就用 −1 结束。</p>
+  ```java title="SoccerPoints.java"
+int points;
+int totalPoints = 0;
+
+System.out.print("Enter game points or -1 to end: ");
+points = keyboard.nextInt();
+
+while (points != -1) {
+    totalPoints += points;
+    System.out.print("Enter game points or -1 to end: ");
+    points = keyboard.nextInt();
+}
+
+System.out.println("The total points are " + totalPoints);
+```
+  <p>注意：<strong>先读第一个值</strong>，再进入 while；循环体末尾再读下一个值。这样哨兵值不会被加进 total。</p>
+
+  <h4>Nested loops（嵌套循环）</h4>
+  <p>外层循环每执行一次，内层循环都会完整执行所有迭代。总执行次数通常是外层次数 × 内层次数。</p>
+  ```java title="NestedLoopDemo.java"
+for (int i = 0; i < 2; i++) {          // outer: 2 次
+    for (int j = 0; j < 2; j++) {      // inner: 每次 outer 执行 2 次
+        System.out.printf("outer i = %d, inner j = %d%n", i, j);
+    }
+}
+```
+  <div class="console"><span class="tag">Program output</span>outer i = 0, inner j = 0
+outer i = 0, inner j = 1
+outer i = 1, inner j = 0
+outer i = 1, inner j = 1</div>
+
+  ```java title="Clock.java"
+for (int hours = 1; hours <= 12; hours++) {
+    for (int minutes = 0; minutes <= 59; minutes++) {
+        for (int seconds = 0; seconds <= 59; seconds++) {
+            System.out.printf("%02d:%02d:%02d%n", hours, minutes, seconds);
+        }
+    }
+}
+```
+
+  <div class="callout note">
+    <p><strong>课件中的级数例子：</strong>公式写的是 <code>y = Σ xⁿ / (2n+1)!</code>，但示例代码最后用了 <code>y = y + p1 * p2;</code>。若按公式实现，应为 <code>y = y + p1 / p2;</code>。考试如果考公式，按题目给的公式写；课件代码可当作“嵌套循环计算幂与阶乘”的练习。</p>
+  </div>
+
+  <h3 class="sub-title" id="u6-6" data-num="6.6"><span class="sn">6.6</span>break、continue 与循环选择</h3>
+  <div class="compare">
+    <div class="card">
+      <h4>break</h4>
+      <p>立即终止<strong>最内层</strong>的 loop 或 switch，跳到该结构之后。滥用会让代码难读。</p>
+    </div>
+    <div class="card">
+      <h4>continue</h4>
+      <p>结束<strong>当前这一次</strong>迭代，直接进入下一次迭代（for 会执行 update，while 会重新判断条件）。</p>
+    </div>
+  </div>
+  ```java title="BreakContinue.java"
+for (int i = 1; i <= 10; i++) {
+    if (i == 4) continue;   // 跳过 4，继续 5
+    if (i == 8) break;      // 到 8 直接结束循环
+    System.out.print(i + " ");
+}
+// 输出：1 2 3 5 6 7
+```
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Loop</th><th>类型</th><th>最少执行次数</th><th>适用场景</th></tr></thead>
+      <tbody>
+        <tr><td><code>while</code></td><td>pre-test</td><td>0</td><td>不知道要循环多少次；条件一开始可能为 false 就不执行。</td></tr>
+        <tr><td><code>do-while</code></td><td>post-test</td><td>1</td><td>至少执行一次，例如“先显示菜单/先读输入，再问是否继续”。</td></tr>
+        <tr><td><code>for</code></td><td>pre-test</td><td>0</td><td>有明确计数器/次数，初始化、条件、更新集中在一行。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title" id="u6-7" data-num="6.7"><span class="sn">6.7</span>Unit 6 易错点与考点清单</h3>
+  <div class="callout danger">
+    <p><strong>1. 差一错误（off-by-one）：</strong><code>for (i = 0; i &lt;= n; i++)</code> 会执行 n+1 次；数组遍历通常用 <code>i &lt; n</code>。</p>
+    <p><strong>2. 死循环：</strong>忘记更新控制变量，或更新方向与条件不匹配（例如条件 <code>x &gt; 0</code> 却一直 <code>x++</code>）。</p>
+    <p><strong>3. 累加器位置：</strong><code>total = 0</code> 必须在循环外；否则每轮清零。</p>
+    <p><strong>4. 哨兵值：</strong>先读第一个值，再进入循环；循环体末尾读下一个值；不要把哨兵值累加进去。</p>
+    <p><strong>5. 循环变量作用域：</strong>for header 中声明的变量在循环外不可见。</p>
+    <p><strong>6. do-while 分号：</strong><code>} while (condition);</code> 不能漏分号。</p>
+    <p><strong>7. 嵌套循环：</strong>内层完整执行，外层才进入下一次；总次数通常相乘。</p>
+  </div>
+  <div class="callout exam">
+    <p><strong>手算循环：</strong>画三列——迭代编号、控制变量、输出/累加值。遇到 <code>break</code>/<code>continue</code> 立即标记“本轮不再执行剩余语句”。嵌套循环先固定外层 i，再完整走一遍内层 j。</p>
+  </div>
+</section>
+
+<!-- ============================================================ UNIT 7 -->
+<section class="chapter" id="u7" aria-labelledby="u7-title">
+  <h2 class="chapter-title" id="u7-title" data-num="07" data-toc="方法">
+    <span class="ch-num">07</span>
+    <span>方法：定义、调用、参数与返回值<span class="ch-en">Methods · call stack · pass-by-value · decomposition</span></span>
+  </h2>
+
+  <p class="lead">
+    方法把大问题拆成可管理的小块：写一次、到处调用、单独测试。Unit 7 的真正重点是
+    <strong>方法签名、参数如何传递、返回值如何回到调用处</strong>，以及“Java 永远 pass-by-value”这句话到底意味着什么。
+  </p>
+
+  <div class="unit-meta">
+    <span class="chip accent"><b>必考</b> 方法签名</span>
+    <span class="chip"><b>必考</b> pass-by-value</span>
+    <span class="chip"><b>易错</b> 返回引用 ≠ 返回对象</span>
+    <span class="chip"><b>易错</b> 局部变量作用域</span>
+  </div>
+
+  <h3 class="sub-title" id="u7-1" data-num="7.1"><span class="sn">7.1</span>为什么写方法：分治与复用</h3>
+  <div class="card-grid">
+    <div class="card"><span class="big">Divide</span><h4>Divide and conquer</h4><p>把大问题拆成小问题，每个方法只做一件事，易读、易测、易修。</p></div>
+    <div class="card"><span class="big">Reuse</span><h4>Code reuse</h4><p>同一个任务只写一次，在需要的地方调用；修 bug 也只改一处。</p></div>
+    <div class="card"><span class="big">Abstraction</span><h4>隐藏细节</h4><p><code>main</code> 只负责协调，不需要知道 Scanner、循环、格式化的细节。</p></div>
+  </div>
+
+  <h4>方法定义 = header + body</h4>
+  ```java title="DisplayMessage.java"
+public static void displayMessage() {
+    System.out.println("Hello");
+}
+```
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>部分</th><th>示例</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>Method modifiers</td><td><code>public static</code></td><td><code>public</code> 可被其他类访问；<code>static</code> 属于类，不需要对象。</td></tr>
+        <tr><td>Return type</td><td><code>void</code></td><td><code>void</code> 表示不返回值；否则写返回值类型。</td></tr>
+        <tr><td>Method name</td><td><code>displayMessage</code></td><td>应描述方法做什么；小驼峰。</td></tr>
+        <tr><td>Parentheses</td><td><code>()</code></td><td>包含 0 个或多个 parameter 的声明。</td></tr>
+        <tr><td>Body</td><td><code>{ ... }</code></td><td>每次调用时执行的语句。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>方法必须写在 class 内，但<strong>不能写在 main 或其他方法内部</strong>。方法可以写在 main 的前面或后面，顺序不影响调用。</p>
+
+  <h4>Method signature（方法签名）</h4>
+  <p>签名 = <strong>方法名 + 参数的类型、数量和顺序</strong>。返回类型、参数名、修饰符都不属于签名。重载和重写都围绕签名判断。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method header</th><th>Signature</th></tr></thead>
+      <tbody>
+        <tr><td><code>public static void displayMessage()</code></td><td><code>displayMessage()</code></td></tr>
+        <tr><td><code>public static void displayMessage(String msg)</code></td><td><code>displayMessage(String)</code></td></tr>
+        <tr><td><code>public static int sum(int num1, int num2)</code></td><td><code>sum(int, int)</code></td></tr>
+        <tr><td><code>public static double sum(double a, double b)</code></td><td><code>sum(double, double)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title" id="u7-2" data-num="7.2"><span class="sn">7.2</span>调用方法与 call stack</h3>
+  <p><code>main</code> 在程序启动时自动调用；其他方法只有在被调用时才执行。调用时只写方法名和参数，不写 <code>public</code>/<code>static</code>/返回类型。</p>
+  ```java title="CallDemo.java"
+public class CallDemo {
+    public static void main(String[] args) {
+        System.out.println("Before the call");
+        displayMessage();
+        System.out.println("After the call");
+    }
+
+    public static void displayMessage() {
+        System.out.println("Hello from displayMessage");
+    }
+}
+```
+  <div class="console"><span class="tag">Program output</span>Before the call
+Hello from displayMessage
+After the call</div>
+
+  <h4>Stack（LIFO）</h4>
+  <p>Java 的 call stack 是 <strong>Last In, First Out</strong>：最后被调用的方法，最先执行完并返回。每次方法调用都会压入一个 <strong>stack frame</strong>；方法返回时弹出。</p>
+  <div class="memory">
+    <div class="memory-row"><span class="memory-box obj">main()</span><span class="memory-arrow">push →</span><span class="memory-box ref">deep()</span><span class="memory-arrow">push →</span><span class="memory-box ref">deeper()</span><span class="muted small">栈顶是当前正在运行的方法</span></div>
+  </div>
+  <p>每个 frame 保存：该方法的局部变量、参数、返回地址（方法结束后回到调用者的哪一行）。局部变量只在自己的 frame 中可见，所以不同方法可以使用同名变量而互不干扰。</p>
+
+  ```java title="StackDemo.java"
+public class StackDemo {
+    public static void main(String[] args) {
+        System.out.println("A");
+        first();
+        System.out.println("D");
+    }
+    public static void first() {
+        second();
+        System.out.println("B");
+    }
+    public static void second() {
+        System.out.println("C");
+    }
+}
+```
+  <div class="console"><span class="tag">Program output</span>A
+C
+B
+D</div>
+  <p>追踪方法：main 打印 A → 调 first → first 调 second → second 打印 C 并返回 → first 打印 B 并返回 → main 打印 D。输出顺序不是代码的书写顺序，而是<strong>调用/返回顺序</strong>。</p>
+
+  <h3 class="sub-title" id="u7-3" data-num="7.3"><span class="sn">7.3</span>参数、实参与 Java 的 pass-by-value</h3>
+  <p><strong>Argument</strong> 是调用时传入的值；<strong>parameter</strong> 是方法 header 中接收该值的变量。参数在方法内部就是局部变量。</p>
+  ```java title="ArgumentsAndParameters.java"
+displayValue(5);                       // 5 是 argument
+
+public static void displayValue(int num) {  // num 是 parameter
+    System.out.println("The value is " + num);
+}
+```
+  <p>调用时，argument 的值被<strong>复制</strong>给 parameter；顺序必须一一对应。类型必须兼容：允许 widening，narrowing 会编译错误。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Call</th><th>Signature</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td><code>showSum(5, 10)</code></td><td><code>showSum(double, double)</code></td><td>可以：int 自动 widening 为 double</td></tr>
+        <tr><td><code>showSum(2.5, 7.0)</code></td><td><code>showSum(double, double)</code></td><td>可以：精确匹配</td></tr>
+        <tr><td><code>showSum(5)</code></td><td><code>showSum(double, double)</code></td><td>错误：参数太少</td></tr>
+        <tr><td><code>showSum("5", "10")</code></td><td><code>showSum(double, double)</code></td><td>错误：String 不能变 double</td></tr>
+        <tr><td><code>displayValue(2.5)</code></td><td><code>displayValue(int)</code></td><td>错误：double 不能自动窄化为 int</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Java 永远 pass-by-value</h4>
+  <p>参数收到的是<strong>实参变量中存储内容的一份拷贝</strong>。对 primitive，拷贝的是数值；对 object，拷贝的是<strong>地址</strong>，不是对象本身。</p>
+  ```java title="PassByValue.java"
+public static void changeNum(int n) {
+    n = 99;                 // 只改副本
+}
+
+public static void main(String[] args) {
+    int x = 5;
+    changeNum(x);
+    System.out.println(x);  // 5
+}
+```
+
+  ```java title="PassReference.java"
+public static void showLength(String str) {
+    System.out.println(str.length());
+    str = "Joe";            // 只改副本的地址，不影响 main 的 name
+}
+
+public static void main(String[] args) {
+    String name = "Warren";
+    showLength(name);
+    System.out.println(name);  // Warren
+}
+```
+
+  <div class="callout exam">
+    <p><strong>关键区分：</strong>方法可以通过拷贝的引用<strong>修改同一个对象的内容</strong>（如果对象可变，例如数组、自己写的类），但<strong>不能改变调用者变量指向哪个对象</strong>。String 不可变，所以给参数重新赋值绝不会改变调用者的字符串。</p>
+  </div>
+
+  <h3 class="sub-title" id="u7-4" data-num="7.4"><span class="sn">7.4</span>返回值：void 与 value-returning</h3>
+  <div class="compare">
+    <div class="card">
+      <h4>void method</h4>
+      <p>执行任务后结束，不返回值；调用时作为一条语句：<code>displayMessage();</code>。</p>
+    </div>
+    <div class="card">
+      <h4>value-returning method</h4>
+      <p>执行任务并把一个值送回调用处；调用通常出现在表达式/赋值中：<code>int n = Integer.parseInt("700");</code>。</p>
+    </div>
+  </div>
+
+  ```java title="SumMethod.java"
+public static int sum(int num1, int num2) {
+    int result;
+    result = num1 + num2;
+    return result;          // 结束方法，把 result 的值送回调用者
+}
+```
+  <ul>
+    <li><code>return</code> 立即结束方法；同一路径上不能有不可达语句。</li>
+    <li>返回类型必须与 <code>return</code> 表达式的类型兼容；<code>void</code> 方法不能返回值，但可以写 <code>return;</code> 提前结束。</li>
+    <li>一个方法<strong>最多返回一个值</strong>（一个 primitive 或一个引用）。需要返回多个值时，可以返回数组/对象，或通过参数传入可变对象修改。</li>
+    <li>返回对象时，返回的是引用的拷贝，不是对象的深拷贝。</li>
+  </ul>
+
+  ```java title="IsValid.java"
+public static boolean isValid(int number) {
+    boolean status;
+    if (number >= 1 && number <= 100)
+        status = true;
+    else
+        status = false;
+    return status;
+
+    // 更简洁：return number >= 1 && number <= 100;
+}
+```
+
+  ```java title="FullName.java"
+public static String fullName(String first, String last) {
+    String name = first + " " + last;
+    return name;            // 返回新 String 对象的引用
+}
+```
+
+  <h3 class="sub-title" id="u7-5" data-num="7.5"><span class="sn">7.5</span>方法文档：javadoc 与 @param / @return</h3>
+  ```java title="DocumentedSum.java"
+/**
+ * The sum method returns the sum of its two parameters.
+ *
+ * @param num1 The first number to be added.
+ * @param num2 The second number to be added.
+ * @return The sum of num1 and num2.
+ */
+public static int sum(int num1, int num2) {
+    int result = num1 + num2;
+    return result;
+}
+```
+  <ul>
+    <li>文档注释 <code>/** ... */</code> 写在 class/method header 之前。</li>
+    <li><code>@param</code> 每个参数一行，按声明顺序；说明它代表什么。</li>
+    <li><code>@return</code> 说明返回值；<code>void</code> 方法没有 <code>@return</code>。</li>
+    <li>文档是给“调用者”看的：不读方法体也能知道传什么、得到什么。</li>
+  </ul>
+
+  <h3 class="sub-title" id="u7-6" data-num="7.6"><span class="sn">7.6</span>用方法解决问题：functional decomposition</h3>
+  <p>把大问题拆成多个方法，每个方法一个职责。例如销售报告：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>方法</th><th>职责</th><th>输入 → 输出</th></tr></thead>
+      <tbody>
+        <tr><td><code>main</code></td><td>协调流程</td><td>无 → 无</td></tr>
+        <tr><td><code>getTotalSales(days)</code></td><td>读取每天销售额并累加</td><td>天数 → 总额</td></tr>
+        <tr><td><code>displayResults(total, avg)</code></td><td>格式化输出</td><td>总额、平均 → 无（void）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  ```java title="SalesReport.java"
+import java.util.Scanner;
+
+public class SalesReport {
+    public static void main(String[] args) {
+        final int NUM_DAYS = 30;
+        double totalSales = getTotalSales(NUM_DAYS);
+        double averageSales = totalSales / NUM_DAYS;
+        displayResults(totalSales, averageSales);
+    }
+
+    public static double getTotalSales(int days) {
+        Scanner keyboard = new Scanner(System.in);
+        double total = 0.0;
+        for (int i = 1; i <= days; i++) {
+            System.out.print("Day " + i + ": ");
+            total += keyboard.nextDouble();
+        }
+        return total;
+    }
+
+    public static void displayResults(double total, double avg) {
+        System.out.printf("Total sales: $%,.2f%n", total);
+        System.out.printf("Average daily sales: $%,.2f%n", avg);
+    }
+}
+```
+
+  <h3 class="sub-title" id="u7-7" data-num="7.7"><span class="sn">7.7</span>Unit 7 易错点与考点清单</h3>
+  <div class="callout danger">
+    <p><strong>1. 方法签名：</strong>name + 参数类型列表；<strong>返回类型不是签名的一部分</strong>。参数名也不属于签名。</p>
+    <p><strong>2. 调用格式：</strong>只写方法名和参数，不能写 <code>public static void</code>。</p>
+    <p><strong>3. void 与 return：</strong>void 方法不能 <code>return 值;</code>；非 void 方法所有路径都必须有返回值。</p>
+    <p><strong>4. 作用域：</strong>方法内局部变量只在该方法 frame 中存在；不同方法可以同名。</p>
+    <p><strong>5. 参数传递：</strong>Java 只有 pass-by-value；对象传递的是引用的值（地址的拷贝）。</p>
+    <p><strong>6. 返回引用：</strong>返回对象时只返回地址，不复制对象；调用者拿到的是同一个对象。</p>
+    <p><strong>7. main 位置：</strong>方法不能写在 main 里面；所有方法都是 class 的成员。</p>
+  </div>
+  <div class="callout exam">
+    <p><strong>常见大题：</strong>写一个 <code>static</code> 方法完成指定计算（如 BMI、isSorted、数组最大值）；给方法调用判断是否编译；给 pass-by-value 代码问输出；给调用栈问打印顺序。</p>
+  </div>
+</section>
+
+<!-- ============================================================ UNIT 8 -->
+<section class="chapter" id="u8" aria-labelledby="u8-title">
+  <h2 class="chapter-title" id="u8-title" data-num="08" data-toc="数组">
+    <span class="ch-num">08</span>
+    <span>数组：一维、二维、对象数组与可变参数<span class="ch-en">Arrays · 2D · copies · methods · varargs</span></span>
+  </h2>
+
+  <p class="lead">
+    数组把“同一类型的多个值”放在一个名字下，用下标访问。Unit 8 的所有难点几乎都围绕三件事：
+    <strong>下标从 0 开始、length 是字段、数组变量存的是地址</strong>。把这三件事记牢，复制、比较、传参、二维数组都不会乱。
+  </p>
+
+  <div class="unit-meta">
+    <span class="chip accent"><b>必考</b> 数组遍历</span>
+    <span class="chip"><b>必考</b> 引用复制 vs 元素复制</span>
+    <span class="chip"><b>易错</b> 下标越界</span>
+    <span class="chip"><b>易错</b> length vs length()</span>
+  </div>
+
+  <h3 class="sub-title" id="u8-1" data-num="8.1"><span class="sn">8.1</span>为什么需要数组：声明、创建与访问</h3>
+  <p>没有数组时，每个值一个变量，无法用循环统一处理；数组是<strong>同一类型、带下标的一串数据</strong>，一个名字就能访问全部元素。</p>
+
+  ```java title="ArrayBasics.java"
+int[] numbers;              // 1. 声明引用变量
+numbers = new int[6];       // 2. 创建 6 个 int 的数组
+
+int[] values = new int[6];  // 声明 + 创建
+int[] days = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}; // 初始化列表
+```
+  <ul>
+    <li>数组是<strong>对象</strong>，<code>numbers</code> 保存数组在 heap 中的地址。</li>
+    <li><code>new int[6]</code> 在 heap 中分配 6 个 int，全部初始化为 0，并返回地址。</li>
+    <li>元素类型可以是任何类型，但一个数组只能存一种类型。</li>
+    <li>长度必须是<strong>非负整数</strong>，可以是 literal、常量或变量；创建后不能改变大小。</li>
+    <li>下标从 <strong>0</strong> 开始，最后一个下标是 <code>length - 1</code>。</li>
+  </ul>
+
+  <div class="memory">
+    <div class="memory-row"><span class="memory-box ref">numbers</span><span class="memory-arrow">→</span><span class="memory-box obj">[0] 0</span><span class="memory-box obj">[1] 0</span><span class="memory-box obj">[2] 0</span><span class="memory-box obj">[3] 0</span><span class="memory-box obj">[4] 0</span><span class="memory-box obj">[5] 0</span></div>
+    <div class="memory-row"><span class="muted small">默认值：int 0，double 0.0，boolean false，引用类型 null。</span></div>
+  </div>
+
+  <h4>用循环处理数组</h4>
+  ```java title="ArrayDemo2.java"
+import java.util.Scanner;
+
+public class ArrayDemo2 {
+    public static void main(String[] args) {
+        final int NUM_EMPLOYEES = 3;
+        int[] hours = new int[NUM_EMPLOYEES];
+        Scanner keyboard = new Scanner(System.in);
+
+        for (int i = 0; i < NUM_EMPLOYEES; i++) {
+            System.out.print("Employee " + (i + 1) + ": ");
+            hours[i] = keyboard.nextInt();
+        }
+
+        System.out.println("The hours you entered are:");
+        for (int i = 0; i < NUM_EMPLOYEES; i++) {
+            System.out.println(hours[i]);
+        }
+    }
+}
+```
+
+  <h4>边界与 off-by-one</h4>
+  ```java title="Bounds.java"
+int[] values = new int[10];      // 合法下标 0..9
+
+// 错误：i <= 10 会让 i 到达 10
+for (int i = 0; i <= 10; i++) {
+    values[i] = 99;
+}
+// ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10
+```
+  <div class="callout exam">
+    <p><strong>标准写法：</strong><code>for (int i = 0; i &lt; values.length; i++)</code>。用 <code>length</code> 而不是硬编码 10，数组大小改变时循环仍然正确。</p>
+  </div>
+
+  <h4>另一种声明方式</h4>
+  <div class="compare">
+    <div class="card good">
+      <h4>推荐</h4>
+      <p><code>int[] numbers;</code><br>类型读作“array of int”，括号跟类型走。</p>
+    </div>
+    <div class="card">
+      <h4>也允许</h4>
+      <p><code>int numbers[];</code><br>效果相同，但一行声明多个时容易误解。</p>
+    </div>
+  </div>
+  <div class="callout warn">
+    <p><code>int numbers[], codes[], scores;</code> 中只有 <code>scores</code> 是 int，前两个是数组；<code>int[] numbers, codes, scores;</code> 才是三个数组。推荐把 <code>[]</code> 放在类型后面。</p>
+  </div>
+
+  <h3 class="sub-title" id="u8-2" data-num="8.2"><span class="sn">8.2</span>处理数组：length、增强 for、复制与比较</h3>
+  <h4>length 字段</h4>
+  ```java title="LengthDemo.java"
+double[] temperatures = new double[25];
+int size = temperatures.length;      // 25，注意没有括号
+
+for (int i = 0; i < temperatures.length; i++) {
+    System.out.println("Temperature " + i + ": " + temperatures[i]);
+}
+```
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>数组</th><th>String</th></tr></thead>
+      <tbody>
+        <tr><td>长度</td><td><code>array.length</code>（字段）</td><td><code>str.length()</code>（方法）</td></tr>
+        <tr><td>括号</td><td>没有</td><td>必须有</td></tr>
+        <tr><td>类型</td><td><code>int</code>，创建后固定</td><td>返回字符个数</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Enhanced for loop（for-each）</h4>
+  ```java title="EnhancedFor.java"
+int[] numbers = {3, 6, 9};
+for (int val : numbers) {
+    System.out.println("The next value is " + val);
+}
+```
+  <div class="console"><span class="tag">Program output</span>The next value is 3
+The next value is 6
+The next value is 9</div>
+  <ul>
+    <li>适合“按顺序读取每个元素，不需要下标”的场景。</li>
+    <li><code>val</code> 是元素的<strong>副本</strong>：<code>val = 0;</code> 不会修改数组。</li>
+    <li>不能用来改变元素、跳过某些元素或需要知道当前位置的场景。</li>
+  </ul>
+
+  <h4>数组赋值不是复制</h4>
+  ```java title="SameArray.java"
+int[] array1 = {2, 4, 6, 8, 10};
+int[] array2 = array1;      // 只复制地址，不是复制元素
+array1[0] = 200;
+array2[4] = 1000;
+
+System.out.println(array1[0] + " " + array2[0]); // 200 200
+```
+  <p>要真正复制，必须创建新数组并逐个元素复制：</p>
+  ```java title="CopyArray.java"
+int[] firstArray = {5, 10, 15, 20, 25};
+int[] secondArray = new int[firstArray.length];
+
+for (int i = 0; i < firstArray.length; i++) {
+    secondArray[i] = firstArray[i];
+}
+```
+
+  <h4>数组比较</h4>
+  ```java title="CompareArrays.java"
+int[] firstArray  = {2, 4, 6, 8, 10};
+int[] secondArray = {2, 4, 6, 8, 10};
+System.out.println(firstArray == secondArray);   // false
+
+boolean arraysEqual = true;
+if (firstArray.length != secondArray.length)
+    arraysEqual = false;
+
+int i = 0;
+while (arraysEqual && i < firstArray.length) {
+    if (firstArray[i] != secondArray[i])
+        arraysEqual = false;
+    i++;
+}
+System.out.println(arraysEqual);                 // true
+```
+  <div class="callout exam">
+    <p><code>==</code> 只判断两个数组引用是否指向<strong>同一个数组对象</strong>，不比较内容。内容比较要：先比长度，再逐个元素比较。String 数组也不能用 <code>==</code> 比较元素内容。</p>
+  </div>
+
+  <h4>部分填充数组（partially filled array）</h4>
+  <p>数据量未知时，数组按最大可能大小创建，再用一个 count 记录实际存了多少个有效元素。只遍历前 count 个。</p>
+  ```java title="PartiallyFilled.java"
+int[] array = new int[100];
+int count = 0;
+int number;
+
+System.out.print("Enter a number or -1 to quit: ");
+number = keyboard.nextInt();
+
+while (number != -1 && count < array.length) {
+    array[count] = number;
+    count++;
+    System.out.print("Enter a number or -1 to quit: ");
+    number = keyboard.nextInt();
+}
+
+for (int i = 0; i < count; i++) {
+    System.out.println(array[i]);
+}
+```
+
+  <h3 class="sub-title" id="u8-3" data-num="8.3"><span class="sn">8.3</span>数组与方法：传元素 vs 传整个数组</h3>
+  <div class="compare">
+    <div class="card">
+      <h4>传一个元素</h4>
+      <p><code>doubleIt(numbers[0]);</code><br>传入的是元素值的副本；方法内修改 parameter 不影响数组。</p>
+    </div>
+    <div class="card">
+      <h4>传整个数组</h4>
+      <p><code>doubleAll(numbers);</code><br>传入数组引用的副本；方法通过引用修改<strong>同一个数组</strong>的元素，调用者能看到变化。</p>
+    </div>
+  </div>
+
+  ```java title="PassArray.java"
+public static void doubleIt(int n) {
+    n = n * 2;                  // 只改副本
+}
+
+public static void doubleAll(int[] arr) {
+    for (int i = 0; i < arr.length; i++)
+        arr[i] = arr[i] * 2;    // 修改调用者的数组
+}
+```
+
+  ```java title="PassArrayDemo.java"
+public class PassArrayDemo {
+    public static void main(String[] args) {
+        int[] numbers = {1, 2, 3};
+        doubleIt(numbers[0]);
+        System.out.println(numbers[0]);   // 1
+
+        doubleAll(numbers);
+        System.out.println(numbers[0]);   // 2
+    }
+
+    public static void doubleIt(int n) {
+        n = n * 2;
+    }
+
+    public static void doubleAll(int[] arr) {
+        for (int i = 0; i < arr.length; i++)
+            arr[i] = arr[i] * 2;
+    }
+}
+```
+
+  <div class="callout warn">
+    <p><strong>方法内重新赋值数组参数：</strong><code>arr = new int[3];</code> 只改变局部引用的指向，调用者的数组变量仍然指向原数组（Unit 8 练习题常考）。</p>
+  </div>
+
+  <h4>返回数组引用</h4>
+  ```java title="ReturnArray.java"
+public static double[] getArray() {
+    double[] array = {1.2, 2.3, 4.5, 6.7, 8.9};
+    return array;               // 返回数组的地址
+}
+
+public static void main(String[] args) {
+    double[] values = getArray();
+    for (double num : values)
+        System.out.println(num);
+}
+```
+
+  <h4>常见数组算法</h4>
+  ```java title="ArrayAlgorithms.java"
+int[] numbers = {5, 12, 3, 9};
+
+int highest = numbers[0];
+for (int i = 1; i < numbers.length; i++) {
+    if (numbers[i] > highest)
+        highest = numbers[i];
+}
+
+int lowest = numbers[0];
+for (int i = 1; i < numbers.length; i++) {
+    if (numbers[i] < lowest)
+        lowest = numbers[i];
+}
+
+int total = 0;
+for (int value : numbers)
+    total += value;
+double average = (double) total / numbers.length;
+```
+  <div class="callout tip">
+    <p>最大值/最小值的初始值应设为<strong>数组的第一个元素</strong>，不要设 0。如果所有数都是负数，从 0 开始会得到错误的最大值。</p>
+  </div>
+
+  <h3 class="sub-title" id="u8-4" data-num="8.4"><span class="sn">8.4</span>对象数组与 String 数组</h3>
+  ```java title="StringArray.java"
+String[] names = {"Bill", "Susan", "Steven", "Jean"};
+System.out.println(names[0].toUpperCase());   // BILL
+char letter = names[3].charAt(0);             // 'J'
+
+String[] empty = new String[4];               // 每个元素都是 null
+// empty[0].length();                         // NullPointerException
+```
+  <p>String 数组的每个元素是一个<strong>引用</strong>，指向一个 String 对象。用 <code>new String[4]</code> 创建后，元素默认是 <code>null</code>，必须逐个赋值才能调用方法。</p>
+
+  ```java title="ParallelArrays.java"
+String[] months = {"January", "February", "March", "April"};
+int[] days = {31, 28, 31, 30};
+
+for (int i = 0; i < months.length; i++) {
+    System.out.println(months[i] + " has " + days[i] + " days.");
+}
+```
+  <p><strong>Parallel arrays</strong>：两个数组用同一个下标描述同一实体。它们长度应一致，逻辑上要同步维护。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>写法</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>names.length</code></td><td>数组的长度（字段）</td></tr>
+        <tr><td><code>names[i].length()</code></td><td>第 i 个 String 的字符数（方法）</td></tr>
+        <tr><td><code>names[i]</code></td><td>第 i 个 String 的引用；可能是 null</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title" id="u8-5" data-num="8.5"><span class="sn">8.5</span>二维数组与 ragged array</h3>
+  <p>二维数组是“数组的数组”：第一维是行，第二维是列。声明需要两组方括号和两个 size declarator。</p>
+  ```java title="TwoDArray.java"
+double[][] scores = new double[3][4];   // 3 行 × 4 列
+scores[2][1] = 95.0;                    // 行 2，列 1
+
+int[][] numbers = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};
+```
+
+  <h4>遍历与行/列求和</h4>
+  ```java title="TwoDLoops.java"
+for (int row = 0; row < scores.length; row++) {
+    for (int col = 0; col < scores[row].length; col++) {
+        System.out.print(scores[row][col] + " ");
+    }
+    System.out.println();
+}
+
+int total = 0;
+for (int row = 0; row < numbers.length; row++) {
+    for (int col = 0; col < numbers[row].length; col++) {
+        total += numbers[row][col];
+    }
+}
+System.out.println("The total is " + total);   // 45
+```
+
+  <h4>length 在二维数组中的含义</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>表达式</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>numbers.length</code></td><td>行数（外层数组的长度）</td></tr>
+        <tr><td><code>numbers[row].length</code></td><td>该行的列数</td></tr>
+        <tr><td><code>numbers[row][col]</code></td><td>第 row 行、第 col 列的元素</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Ragged array（参差数组）</h4>
+  ```java title="RaggedArray.java"
+int[][] ragged = new int[4][];   // 4 行，但列数未定
+ragged[0] = new int[3];
+ragged[1] = new int[4];
+ragged[2] = new int[5];
+ragged[3] = new int[6];
+
+for (int row = 0; row < ragged.length; row++) {
+    for (int col = 0; col < ragged[row].length; col++) {
+        System.out.print(ragged[row][col] + " ");
+    }
+    System.out.println();
+}
+```
+  <p>每一行都是独立的数组对象，可以有不同长度。遍历时必须用 <code>ragged[row].length</code>，不能假设所有行列数相同。</p>
+
+  <h4>超过二维</h4>
+  ```java title="ThreeDArray.java"
+double[][][] seats = new double[3][3][4];
+// seats[page][row][col]：三层下标，三层嵌套循环
+```
+
+  <h3 class="sub-title" id="u8-6" data-num="8.6"><span class="sn">8.6</span>命令行参数与可变参数</h3>
+  <h4>Command-line arguments</h4>
+  <p><code>main</code> 的参数 <code>String[] args</code> 是操作系统在启动程序时传入的字符串数组。</p>
+  ```java title="CommandLine.java"
+public class CommandLine {
+    public static void main(String[] args) {
+        for (int i = 0; i < args.length; i++) {
+            System.out.println(args[i]);
+        }
+    }
+}
+```
+  ```bash title="Terminal"
+javac CommandLine.java
+java CommandLine How does this work?
+```
+  <p>输出 <code>How</code>、<code>does</code>、<code>this</code>、<code>work?</code>，分别对应 <code>args[0]</code> 到 <code>args[3]</code>。参数名不必叫 args，但类型必须是 <code>String[]</code>。</p>
+
+  <h4>Varargs（可变长度参数）</h4>
+  ```java title="VarargsDemo1.java"
+public static int sum(int... numbers) {
+    int total = 0;
+    for (int val : numbers)
+        total += val;
+    return total;
+}
+
+sum(10, 20);              // 30
+sum(10, 20, 30, 40);      // 100
+sum(10, 20, 30, 40, 50, 60); // 210
+```
+  <p><code>int... numbers</code> 在方法内部就是一个 <code>int[]</code>；可以用 <code>numbers.length</code>、<code>numbers[i]</code> 和增强 for。varargs 必须是参数列表的最后一个参数。</p>
+
+  <h3 class="sub-title" id="u8-7" data-num="8.7"><span class="sn">8.7</span>Unit 8 易错点与考点清单</h3>
+  <div class="callout danger">
+    <p><strong>1.</strong> 下标 0 到 <code>length−1</code>；<code>i &lt;= length</code> 会越界。</p>
+    <p><strong>2.</strong> <code>array.length</code> 没有括号；<code>String.length()</code> 有括号。</p>
+    <p><strong>3.</strong> <code>array2 = array1</code> 只复制地址；改一个会影响另一个。真正复制要逐元素。</p>
+    <p><strong>4.</strong> <code>==</code> 比较数组地址；内容比较要逐元素。</p>
+    <p><strong>5.</strong> 增强 for 的循环变量是副本，不能用来修改数组元素。</p>
+    <p><strong>6.</strong> <code>new String[n]</code> 的元素默认 null；调用方法前必须赋值。</p>
+    <p><strong>7.</strong> 二维数组 <code>numbers.length</code> 是行数，<code>numbers[row].length</code> 是该行列数。</p>
+    <p><strong>8.</strong> 传整个数组可以修改元素；在方法内重新 <code>new</code> 数组不会改变调用者的引用。</p>
+  </div>
+  <div class="callout exam">
+    <p><strong>典型题：</strong>给数组和循环问输出/越界；复制与比较；最大值/平均值；二维数组的行列求和；String 数组的 null 问题；varargs 调用。</p>
+  </div>
+</section>

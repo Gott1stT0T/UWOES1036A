@@ -1,0 +1,1760 @@
+<!-- ============================================================ EXAM BANK -->
+<section class="chapter" id="exam-bank" aria-labelledby="exam-bank-title">
+  <h2 class="chapter-title" id="exam-bank-title" data-num="12" data-toc="往年真题">
+    <span class="ch-num">12</span>
+    <span>往年真题与完整解析<span class="ch-en">2019–2021 finals · mock exam · answer keys</span></span>
+  </h2>
+
+  <p class="lead">
+    这里按“先做题、后看答案”的方式整理了你提供的全部试卷：2019、2020、2021 三套 Final，以及一套 44 题的 Mock Exam。
+    每道题的答案默认折叠；先自己在纸上/IDE 里写，再展开对照。所有代码都可以直接复制运行。
+  </p>
+
+  <div class="exam-banner">
+    <h4>先说明一个命名问题</h4>
+    <p>你给的 4 份文件标题都是 <strong>Final Examination</strong> 或 <strong>Mock Exam</strong>，不是 Midterm。为了不伪造“往年 midterm”，这里按真实来源标注为“往年真题”。如果你要准备的是前半学期的 Midterm，重点看 Unit 1–7，尤其是输出追踪、循环、方法和数组；具体范围仍以 OWL / 老师通知为准。</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>试卷</th><th>题量 / 分值</th><th>形式</th><th>建议用时</th><th>主要覆盖</th></tr></thead>
+      <tbody>
+        <tr><td>2019 Final</td><td>20 题（10 输出 + 10 编程）</td><td>闭卷纸笔</td><td>3 小时</td><td>数组、循环、方法、类、继承、接口、文件</td></tr>
+        <tr><td>2020 Final</td><td>5 题 × 20 分</td><td>IntelliJ 项目提交</td><td>3 小时</td><td>回文、银行账户继承、文件、类、发票</td></tr>
+        <tr><td>2021 Final</td><td>5 题 × 20 分（Q3 10 分）</td><td>IntelliJ 项目提交</td><td>3 小时</td><td>Random、接口、文件、继承、association</td></tr>
+        <tr><td>Mock Exam</td><td>44 题 / 100 分</td><td>选择 + 输出 + 编程</td><td>3 小时</td><td>全学期综合</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout exam">
+    <p><strong>做题顺序建议：</strong>先花 5 分钟浏览全卷，把“能拿满的模板题”（类 + 构造器 + getter/setter + toString）标出来；输出追踪题控制在每题 3–5 分钟；最后留 15 分钟检查构造器顺序、数组越界、String 比较和文件关闭。</p>
+  </div>
+
+  <!-- ------------------------------------------------------------ 2019 -->
+  <h3 class="sub-title" id="ex-2019" data-num="E1"><span class="sn">E1</span>2019 Final：20 题完整答案</h3>
+  <div class="exam-meta">
+    <span class="chip">Sunday, Dec 8, 2019</span>
+    <span class="chip">3 hours</span>
+    <span class="chip">20 questions</span>
+    <span class="chip warm">纸笔考试</span>
+  </div>
+
+  <h4>Part 1：输出追踪（Q1–Q10）</h4>
+  <details class="qa">
+    <summary><span class="qtag">Q1</span>int 数组默认值：<code>new int[3]</code> 的 <code>x[0]</code> 是多少？</summary>
+    <div class="qa-body">
+      ```java title="Q1.java"
+      public class IntArray {
+          public static void main(String[] args) {
+              int[] x = new int[3];
+              System.out.println("x[0] is " + x[0]);
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b> <code>x[0] is 0</code>。数组元素创建后自动初始化为 0。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q2</span>while 数字反转：<code>xMethod(6301)</code> 返回什么？</summary>
+    <div class="qa-body">
+      ```java title="Q2.java"
+      public class WhileLoop {
+          public static void main(String[] args) {
+              System.out.println(xMethod(6301));
+          }
+          public static int xMethod(int number) {
+              int result = 0;
+              while (number != 0) {
+                  int remainder = number % 10;
+                  result = result * 10 + remainder;
+                  number = number / 10;
+              }
+              return result;
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b> <code>1036</code>。每次取最后一位并反向拼接：1 → 10 → 103 → 1036。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q3</span><code>&amp;&amp;</code> 短路：<code>temp/0</code> 会执行吗？</summary>
+    <div class="qa-body">
+      ```java title="Q3.java"
+      int temp = 40;
+      if (temp == 30 && temp / 0 == 4) {
+          System.out.println(1);
+      } else {
+          System.out.println(2);
+      }
+      ```
+      <div class="answer"><b>Output:</b> <code>2</code>。左边 <code>temp == 30</code> 为 false，<code>&amp;&amp;</code> 短路，右边不会求值，所以不会除零。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q4</span>String：<code>equals</code> 与 <code>==</code> 分别输出什么？</summary>
+    <div class="qa-body">
+      ```java title="Q4.java"
+      String s1 = "ES1036a";
+      String s2 = "ES1036a";
+      System.out.println(s1.equals(s2));
+      System.out.println(s1 == s2);
+      ```
+      <div class="answer"><b>Output:</b> <code>true</code> 换行 <code>true</code>。两个 literal 指向字符串常量池中的同一对象，所以 <code>==</code> 也为 true；但比较内容仍应使用 <code>equals</code>。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q5</span>数组引用重新赋值后，<code>y</code> 的前两个元素是什么？</summary>
+    <div class="qa-body">
+      ```java title="Q5.java"
+      int[] x = {1, 2, 3, 4};
+      int[] y = x;
+      x = new int[2];
+
+      for (int i = 0; i < x.length; i++)
+          System.out.print(y[i] + " ");
+      ```
+      <div class="answer"><b>Output:</b> <code>1 2 </code>。<code>y</code> 仍指向原来的 4 元素数组；<code>x</code> 改为指向新的 2 元素数组。循环用 <code>x.length</code>，所以只打印前两个。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q6</span><code>this.num</code> 与参数 <code>num</code>：打印多少？</summary>
+    <div class="qa-body">
+      ```java title="Q6.java"
+      public class Calculator {
+          private int num = 100;
+          public void calc(int num) {
+              this.num = num * 10;
+          }
+          public void printNum() {
+              System.out.println(num);
+          }
+          public static void main(String[] args) {
+              Calculator obj = new Calculator();
+              obj.calc(2);
+              obj.printNum();
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b> <code>20</code>。参数 num = 2，<code>this.num = 2 * 10 = 20</code>，覆盖原来的 100。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q7</span>方法调用顺序：main → method1 → method3 → … 输出什么？</summary>
+    <div class="qa-body">
+      ```java title="Q7.java"
+      public static void method1() {
+          System.out.println("I am method 1.");
+      }
+      public static void method2() {
+          method1();
+          System.out.println("I am method 2.");
+      }
+      public static void method3() {
+          method2();
+          System.out.println("I am method 3.");
+          method1();
+      }
+      public static void main(String[] args) {
+          method1();
+          method3();
+      }
+      ```
+      <div class="answer">
+        <b>Output:</b><br>
+        I am method 1.<br>
+        I am method 1.<br>
+        I am method 2.<br>
+        I am method 3.<br>
+        I am method 1.
+      </div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q8</span>多态：Base 引用指向 Derived，<code>DoPrint</code> 调用哪个 <code>Print</code>？</summary>
+    <div class="qa-body">
+      ```java title="Q8.java"
+      class Base {
+          public void Print() { System.out.println("Base"); }
+      }
+      class Derived extends Base {
+          public void Print() { System.out.println("Derived"); }
+      }
+      public class Main {
+          public static void DoPrint(Base o) { o.Print(); }
+          public static void main(String[] args) {
+              Base x = new Base();
+              Base y = new Derived();
+              Derived z = new Derived();
+              DoPrint(x);
+              DoPrint(y);
+              DoPrint(z);
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b> <code>Base</code>, <code>Derived</code>, <code>Derived</code>。动态绑定看对象实际类型：y 与 z 都是 Derived 对象。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q9</span>三层继承的构造器执行顺序？</summary>
+    <div class="qa-body">
+      ```java title="Q9.java"
+      class First  { public First()  { System.out.println("I am first"); } }
+      class Second extends First { public Second() { System.out.println("I am second"); } }
+      class Third extends Second { public Third() { System.out.println("I am third"); } }
+
+      public class MainClass {
+          public static void main(String[] args) {
+              Third c = new Third();
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b> <code>I am first</code>, <code>I am second</code>, <code>I am third</code>。父类构造器从最顶层开始，依次向下。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q10</span>super 调用与字段覆盖：最终 <code>n.i</code> 是多少？</summary>
+    <div class="qa-body">
+      ```java title="Q10.java"
+      class First {
+          int i = 100;
+          public First(int j) {
+              System.out.println(i);      // 100
+              this.i = j * 10;            // i = 200
+          }
+      }
+      class Second extends First {
+          public Second(int j) {
+              super(j);
+              System.out.println(i);      // 200
+              this.i = j * 20;            // i = 400
+          }
+      }
+      public class MainClass {
+          public static void main(String[] args) {
+              Second n = new Second(20);
+              System.out.println(n.i);    // 400
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b> <code>100</code>, <code>200</code>, <code>400</code>。注意 First 的字段 i 在构造器执行前已初始化为 100；super(20) 把它改成 200，Second 再改成 400。</div>
+    </div>
+  </details>
+
+  <h4>Part 2：编程题（Q11–Q20）</h4>
+
+  <details class="qa">
+    <summary><span class="qtag">Q11</span>StringManipulator：城市名长度、大写、小写、首字符</summary>
+    <div class="qa-body">
+      ```java title="StringManipulator.java"
+      import java.util.Scanner;
+
+      public class StringManipulator {
+          public static void main(String[] args) {
+              String city;
+              Scanner keyboard = new Scanner(System.in);
+
+              System.out.print("Enter the name of your favorite city: ");
+              city = keyboard.nextLine();
+
+              System.out.println("Number of characters: " + city.length());
+              System.out.println("Uppercase: " + city.toUpperCase());
+              System.out.println("Lowercase: " + city.toLowerCase());
+              System.out.println("First character: " + city.charAt(0));
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b><code>length()</code> 有括号；<code>charAt(0)</code> 取首字符；空输入会导致 <code>charAt(0)</code> 越界，实际程序可先判空。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q12</span>isSorted：判断 int 数组是否升序</summary>
+    <div class="qa-body">
+      ```java title="isSorted"
+      public static boolean isSorted(int[] arr) {
+          if (arr == null)
+              return false;
+          for (int i = 0; i < arr.length - 1; i++) {
+              if (arr[i] > arr[i + 1])
+                  return false;
+          }
+          return true;
+      }
+      ```
+      <div class="answer"><b>要点：</b>比较相邻元素；循环到 <code>length - 2</code>，避免 <code>i + 1</code> 越界。空数组/单元素数组视为已排序。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q13</span>把嵌套 if-else 改写成 switch</summary>
+    <div class="qa-body">
+      ```java title="getLetterGrade"
+      public char getLetterGrade(double score) {
+          char grade;
+          switch ((int) score / 10) {
+              case 10:
+              case 9:
+                  grade = 'A';
+                  break;
+              case 8:
+                  grade = 'B';
+                  break;
+              case 7:
+                  grade = 'C';
+                  break;
+              case 6:
+                  grade = 'D';
+                  break;
+              default:
+                  grade = 'F';
+          }
+          return grade;
+      }
+      ```
+      <div class="answer"><b>要点：</b>switch 不能直接写范围，所以用 <code>(int) score / 10</code> 映射到十位；100 分得到 10，需要和 9 一起落到 A。低于 0 或高于 100 的输入应另行校验。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q14</span>BMI：weight、height → 分类输出</summary>
+    <div class="qa-body">
+      ```java title="BMICalculator.java"
+      public static void bmi(double weight, double height) {
+          double bmi = weight * 703 / (height * height);
+          System.out.printf("BMI: %.2f%n", bmi);
+
+          if (bmi < 18.5)
+              System.out.println("Underweight");
+          else if (bmi <= 25)
+              System.out.println("Optimal weight");
+          else
+              System.out.println("Overweight");
+      }
+      ```
+      <div class="answer"><b>要点：</b>括号包住 <code>height * height</code>；18.5 ≤ BMI ≤ 25 为 optimal；边界按题意包含 25。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q15</span>do-while：两数相加，问是否继续</summary>
+    <div class="qa-body">
+      ```java title="AddRepeat.java"
+      import java.util.Scanner;
+
+      public class AddRepeat {
+          public static void main(String[] args) {
+              Scanner keyboard = new Scanner(System.in);
+              String again;
+
+              do {
+                  System.out.print("Enter first number: ");
+                  double a = keyboard.nextDouble();
+                  System.out.print("Enter second number: ");
+                  double b = keyboard.nextDouble();
+                  System.out.println("Sum: " + (a + b));
+
+                  System.out.print("Do you want to continue? (yes/no): ");
+                  again = keyboard.next();
+              } while (again.equalsIgnoreCase("yes"));
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b>do-while 至少执行一次；<code>} while (...);</code> 有分号；用 <code>equalsIgnoreCase</code> 处理 YES/yes。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q16</span>Car 类：yearModel、make、speed、accelerate/brake</summary>
+    <div class="qa-body">
+      ```java title="Car.java"
+      public class Car {
+          private int yearModel;
+          private String make;
+          private int speed;
+
+          public Car(int y, String m) {
+              yearModel = y;
+              make = m;
+              speed = 0;
+          }
+
+          public void setYearModel(int y) { yearModel = y; }
+          public void setMake(String m) { make = m; }
+          public void setSpeed(int s) { speed = s; }
+
+          public int getYearModel() { return yearModel; }
+          public String getMake() { return make; }
+          public int getSpeed() { return speed; }
+
+          public void accelerate() { speed += 5; }
+          public void brake() { speed -= 5; }
+      }
+      ```
+      <div class="answer"><b>要点：</b>构造器只接收 yearModel/make，speed 显式设 0；accelerate/brake 每次 ±5。若要求 speed 不能为负，可在 brake 中加保护。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q17</span>Course + 读取 courses.txt（50 行）</summary>
+    <div class="qa-body">
+      ```java title="Course.java"
+      public class Course {
+          private String number;
+          private String title;
+
+          public Course(String number, String title) {
+              this.number = number;
+              this.title = title;
+          }
+
+          public String getCourse() {
+              return number + ": " + title;
+          }
+      }
+      ```
+      ```java title="CourseReader.java"
+      import java.io.File;
+      import java.util.Scanner;
+
+      public class CourseReader {
+          public static void main(String[] args) throws Exception {
+              Course[] courses = new Course[50];
+              Scanner file = new Scanner(new File("courses.txt"));
+              int count = 0;
+
+              while (file.hasNextLine() && count < courses.length) {
+                  String line = file.nextLine().trim();
+                  if (line.isEmpty()) continue;
+
+                  // 第一部分是课程号，剩余部分是课程名（可能含空格）
+                  String[] parts = line.split("\\s+", 2);
+                  courses[count] = new Course(parts[0], parts[1]);
+                  count++;
+              }
+              file.close();
+
+              for (int i = 0; i < count; i++) {
+                  System.out.println(courses[i].getCourse());
+              }
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b>split 限制为 2 份，保留标题中的空格；用 count 记录实际读取行数；文件 I/O 需要 <code>import java.io.File;</code>，<code>main</code> 可声明 <code>throws Exception</code> 简化示例。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q18</span>Person、Relatable 接口、Student</summary>
+    <div class="qa-body">
+      ```java title="Relatable.java"
+      public interface Relatable {
+          boolean sameAge(Person p);
+          boolean isOlder(Person p);
+          boolean isYounger(Person p);
+      }
+      ```
+      ```java title="Person.java"
+      public class Person {
+          private String name;
+          private int age;
+
+          public Person(String name, int age) {
+              this.name = name;
+              this.age = age;
+          }
+
+          public String getName() { return name; }
+          public int getAge() { return age; }
+      }
+      ```
+      ```java title="Student.java"
+      public class Student extends Person implements Relatable {
+          private String number;
+
+          public Student(String name, int age, String number) {
+              super(name, age);
+              this.number = number;
+          }
+
+          public String getNumber() { return number; }
+
+          @Override
+          public boolean sameAge(Person p) {
+              return this.getAge() == p.getAge();
+          }
+
+          @Override
+          public boolean isOlder(Person p) {
+              return this.getAge() > p.getAge();
+          }
+
+          @Override
+          public boolean isYounger(Person p) {
+              return this.getAge() < p.getAge();
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b>Student 继承 Person 并实现 Relatable；构造器先用 <code>super(name, age)</code> 初始化父类字段；接口方法必须 public。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q19</span>Shape 抽象类 + Circle/Triangle/Square + Canvas</summary>
+    <div class="qa-body">
+      ```java title="Shape.java"
+      public abstract class Shape {
+          public abstract double getArea();
+      }
+      ```
+      ```java title="Circle.java"
+      public class Circle extends Shape {
+          private double radius;
+
+          public Circle(double r) { radius = r; }
+
+          @Override
+          public double getArea() { return Math.PI * radius * radius; }
+
+          @Override
+          public String toString() {
+              return String.format("I am a circle of area: %.2f", getArea());
+          }
+      }
+      ```
+      ```java title="Triangle.java"
+      public class Triangle extends Shape {
+          private double base;
+          private double height;
+
+          public Triangle(double b, double h) {
+              base = b;
+              height = h;
+          }
+
+          @Override
+          public double getArea() { return 0.5 * base * height; }
+
+          @Override
+          public String toString() {
+              return String.format("I am a triangle of area: %.2f", getArea());
+          }
+      }
+      ```
+      ```java title="Square.java"
+      public class Square extends Shape {
+          private double width;
+
+          public Square(double w) { width = w; }
+
+          @Override
+          public double getArea() { return width * width; }
+
+          @Override
+          public String toString() {
+              return String.format("I am a square of area: %.2f", getArea());
+          }
+      }
+      ```
+      ```java title="Canvas.java"
+      public class Canvas {
+          public static void main(String[] args) {
+              Shape[] shapes = {
+                  new Circle(3),
+                  new Triangle(6, 4),
+                  new Square(5)
+              };
+
+              for (Shape s : shapes) {
+                  System.out.println(s);
+              }
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b><br>I am a circle of area: 28.27<br>I am a triangle of area: 12.00<br>I am a square of area: 25.00<br><b>要点：</b>Shape 抽象方法强制子类实现；多态数组统一遍历；<code>printf</code>/<code>String.format</code> 控制两位小数。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q20</span>Comment、Post、Blogger：组合 + toString</summary>
+    <div class="qa-body">
+      ```java title="Comment.java"
+      public class Comment {
+          private String date;
+          private String statement;
+
+          public Comment(String d, String s) {
+              date = d;
+              statement = s;
+          }
+
+          public String getDate() { return date; }
+          public String getStatement() { return statement; }
+
+          @Override
+          public String toString() {
+              return date + ": " + statement;
+          }
+      }
+      ```
+      ```java title="Post.java"
+      public class Post {
+          private String title;
+          private String body;
+          private int numberOfComments;
+          private Comment[] comments;
+
+          public Post() {
+              title = "";
+              body = "";
+              numberOfComments = 0;
+              comments = new Comment[100];
+          }
+
+          public void setPost(String t, String b) {
+              title = t;
+              body = b;
+          }
+
+          public void setComment(Comment c) {
+              if (numberOfComments < comments.length) {
+                  comments[numberOfComments] = c;
+                  numberOfComments++;
+              }
+          }
+
+          public String getTitle() { return title; }
+          public String getBody() { return body; }
+
+          @Override
+          public String toString() {
+              String result = "Post title: " + title +
+                              "\nPost Body: " + body +
+                              "\nPost Comments:\n";
+              for (int i = 0; i < numberOfComments; i++) {
+                  result += "    " + comments[i] + "\n";
+              }
+              return result;
+          }
+      }
+      ```
+      ```java title="Blogger.java"
+      public class Blogger {
+          public static void main(String[] args) {
+              Post post = new Post();
+              post.setPost("ES1036a", "Final exam is held on Dec 8, 2019");
+              post.setComment(new Comment("Dec 8, 2019-7:00PM",
+                                          "The exam has 20 questions"));
+              post.setComment(new Comment("Dec 8, 2019-7:40PM",
+                                          "The review sessions were very useful"));
+              System.out.println(post);
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b>Post 与 Comment 是 association（has-a）；数组容量 100，numberOfComments 记录有效个数；toString 中调用 Comment 的 toString。</div>
+    </div>
+  </details>
+
+  <!-- ------------------------------------------------------------ 2020 -->
+  <h3 class="sub-title" id="ex-2020" data-num="E2"><span class="sn">E2</span>2020 Final：5 道编程题</h3>
+  <div class="exam-meta">
+    <span class="chip">Friday, Dec 18, 2020</span>
+    <span class="chip">3 hours</span>
+    <span class="chip">5 × 20 marks</span>
+    <span class="chip warm">IntelliJ 项目</span>
+  </div>
+
+  <details class="qa">
+    <summary><span class="qtag">Q1</span>Palindrome：判断整数正读反读是否相同</summary>
+    <div class="qa-body">
+      ```java title="Palindrome.java"
+      import java.util.Scanner;
+
+      public class Palindrome {
+          public static void main(String[] args) {
+              Scanner input = new Scanner(System.in);
+              System.out.print("Enter an integer: ");
+              int number = input.nextInt();
+
+              int temp = number;
+              int reversed = 0;
+
+              while (temp != 0) {
+                  int digit = temp % 10;
+                  reversed = reversed * 10 + digit;
+                  temp /= 10;
+              }
+
+              if (number == reversed)
+                  System.out.println("palindrome number");
+              else
+                  System.out.println("not palindrome number");
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b>用 temp 保留原数、reversed 反向构造；负数也能工作（例如 −121 反转 −121，但按题意通常只测正整数）。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q2</span>BankAccount / CheckingAccount / SavingsAccount + AccountDriver</summary>
+    <div class="qa-body">
+      ```java title="AccountDriver.java"
+      class BankAccount {
+          private static int totalAccounts = 100001;
+          private double balance;
+          private String owner;
+          private String accountNumber;
+
+          public BankAccount() {
+              balance = 0;
+              owner = "";
+              accountNumber = String.valueOf(totalAccounts);
+              totalAccounts++;
+          }
+
+          public BankAccount(String name, double amount) {
+              owner = name;
+              balance = amount;
+              accountNumber = String.valueOf(totalAccounts);
+              totalAccounts++;
+          }
+
+          public void deposit(double amount) {
+              balance += amount;
+          }
+
+          public boolean withdraw(double amount) {
+              if (amount <= balance) {
+                  balance -= amount;
+                  return true;
+              }
+              return false;
+          }
+
+          public double getBalance() { return balance; }
+          public String getOwner() { return owner; }
+          public String getAccountNumber() { return accountNumber; }
+          public void setBalance(double newBalance) { balance = newBalance; }
+          public void setAccountNumber(String newAccNo) { accountNumber = newAccNo; }
+      }
+
+      class CheckingAccount extends BankAccount {
+          private double fee;
+
+          public CheckingAccount(String name, double begBal, double fee) {
+              super(name, begBal);
+              this.fee = fee;
+              setAccountNumber(getAccountNumber() + "-CA");
+          }
+
+          @Override
+          public boolean withdraw(double amount) {
+              double total = amount;
+              if (amount > 100)
+                  total += fee;
+              return super.withdraw(total);
+          }
+      }
+
+      class SavingsAccount extends BankAccount {
+          private double rate;
+
+          public SavingsAccount(String name, double begBal, double rate) {
+              super(name, begBal);
+              this.rate = rate;
+              setAccountNumber(getAccountNumber() + "-S");
+          }
+
+          public void postInterest() {
+              deposit(getBalance() * rate);
+          }
+      }
+
+      public class AccountDriver {
+          public static void main(String[] args) {
+              CheckingAccount account1 = new CheckingAccount("Mike Smith", 3000, .25);
+              System.out.println("Account Number " + account1.getAccountNumber() +
+                      " has been created for " + account1.getOwner());
+              System.out.printf("Initial balance = $%.2f%n", account1.getBalance());
+
+              account1.deposit(1000);
+              System.out.printf("After deposit of $%.2f, balance = $%.2f%n",
+                      1000.0, account1.getBalance());
+
+              if (account1.withdraw(500)) {
+                  System.out.printf("After withdrawal of $%.2f, balance = $%.2f%n",
+                          500.0, account1.getBalance());
+              } else {
+                  System.out.printf("Insufficient funds to withdraw $%.2f%n", 500.0);
+              }
+              System.out.println();
+
+              SavingsAccount account2 = new SavingsAccount("Alex Hunter", 400, 0.005);
+              System.out.println("Account Number " + account2.getAccountNumber() +
+                      " has been created for " + account2.getOwner());
+              System.out.printf("Initial balance = $%.2f%n", account2.getBalance());
+
+              account2.deposit(1000);
+              System.out.printf("After deposit of $%.2f, balance = $%.2f%n",
+                      1000.0, account2.getBalance());
+
+              if (account2.withdraw(450)) {
+                  System.out.printf("After withdrawal of $%.2f, balance = $%.2f%n",
+                          450.0, account2.getBalance());
+              } else {
+                  System.out.printf("Insufficient funds to withdraw $%.2f%n", 450.0);
+              }
+
+              account2.postInterest();
+              System.out.printf("After monthly interest has been posted, balance = $%.2f%n",
+                      account2.getBalance());
+          }
+      }
+      ```
+      <div class="answer">
+        <b>关键输出：</b>100001-CA / 3000.00 / 4000.00 / 3499.75；100002-S / 400.00 / 1400.00 / 950.00 / 954.75。<br>
+        <b>易错：</b>accountNumber 必须先用 super 生成再加后缀；Checking 的 500 元取款要加 0.25 fee；<code>postInterest</code> 用 950 × 0.005 = 4.75。
+      </div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q3</span>GradeBook + GradesManager：读取 grades.txt</summary>
+    <div class="qa-body">
+      ```java title="GradesManager.java"
+      import java.io.File;
+      import java.util.Scanner;
+
+      class GradeBook {
+          private String studentNumber;
+          private int totalNumberOfGrades;
+          private double[] grades;
+          private int gradesArrayIndex;
+
+          public GradeBook(String stNumber, int noGrades) {
+              studentNumber = stNumber;
+              totalNumberOfGrades = noGrades;
+              grades = new double[10];
+              gradesArrayIndex = 0;
+          }
+
+          public String getStudentNumber() { return studentNumber; }
+
+          public void addGrade(double grade) {
+              if (gradesArrayIndex < grades.length) {
+                  grades[gradesArrayIndex] = grade;
+                  gradesArrayIndex++;
+              }
+          }
+
+          public double getFinalGrade() {
+              double sum = 0;
+              for (int i = 0; i < gradesArrayIndex; i++)
+                  sum += grades[i];
+              return sum / totalNumberOfGrades;
+          }
+      }
+
+      public class GradesManager {
+          public static void main(String[] args) throws Exception {
+              GradeBook[] books = new GradeBook[50];
+              Scanner file = new Scanner(new File("grades.txt"));
+              int count = 0;
+
+              while (file.hasNextLine() && count < books.length) {
+                  String[] parts = file.nextLine().trim().split("\\s+");
+                  String student = parts[0];
+                  int n = Integer.parseInt(parts[1]);
+                  GradeBook book = new GradeBook(student, n);
+
+                  for (int i = 0; i < n; i++)
+                      book.addGrade(Double.parseDouble(parts[2 + i]));
+
+                  books[count] = book;
+                  count++;
+              }
+              file.close();
+
+              for (int i = 0; i < count; i++) {
+                  System.out.printf("%s %.2f%n",
+                          books[i].getStudentNumber(),
+                          books[i].getFinalGrade());
+              }
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b>每行第一个 token 是学号，第二个是成绩个数，后面是成绩；<code>getFinalGrade</code> 用 sum / totalNumberOfGrades；输出两位小数。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q4</span>Person / Student / Instructor / Greetings：多态 sayHello</summary>
+    <div class="qa-body">
+      ```java title="Greetings.java"
+      class Person {
+          private String name;
+
+          public Person(String name) { this.name = name; }
+
+          public String getName() { return name; }
+
+          public void sayHello() {
+              System.out.println("Hello Students,");
+              System.out.println("How are you doing today?");
+          }
+      }
+
+      class Student extends Person {
+          private String level;
+
+          public Student(String name, String level) {
+              super(name);
+              this.level = level;
+          }
+
+          @Override
+          public void sayHello() {
+              System.out.println("Dear Professor,");
+              System.out.println("How is your day going?");
+              System.out.println("This is " + getName() + " your " + level + " student.");
+          }
+      }
+
+      class Instructor extends Person {
+          private String course;
+
+          public Instructor(String name, String course) {
+              super(name);
+              this.course = course;
+          }
+
+          @Override
+          public void sayHello() {
+              System.out.println("Hello Students,");
+              System.out.println("How are you doing today?");
+              System.out.println("This is Dr. Ouda, your " + course + "'s instructor.");
+          }
+      }
+
+      public class Greetings {
+          public static void main(String[] args) {
+              Person[] people = {
+                  new Instructor("Ouda", "ES1036a"),
+                  new Student("Jane Doe", "1st year"),
+                  new Student("John Doe", "1st year")
+              };
+
+              for (Person p : people)
+                  p.sayHello();
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b>父类 Person 只保存 name，需要给子类提供 <code>getName()</code>（或把 name 设为 protected）；多态数组统一调用 sayHello，运行时选择子类版本。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q5</span>Item / Invoice / MainProgram：发票与格式化表格</summary>
+    <div class="qa-body">
+      ```java title="MainProgram.java"
+      import java.util.Random;
+
+      class Item {
+          private String code;
+          private String name;
+          private double salePrice;
+          private int quantity;
+
+          public Item(String code, String name, double price, int qty) {
+              this.code = code;
+              this.name = name;
+              this.salePrice = price;
+              this.quantity = qty;
+          }
+
+          public double getPrice() { return salePrice * quantity; }
+          public int getQty() { return quantity; }
+
+          @Override
+          public String toString() {
+              return String.format("%-4s %-30s %3d %10.2f %11.2f",
+                      code, name, quantity, salePrice, getPrice());
+          }
+      }
+
+      class Invoice {
+          private int number;
+          private String date;
+          private final double TAX_PER = 0.13;
+          private String shipTo;
+          private int numberOfItems;
+          private Item[] items;
+
+          public Invoice() {
+              Random rand = new Random();
+              number = 1000 + rand.nextInt(9000); // 1000..9999
+              date = "2020-12-18";
+              shipTo = "";
+              numberOfItems = 0;
+              items = new Item[10];
+          }
+
+          public void addShippingAddress(String address) {
+              shipTo = address;
+          }
+
+          public void addItem(Item item) {
+              if (numberOfItems < items.length) {
+                  items[numberOfItems] = item;
+                  numberOfItems++;
+              }
+          }
+
+          @Override
+          public String toString() {
+              StringBuilder sb = new StringBuilder();
+              sb.append("Invoice number: ").append(number).append("\n");
+              sb.append("Invoice date: ").append(date).append("\n");
+              sb.append("Ship to: ").append(shipTo).append("\n\n");
+              sb.append(String.format("%-4s %-30s %3s %10s %11s%n",
+                      "Code", "Item name", "QTY", "Unit Price", "Total Price"));
+              sb.append("---- ------------------------------ --- ---------- -----------\n");
+
+              double subtotal = 0;
+              for (int i = 0; i < numberOfItems; i++) {
+                  sb.append(items[i]).append("\n");
+                  subtotal += items[i].getPrice();
+              }
+
+              double tax = subtotal * TAX_PER;
+              sb.append(String.format("%n%46s%n", "-----------"));
+              sb.append(String.format("%-36s %20.2f%n", "Subtotal", subtotal));
+              sb.append(String.format("%-36s %20.2f%n", "Tax", tax));
+              sb.append(String.format("%n%-36s %20.2f%n", "Invoice Total", subtotal + tax));
+              sb.append(String.format("%46s", "==========="));
+              return sb.toString();
+          }
+      }
+
+      public class MainProgram {
+          public static void main(String[] args) {
+              Invoice invoice = new Invoice();
+              invoice.addShippingAddress("1151 Richmond Street");
+              invoice.addItem(new Item("CM01", "Computer Monitor", 114.98, 2));
+              invoice.addItem(new Item("DS02", "Display Docking Station", 119.23, 1));
+              invoice.addItem(new Item("MK23", "Keyboard and Mouse Combo", 66.0, 1));
+              System.out.println(invoice);
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b>Item 的 total 是 <code>salePrice * quantity</code>；Invoice 用数组 + numberOfItems 记录有效项；<code>String.format</code> 对齐表格；税额 13%。发票号随机，所以每次运行不同，不能死记 6685。</div>
+    </div>
+  </details>
+
+  <!-- ------------------------------------------------------------ 2021 -->
+  <h3 class="sub-title" id="ex-2021" data-num="E3"><span class="sn">E3</span>2021 Final：5 道编程题</h3>
+  <div class="exam-meta">
+    <span class="chip">Monday, Dec 20, 2021</span>
+    <span class="chip">3 hours</span>
+    <span class="chip">5 questions</span>
+    <span class="chip warm">每个问题一个项目</span>
+  </div>
+
+  <details class="qa">
+    <summary><span class="qtag">Q1</span>10 个随机数（1–100），输出并找最大值</summary>
+    <div class="qa-body">
+      ```java title="RandomMax.java"
+      import java.util.Random;
+
+      public class RandomMax {
+          public static void main(String[] args) {
+              int[] numbers = new int[10];
+              Random rand = new Random();
+
+              for (int i = 0; i < numbers.length; i++) {
+                  numbers[i] = rand.nextInt(100) + 1; // 1..100
+              }
+
+              System.out.println("The array elements are:");
+              for (int n : numbers)
+                  System.out.print(n + " ");
+              System.out.println();
+
+              int largest = numbers[0];
+              for (int i = 1; i < numbers.length; i++) {
+                  if (numbers[i] > largest)
+                      largest = numbers[i];
+              }
+              System.out.println("The largest number is: " + largest);
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b><code>nextInt(100)</code> 是 0..99，要 +1；最大值从 <code>numbers[0]</code> 开始，不要从 0 开始。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q2</span>AgeComparable / Employee：随机年龄 + isYounger + 表格输出</summary>
+    <div class="qa-body">
+      ```java title="EmployeeDemo.java"
+      import java.util.Random;
+
+      interface AgeComparable {
+          boolean isYounger(Employee e);
+      }
+
+      class Employee implements AgeComparable {
+          private String name;
+          private int age;
+          private int idNumber;
+          private String department;
+          private String position;
+
+          public Employee(String n, int id) {
+              name = n;
+              idNumber = id;
+              department = "";
+              position = "";
+              Random rand = new Random();
+              age = 30 + rand.nextInt(21); // 30..50
+          }
+
+          public void setDepartment(String d) { department = d; }
+          public void setPosition(String p) { position = p; }
+
+          public String getName() { return name; }
+          public int getAge() { return age; }
+          public int getIdNumber() { return idNumber; }
+          public String getDepartment() { return department; }
+          public String getPosition() { return position; }
+
+          @Override
+          public boolean isYounger(Employee e) {
+              return this.age < e.age;
+          }
+      }
+
+      public class EmployeeDemo {
+          public static void main(String[] args) {
+              Employee e1 = new Employee("Susan Meyers", 47899);
+              e1.setDepartment("Accounting");
+              e1.setPosition("Vice President");
+
+              Employee e2 = new Employee("Mark Jones", 39119);
+              e2.setDepartment("IT");
+              e2.setPosition("Programmer");
+
+              Employee younger = e1.isYounger(e2) ? e1 : e2;
+              Employee older   = (younger == e1) ? e2 : e1;
+
+              System.out.printf("%-20s %3s %-9s %-15s %-15s%n",
+                      "Name", "Age", "ID number", "Department", "Position");
+              System.out.println("==================== === ========= =============== ===============");
+              System.out.printf("%-20s %3d %-9d %-15s %-15s%n",
+                      younger.getName(), younger.getAge(), younger.getIdNumber(),
+                      younger.getDepartment(), younger.getPosition());
+              System.out.printf("%-20s %3d %-9d %-15s %-15s%n",
+                      older.getName(), older.getAge(), older.getIdNumber(),
+                      older.getDepartment(), older.getPosition());
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b>年龄随机，实际输出不一定是 36/50；关键是 younger 先打印。接口方法 public；构造器初始化空字符串。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q3</span>BankAccount + 读取 deposits.txt / withdrawals.txt</summary>
+    <div class="qa-body">
+      ```java title="BankFileDemo.java"
+      import java.io.File;
+      import java.util.Scanner;
+
+      class BankAccount {
+          private double balance;
+
+          public BankAccount(double balance) {
+              this.balance = balance;
+          }
+
+          public void deposit(double amount) {
+              balance += amount;
+          }
+
+          public void withdraw(double amount) {
+              balance -= amount;
+          }
+
+          public double getBalance() {
+              return balance;
+          }
+      }
+
+      public class BankFileDemo {
+          public static void main(String[] args) throws Exception {
+              BankAccount account = new BankAccount(500.00);
+
+              Scanner deposits = new Scanner(new File("deposits.txt"));
+              while (deposits.hasNextDouble())
+                  account.deposit(deposits.nextDouble());
+              deposits.close();
+
+              Scanner withdrawals = new Scanner(new File("withdrawals.txt"));
+              while (withdrawals.hasNextDouble())
+                  account.withdraw(withdrawals.nextDouble());
+              withdrawals.close();
+
+              System.out.printf("The ending balance is: $%.2f%n", account.getBalance());
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b> <code>The ending balance is: $611.17</code>。500 + 341.47 − 230.30 = 611.17。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q4</span>Winners / First / Second / Third + Announcement</summary>
+    <div class="qa-body">
+      ```java title="Announcement.java"
+      abstract class Winners {
+          public abstract String congratulate();
+      }
+
+      class First extends Winners {
+          private String name;
+          public First(String name) { this.name = name; }
+
+          @Override
+          public String congratulate() {
+              return "Congratulations " + name + "! you have won the first place";
+          }
+      }
+
+      class Second extends Winners {
+          private String name;
+          public Second(String name) { this.name = name; }
+
+          @Override
+          public String congratulate() {
+              return "Congratulations " + name + "! you have won the second place";
+          }
+      }
+
+      class Third extends Winners {
+          private String name;
+          public Third(String name) { this.name = name; }
+
+          @Override
+          public String congratulate() {
+              return "Congratulations " + name + "! you have won the third place";
+          }
+      }
+
+      public class Announcement {
+          public static void main(String[] args) {
+              Winners[] winners = {
+                  new First("John"),
+                  new Second("Mike"),
+                  new Third("Jane")
+              };
+              for (int i = 0; i < 3; i++) {
+                  System.out.println(winners[i].congratulate());
+              }
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b>Winners 抽象类定义抽象方法；三个子类只改“第几 place”；数组多态调用 congratulate。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q5</span>Department / FacultyMember / DepartmentInfo：association + toString</summary>
+    <div class="qa-body">
+      ```java title="DepartmentInfo.java"
+      class FacultyMember {
+          private int id;
+          private String name;
+          private String rank;
+
+          public FacultyMember(int id, String name, String rank) {
+              this.id = id;
+              this.name = name;
+              this.rank = rank;
+          }
+
+          public int getId() { return id; }
+          public String getName() { return name; }
+          public String getRank() { return rank; }
+
+          @Override
+          public String toString() {
+              return String.format("%-4d %-10d %-20s %s", 0, id, name, rank);
+          }
+      }
+
+      class Department {
+          private int departmentID;
+          private String departmentName;
+          private FacultyMember[] members;
+          private int departmentSize;
+
+          public Department(int id, String n) {
+              departmentID = id;
+              departmentName = n;
+              departmentSize = 0;
+              members = new FacultyMember[10];
+          }
+
+          public void addMember(FacultyMember m) {
+              if (departmentSize < members.length) {
+                  members[departmentSize] = m;
+                  departmentSize++;
+              }
+          }
+
+          @Override
+          public String toString() {
+              String result = "Department ID: " + departmentID +
+                              "\nDepartment Name: " + departmentName +
+                              "\nFaculty Members:\n";
+              result += String.format("     %-3s %-9s %-20s %s%n",
+                      "No.", "ID", "Name", "Rank");
+              result += "     === ========= ==================== ===============\n";
+
+              for (int i = 0; i < departmentSize; i++) {
+                  result += String.format("     %-3d %-9d %-20s %s%n",
+                          i + 1, members[i].getId(), members[i].getName(), members[i].getRank());
+              }
+              return result;
+          }
+      }
+
+      public class DepartmentInfo {
+          public static void main(String[] args) {
+              Department d = new Department(123, "Software Engineering");
+              d.addMember(new FacultyMember(111, "Jane Doe", "Associate Professor"));
+              d.addMember(new FacultyMember(222, "John Doe", "Professor"));
+              System.out.println(d);
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b>Department 与 FacultyMember 是 association；数组容量 10，departmentSize 记录有效成员；FacultyMember 字段 private，Department 通过 <code>getId/getName/getRank</code> 访问，满足封装。</div>
+    </div>
+  </details>
+
+  <!-- ------------------------------------------------------------ MOCK -->
+  <h3 class="sub-title" id="ex-mock" data-num="E4"><span class="sn">E4</span>Mock Exam：44 题答案与解析</h3>
+  <div class="exam-meta">
+    <span class="chip">44 questions</span>
+    <span class="chip">100 marks</span>
+    <span class="chip">3 hours</span>
+    <span class="chip warm">全学期综合</span>
+  </div>
+
+  <h4>Part I：选择题（Q1–Q35，每题 1 分）</h4>
+  <div class="table-wrap">
+    <table class="table-compact">
+      <thead><tr><th>Q</th><th>答案</th><th>解析</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>b</b></td><td>Bytecode 是 machine independent；object code/binary 依赖平台。</td></tr>
+        <tr><td>2</td><td><b>a</b></td><td>可以声明抽象类的数组；数组元素是引用，不会实例化抽象类。</td></tr>
+        <tr><td>3</td><td><b>b</b></td><td><code>System.in</code> 是 System 类的 public static InputStream 字段。</td></tr>
+        <tr><td>4</td><td><b>c</b></td><td><code>"London"</code> 有 6 个字符。</td></tr>
+        <tr><td>5</td><td><b>e</b></td><td><code>matrix.length</code> 是行数 5；ragged array 每行长度不同。</td></tr>
+        <tr><td>6</td><td><b>a</b></td><td>GrandChild1 实现了 Interface1；<code>instanceof</code> 为 true。</td></tr>
+        <tr><td>7</td><td><b>d</b></td><td>字段可以在声明时初始化，也可以在构造器/初始化块中；不是“只能在构造器”。</td></tr>
+        <tr><td>8</td><td><b>b</b></td><td>只创建一个数组引用变量 <code>myArray</code>；10 个元素在 heap。</td></tr>
+        <tr><td>9</td><td><b>a</b></td><td>空接口是合法的。</td></tr>
+        <tr><td>10</td><td><b>a</b></td><td>局部变量 radius 未初始化就参与计算，编译错误。</td></tr>
+        <tr><td>11</td><td><b>b</b></td><td>局部变量没有默认值，必须显式初始化。</td></tr>
+        <tr><td>12</td><td><b>d</b></td><td><code>final</code> 既可修饰局部变量也可修饰字段；public/private 等不能用于局部变量。</td></tr>
+        <tr><td>13</td><td><b>a</b></td><td><code>nextLine()</code> 读整行 “Hello World”，<code>print</code> 原样输出。</td></tr>
+        <tr><td>14</td><td><b>a</b></td><td>抽象类可以没有任何 abstract method，仍然不能实例化。</td></tr>
+        <tr><td>15</td><td><b>a</b></td><td>字段有默认值（0/false/null）。</td></tr>
+        <tr><td>16</td><td><b>e</b></td><td>正确关系是 ClassB 继承/实现 ClassA；a、b、c 都把方向说反或过于具体。</td></tr>
+        <tr><td>17</td><td><b>a</b></td><td>Class_3 → Class_2 → Class_1，父类引用可指向子类对象。</td></tr>
+        <tr><td>18</td><td><b>d</b></td><td>没有访问修饰符 = default（package-private）。</td></tr>
+        <tr><td>19</td><td><b>b</b></td><td>a[0] = 3+2 = 5，再 +4 = 9。</td></tr>
+        <tr><td>20</td><td><b>a</b></td><td>方法最多返回一个值/引用；多值可用数组/对象封装。</td></tr>
+        <tr><td>21</td><td><b>a</b></td><td>构造器可以重载多个。</td></tr>
+        <tr><td>22</td><td><b>d</b></td><td>main 是 static，t 是 instance field，不能从 static context 直接访问。</td></tr>
+        <tr><td>23</td><td><b>e</b></td><td>写了带参构造器后，不再隐式提供无参构造器。</td></tr>
+        <tr><td>24</td><td><b>d</b></td><td>接口不能有构造器；“无参构造器只能放在接口”是错的。</td></tr>
+        <tr><td>25</td><td><b>d</b></td><td>重写要求签名相同（int），访问权限不能更严格；public 可以。</td></tr>
+        <tr><td>26</td><td><b>c</b></td><td>数组引用 + 每个元素可持有 Circle 引用；对象不是直接存在数组里。</td></tr>
+        <tr><td>27</td><td><b>c</b></td><td>编译通过；运行时对 null 访问字段 → NullPointerException。</td></tr>
+        <tr><td>28</td><td><b>b</b></td><td>y 是 default，跨 package 不可访问。</td></tr>
+        <tr><td>29</td><td><b>a</b></td><td>同一个 package 内可访问 default 成员 y。</td></tr>
+        <tr><td>30</td><td><b>b</b></td><td><code>ma = ya</code> 后 ma 指向 ya，<code>ma[2]</code> = 4。</td></tr>
+        <tr><td>31</td><td><b>d</b></td><td>第 2 行 <code>{3,4}</code> 只有下标 0、1；<code>matrix[2][2]</code> 越界。</td></tr>
+        <tr><td>32</td><td><b>d</b></td><td>第 2 行 <code>{3,4}</code>，<code>[2][1]</code> = 4。</td></tr>
+        <tr><td>33</td><td><b>c</b></td><td>Class_2 implements Interface_2，而 Interface_2 extends Interface_1，所以两者方法都要实现。</td></tr>
+        <tr><td>34</td><td><b>a</b></td><td>非 final public 方法可以沿继承链被 Class_3 重写。</td></tr>
+        <tr><td>35</td><td><b>d</b></td><td>接口字段隐式 final；<code>++x</code> 试图修改 final，编译错误。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Part II：输出追踪（Q36–Q41）</h4>
+
+  <details class="qa">
+    <summary><span class="qtag">Q36</span>Person / Employee / MyProject：构造器链与 toString</summary>
+    <div class="qa-body">
+      ```java title="Q36.java"
+      class Person {
+          public String name;
+          public int age;
+          public Person() {
+              name = "George Washington";
+              age = 292;
+              System.out.printf("Name: %s, Age: %d%n", name, age);
+          }
+          public void ripAge() {
+              if (age > 122)
+                  System.out.println(name + " is resting in peace.");
+              else
+                  System.out.println(name + " is still around us.");
+          }
+      }
+      class Employee extends Person {
+          public double salary;
+          public Employee() {
+              this("History: First US president", 25000);
+              salary = 400000;
+              System.out.println(this);
+          }
+          public Employee(String value, double salary) {
+              System.out.printf("%s, Starting Salary: US$%.0f%n", value, salary);
+          }
+          public String toString() {
+              return String.format("Current US President's Yearly Salary: US$%.0f", salary);
+          }
+      }
+      public class MyProject extends Employee {
+          public String background;
+          public MyProject() {
+              background = "Army Officer (Lieutenant Cornel)";
+              System.out.println(name + "'s Background: " + background);
+          }
+          public static void main(String[] args) {
+              MyProject mp = new MyProject();
+              mp.ripAge();
+          }
+      }
+      ```
+      <div class="answer">
+        <b>Output:</b><br>
+        Name: George Washington, Age: 292<br>
+        History: First US president, Starting Salary: US$25000<br>
+        Current US President's Yearly Salary: US$400000<br>
+        George Washington's Background: Army Officer (Lieutenant Cornel)<br>
+        George Washington is resting in peace.
+      </div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q37</span>AbstractIdea / AnotherClass：构造器与动态绑定</summary>
+    <div class="qa-body">
+      ```java title="Q37.java"
+      abstract class AbstractIdea {
+          int fun;
+          AbstractIdea() { fun = 1; }
+          AbstractIdea(int fun) { this.fun = this.fun + fun; }
+          abstract void doNothing();
+      }
+      class AnotherClass extends AbstractIdea {
+          AnotherClass() { System.out.println("Do nothing"); }
+          AnotherClass(int fun) { super(fun); }
+          void doNothing() { System.out.println("Have a fun value of " + fun); }
+      }
+      public class MyClass {
+          public static void main(String[] args) {
+              AbstractIdea nn = new AnotherClass();
+              AnotherClass an = new AnotherClass(7);
+              nn.doNothing();
+              nn = an;
+              nn.doNothing();
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b><br>Do nothing<br>Have a fun value of 1<br>Have a fun value of 7<br><b>关键：</b><code>this.fun = this.fun + fun</code> 中字段默认 0，0+7=7；动态绑定调用 AnotherClass.doNothing。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q38</span>抽象类与多态：Rectangle / Triangle 面积</summary>
+    <div class="qa-body">
+      ```java title="Q38.java"
+      abstract class GeometricObject {
+          double dim1, dim2;
+          GeometricObject(double a, double b) { dim1 = a; dim2 = b; }
+          abstract double area();
+      }
+      class Rectangle extends GeometricObject {
+          Rectangle(double a, double b) { super(a, b); }
+          double area() { return dim1 * dim2; }
+      }
+      class Triangle extends GeometricObject {
+          Triangle(double a, double b) { super(a, b); }
+          double area() { return dim1 * dim2 / 2; }
+      }
+      public class testClass {
+          public static void main(String[] args) {
+              Rectangle r = new Rectangle(3, 2);
+              Triangle t = new Triangle(5, 2);
+              GeometricObject figref = new Triangle(5, 8);
+              printArea(figref);
+              figref = r;
+              printArea(r);
+              printArea(t);
+              printArea(figref);
+          }
+          public static void printArea(GeometricObject k) {
+              System.out.println(k.area());
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b> <code>20.0</code>, <code>6.0</code>, <code>5.0</code>, <code>6.0</code>（每行一个）。Triangle(5,8)=20；Rectangle(3,2)=6；Triangle(5,2)=5；figref 最后指向 r。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q39</span>接口常量与 toString：输出什么？</summary>
+    <div class="qa-body">
+      ```java title="Q39.java"
+      interface NameInterface {
+          public static final String msg = "Welcome";
+          public String toString();
+      }
+      class Name implements NameInterface {
+          private String first;
+          private String last;
+          public Name() { first = "Matt"; last = "Turner"; }
+          public String toString() {
+              return msg + " " + first + " " + last;
+          }
+      }
+      public class testClass {
+          public static void main(String[] args) {
+              NameInterface n = new Name();
+              System.out.println(n);
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b> <code>Welcome Matt Turner</code>。println 自动调用 toString；接口引用可以指向实现类对象。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q40</span>Parent / Child / GrandChild：继承方法调用</summary>
+    <div class="qa-body">
+      ```java title="Q40.java"
+      class Parent {
+          public int k;
+          Parent() { k = 10; }
+          public void display() { System.out.println("I am a parent"); }
+          public void doNothing() {
+              System.out.println("The number is: " + k);
+              System.out.println("Do nothing");
+              display();
+          }
+      }
+      class Child extends Parent {
+          public double p;
+          Child() { super(); p = 12.7; }
+      }
+      class GrandChild extends Child {
+          public double g;
+          GrandChild() { super(); g = 3.4; }
+      }
+      public class MyExam {
+          public static void main(String[] args) {
+              GrandChild gc = new GrandChild();
+              gc.doNothing();
+          }
+      }
+      ```
+      <div class="answer"><b>Output:</b><br>The number is: 10<br>Do nothing<br>I am a parent<br><b>关键：</b>doNothing 继承自 Parent，display 也没有被 Child/GrandChild 重写。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q41</span>static 变量与 ++：逐步追踪</summary>
+    <div class="qa-body">
+      ```java title="Q41.java"
+      public class MyClass {
+          public static int snum = 1, myNum = -1, x = 1;
+          public static void main(String[] args) {
+              int num1 = -2, num2 = 1;
+              System.out.println(FunctionOne(num1));
+              System.out.println(FunctionOne(num2));
+              System.out.println(FunctionTwo(-1) - x);
+              System.out.println(FunctionTwo(num2));
+          }
+          public static int FunctionOne(int f1) {
+              int k = myNum + f1 + snum++;
+              myNum = FunctionTwo(k);
+              return myNum++;
+          }
+          public static int FunctionTwo(int f2) {
+              int k = snum + f2 + myNum;
+              return k;
+          }
+      }
+      ```
+      <div class="answer">
+        <b>Output:</b> <code>-1</code>, <code>6</code>, <code>8</code>, <code>11</code>（每行一个）。<br>
+        追踪：第一次 FunctionOne(-2)：k=(-1)+(-2)+1=-2，snum=2；FunctionTwo(-2)=2-2-1=-1；返回 -1，myNum 变 0。<br>
+        第二次 FunctionOne(1)：k=0+1+2=3，snum=3；FunctionTwo(3)=3+3+0=6；返回 6，myNum 变 7。<br>
+        FunctionTwo(-1)=3-1+7=9，9-x=8。<br>
+        FunctionTwo(1)=3+1+7=11。
+      </div>
+    </div>
+  </details>
+
+  <h4>Part III：编程题（Q42–Q44）</h4>
+
+  <details class="qa">
+    <summary><span class="qtag">Q42</span>matrixManipulation：result = a/x + b*y</summary>
+    <div class="qa-body">
+      ```java title="matrixManipulation"
+      public static double[][] matrixManipulation(double[][] a, double[][] b,
+                                                   int x, int y) {
+          double[][] result = new double[a.length][a[0].length];
+
+          for (int i = 0; i < a.length; i++) {
+              for (int j = 0; j < a[i].length; j++) {
+                  result[i][j] = a[i][j] / x + b[i][j] * y;
+              }
+          }
+          return result;
+      }
+      ```
+      <div class="answer"><b>要点：</b>假设 a、b 同尺寸；每个元素分别做标量运算再相加；x 不能为 0（可加参数校验）。返回的是新二维数组的引用。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q43</span>CircleDemo：findMax、printAll、maxIndex</summary>
+    <div class="qa-body">
+      ```java title="Circle.java"
+      public class Circle {
+          private double radius;
+          public static int maxIndex;
+
+          public Circle(double radius) {
+              this.radius = radius;
+          }
+
+          public double getRadius() { return radius; }
+
+          public double getArea() {
+              return radius * radius * Math.PI;
+          }
+
+          @Override
+          public String toString() {
+              return String.format("Radius: %.2f cm; Area: %.2f cm-square",
+                      radius, getArea());
+          }
+      }
+      ```
+      ```java title="CircleDemo.java"
+      import java.util.Scanner;
+
+      public class CircleDemo {
+          public static Scanner input = new Scanner(System.in);
+
+          public static Circle findMax(Circle[] c) {
+              if (c == null || c.length == 0)
+                  return null;
+
+              int maxIdx = 0;
+              for (int i = 1; i < c.length; i++) {
+                  if (c[i].getRadius() > c[maxIdx].getRadius())
+                      maxIdx = i;
+              }
+              Circle.maxIndex = maxIdx;
+              return c[maxIdx];
+          }
+
+          public static void printAll(Circle[] c) {
+              for (int i = 0; i < c.length; i++) {
+                  System.out.printf(" c[%d]: %s%n", i, c[i]);
+              }
+          }
+
+          public static void main(String[] args) {
+              System.out.print("How many circle object do you want to compare: ");
+              int n = input.nextInt();
+              Circle[] c = new Circle[n];
+
+              for (int i = 0; i < n; i++) {
+                  System.out.print("Enter radius " + (i + 1) + ": ");
+                  c[i] = new Circle(input.nextDouble());
+              }
+
+              System.out.println("\nCircle-array information:");
+              printAll(c);
+
+              Circle max = findMax(c);
+              System.out.println("\nInformation on the max-circle:");
+              System.out.printf(" c[%d]: %s%n", Circle.maxIndex, max);
+          }
+      }
+      ```
+      <div class="answer"><b>要点：</b><code>maxIndex</code> 是 static，记录最大圆的下标；<code>findMax</code> 返回 Circle 引用；输出格式与题目样例对齐（两位小数）。</div>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qtag">Q44</span>Hexagon 继承抽象类 GeometricObject</summary>
+    <div class="qa-body">
+      ```java title="Hexagon.java"
+      class Hexagon extends GeometricObject {
+          public Hexagon(double side, String colour) {
+              super(side, colour);
+          }
+
+          @Override
+          double area() {
+              return 0.5 * 5.196 * side * side;
+          }
+
+          @Override
+          double perimeter() {
+              return 6 * side;
+          }
+
+          @Override
+          String getColour() {
+              return colour;
+          }
+
+          @Override
+          public String toString() {
+              return String.format("Area: %.2f, Perimeter: %.2f, Colour: %s",
+                      area(), perimeter(), getColour());
+          }
+      }
+      ```
+      <div class="answer"><b>示例输出（side=3.2, red）：</b><code>Area: 26.60, Perimeter: 19.20, Colour: red</code>。<b>要点：</b>必须 override 三个抽象方法；<code>toString</code> 用 <code>String.format</code> 保留两位小数。</div>
+    </div>
+  </details>
+
+  <div class="exam-banner">
+    <h4>最后检查清单</h4>
+    <p>□ 类名与文件名一致（public class）　□ 构造器没有返回类型　□ 所有 abstract 方法都被实现　□ 数组循环用 <code>&lt;</code> 而不是 <code>&lt;=</code>　□ String 用 <code>equals</code>　□ 文件读完后 close　□ printf 的 <code>%d/%f/%s</code> 与参数类型匹配　□ 输出格式与题目样例逐字符对照</p>
+  </div>
+</section>

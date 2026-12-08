@@ -1,0 +1,304 @@
+
+===== PAGE 1 =====
+                     WESTERN UNIVERSITY
+                     FACULTY OF ENGINEERING
+         DEPARTMENT OF ELECTRICAL & COMPUTER ENGINEERING
+
+               ES1036a – Programming Fundamentals for Engineers
+
+                            FINAL EXAMINATION
+
+         Friday, December 18, 2020, Location: Online – Monitored by Proctortrack
+                       Time: 3 hours (2:00pm-5:00pm)
+
+
+IMPORTANT NOTES
+
+ 1.  You are to complete this exam independently and alone. Collaborating, discussing, or sharing of
+      information during the exam is not permitted. The mark given on this exam applies to you alone
+     and the material you supply in this exam must be uniquely produced by you.
+ 2.   University policy states that cheating and plagiarism are both scholastic offences. Plagiarism is
+      the act or an instance of copying, using, borrowing, sharing, or stealing another’s words or ideas
+     and attributing them as one’s own.  It does not matter if permission has been given by another
+      party or not or if that party is a member of the university or not.
+ 3.  The commission of a scholastic offence on an exam is attended by academic penalties that might
+      include failure on the exam (at minimum), failure of the course and expulsion from the program
+       (at maximum).  If you are caught cheating or plagiarizing, there will be no second warning.
+
+
+EXAM INSTRUCTIONS
+  1.  There are five programming questions with different levels of complexity in this exam, where
+     each question is worth 20 points.
+  2. Use IntelliJ IDEA IDE software to answer all questions.
+  3.  Create a new  IntelliJ Java project  file and name  it yourUwoId_FinalExam2020, where
+     yourUwoId is the first part of your UWO email address before the @ sign.
+  4.  In this Java project, create 5 packages so that your answers (Java classes) for question 1 are
+     included in package 1, the answers of question 2 are included in package 2, and so on. (How to
+      create a single package: Right click on the src folder -> New -> Package. If you are still unsure
+    how to create this project file, watch the pre-recorded lecture of Monday December 7, 2020). This
+     means you will just have 1 project file with 5 packages in it.
+  5.  This exam will be available on OWL Proctortrack option on Friday, December 18 at 2:00PM
+     and is due on the same day at 5:00PM.
+  6. Once you click "Begin Assessment," you will have 3 hours or until the time expires at 5:00PM,
+     whichever is shorter.
+  7. To submit your answers:
+      ▪  export your Java project into yourUwoId_FinalExam2020.zip file.
+      ▪  on the OWL submission page, click on the “Browse” button, navigate to your exported zip
+             file, then click the “Upload” button.
+      ▪   click on the “Submit for Grading” button.
+  8. No student may end or submit the project file during the first thirty minutes of the examination.
+  9. No submissions will be accepted from the students who are starting the exam later than thirty
+     minutes after the commencement of the examination.
+  10. Please note that students experiencing unique technical difficulties may require more than 30
+     minutes to access the exam. For these unique instances, it is important that the students affected
+     reach out to Western Exam Chat Support for assistance and documentation of their issues. If the
+     documentation shows that there was insufficient time for the student to complete their exam, they
+    may qualify for a makeup exam.
+===== PAGE 2 =====
+Q1.  (20 marks) A number is a palindrome if it reads the same forward as backward. For example, 545,
+     151, 34543, 343, 171, 48984 are palindrome numbers. Write a Java program that determines whether
+     a given number is a palindrome or not. As there are many solutions to this problem, you just need to
+     have the following steps in your program.
+            a) Prompt the user to enter an integer number using the Scanner class to check for
+              palindrome.
+           b)  Store this number in a temporary variable.
+            c)  Reverse the number and store it.
+           d) Compare the stored temporary number with the stored reversed number. If both numbers
+               are the same, print "palindrome number", else, print "not palindrome number".
+
+Q2.  (20 marks) Consider the UML class diagram below. Write three Java classes to represent this
+     diagram, where the main program functionality is given below.
+
+
+
+
+
+    You need to have all the following points:
+      a) The totalAccounts field in BankAccount class is a static field that has an initial value of 100001.
+      b) The default constructor of the BankAccount class initializes the balance field by 0, initializes the
+        accountNumber field by the string value of the totalAccounts field, then increments the value of
+         the totalAccounts field by one.
+      c) The second constructor of the BankAccount class performs the same functionality as the default
+         constructor except that it uses the given arguments to initialize the values of the owner and the
+         balance fields.
+      d) The deposit method should add the given amount to the current balance.
+      e) The withdraw method of the BankAccount class subtracts money from the account if enough
+         balance is available and returns true if the transaction was completed. Otherwise if not enough
+         balance is available, no money is subtracted and returns false that the transaction was not
+         completed.
+       f)  The constructor of the CheckingAccount class takes a name, an initial amount begBal, and the fee
+        amount as parameters to initialize the owner and amount fields for the superclass and the fee field
+          in the subclass.  It should  call the constructor for the superclass.  It should also  initialize
+        accountNumber to be the current value of the accountNumber concatenated with –CA (All
+         checking accounts at this bank are identified by the extension –CA).
+      g) The withdraw method of the CheckingAccount class overrides the withdraw method of the
+        BankAccount class, in order to do something slightly different than the original withdraw method.
+         Before withdrawing the amount, it adds the checking fee to any amount withdrawn that is greater
+         than $100.
+      h) The constructor of the SavingsAccount class takes a name, an initial balance begBal, and the
+           interest rate percentage as parameters to initialize the owner and amount fields for the superclass
+        and the rate field in the subclass. It should call the constructor for the superclass. It should also
+===== PAGE 3 =====
+    initialize accountNumber to be the current value of the accountNumber concatenated with –S (All
+    savings accounts at this bank are identified by the extension –S).
+i)  The postInterest method calculates one month's worth of interest on the balance based on the rate
+   and deposits it into the account.
+
+The following is a sample output that your code should print out when you test your code using
+the given main program:
+
+    Account Number 100001-CA has been created for Mike Smith
+    Initial balance = $3000.00
+    After deposit of $1000.00, balance = $4000.00
+    After withdrawal of $500.00, balance = $3499.75
+
+    Account Number 100002-S has been created for Alex Hunter
+    Initial balance = $400.00
+    After deposit of $1000.00, balance = $1400.00
+    After withdrawal of $450.00, balance = $950.00
+    After monthly interest has been posted, balance = $954.75
+
+To make sure your code is complete and correct, please create a new class called AccountDriver in
+which write the following main method to test your solution.
+
+
+ public static void main(String[] args) {
+    // Test the CheckingAccount class.
+    CheckingAccount account1 = new CheckingAccount("Mike Smith", 3000, .25);
+    System.out.println("Account Number " + account1.getAccountNumber() +
+             " has been created for " + account1.getOwner());
+    System.out.printf("Initial balance = $%.2f\n", account1.getBalance());
+
+
+    account1.deposit(1000);
+    System.out.printf("After deposit of $%.2f, balance = $%.2f\n", 1000.0,
+            account1.getBalance());
+
+
+    if (account1.withdraw(500)) {
+       System.out.printf("After withdrawal of $%.2f, balance = $%.2f\n",
+             500.0, account1.getBalance());
+    }
+    else {
+       System.out.printf("Insufficient funds to withdraw $%.2f\n", 500.0);
+    }
+    System.out.println();
+
+
+    // Test the SavingsAccount class.
+    SavingsAccount account2 = new SavingsAccount("Alex Hunter", 400, 0.005);
+    System.out.println("Account Number " + account2.getAccountNumber() +
+           " has been created for " + account2.getOwner());
+    System.out.printf("Initial balance = $%.2f\n", account2.getBalance());
+
+
+    account2.deposit(1000);
+    System.out.printf("After deposit of $%.2f, balance = $%.2f\n",
+          1000.0, account2.getBalance());
+
+
+    if (account2.withdraw(450)) {
+       System.out.printf("After withdrawal of $%.2f, balance = $%.2f\n",
+                450.0, account2.getBalance());
+    }
+    else {
+       System.out.printf("Insufficient funds to withdraw $%.2f\n", 450.0);
+    }
+
+
+     account2.postInterest();
+===== PAGE 4 =====
+         System.out.printf("After monthly interest has been posted,
+               balance = $%.2f\n", account2.getBalance());
+     }
+
+
+Q3.  (20 marks) Suppose you have been provided an input text file
+    named “grades.txt”. This file has 50 lines of data, where each
+      line consists of a student number, followed by the number of
+     assignments the student has submitted, followed by a list of the
+     corresponding assignments marks. A sample 3 lines of data of
+       this file is shown below. (notice the white spaces between the
+      data).
+
+                 550154110 4 89.9 85.0 73.8 55.6
+                 550236147 3 74.0 61 50.7
+                 550258963 5 100 98.9 99 89.5 100
+
+     Consider this UML class diagram to the right and write a Java class to represent it. The constructor
+     takes in stNumber and noGrades arguments to initialize the values of studentNumber and
+     totalNumberOfGrades respectively. The addGrade method adds the given grade into the grades
+      array. The getFinalGrade method calculates and returns the student’s final grade. The student’s final
+     grade is the sum of all grades divided by the number of grades.
+     Create another class called GradesManager in which write a main method (the main program) that
+     defines an array of type GradeBook of size 50. The program should open and read the file contents,
+     so that for each line in the file, a new object of type GradeBook is created and populated by the
+      students’ data given in the grades.txt file. The addGrade method is used to store the student grades
+      into the grades array. Note that, each student will have from 1 to 10 grades in the given file.
+
+     This program should also scan the entire array to print out in each line the student number followed
+     by the student final grades. The following is a sample output of the program execution.
+
+                550154110  76.08
+                550236147  61.90
+                550258963  97.48
+
+
+Q4.  (20 marks) Consider this UML class diagram, write three Java classes to represent this diagram.
+
+
+
+
+
+   a)  The constructor of the Person class has one parameter that is used to initialize the name field.
+   b)  The constructor of the Student class has two parameters to initialize the name field for the
+       superclass and the level field in the subclass.
+   c)  The constructor of the Instructor class has two parameters to initialize the name field for the
+       superclass and the course field in the subclass.
+   d)  The sayHello methods in the Student and the Instructor classes override the sayHello method in
+       the superclass so that they print out the strings messages exactly as shown in the sample output
+       below.
+===== PAGE 5 =====
+   e)  Write one more class named Greetings to represent the main program. This program should define
+      an array of type Person, having three elements such that the first element is an object of type
+        Instructor that has the value new Instructor("Ouda", "ES1036a"), the second and the third
+       elements are objects of type Student that have the values new Student("Jane Doe", "1st year"),
+      and new Student("John Doe", "1st year") correspondingly.
+    f)   This program should also scan the entire array and call the method sayHello of each of the array’s
+       element. The following is a sample run of this main program.
+
+                    Hello Students,
+                    How are you doing today?
+                    This is Dr. Ouda, your ES1036a's instructor.
+
+                    Dear Professor,
+                    How is your day going?
+                    This is Jane Doe your 1st year student.
+
+                    Dear Professor,
+                    How is your day going?
+                    This is John Doe your 1st year student.
+
+
+
+Q5.  (20 marks) Consider this UML
+      class diagram to the right and write
+     two Java classes to represent it.
+     Afterwards, one more class named
+     MainProgram will be created in
+     which write the given main method
+     below to test your code.
+
+   a)  The constructor of the class Item
+       uses its parameters to initialize the
+       respective class fields.
+   b)  The constructor of the class
+       Invoice initializes the class fields
+       as follows:
+      o  number takes a randomly generated number between 1000-9999 inclusive
+      o  date is the value “2020-12-18”
+      o  shipTo is an empty string
+      o  numberOfItems is 0
+      o  items is an array of type Item of size 10
+   c)  The addShippingAddress method assigns the passed address parameter to the shipTo field.
+   d)  The addItem method stores the passed item parameter into the items array.
+   e)  The toString methods in both classes need to be implemented such that the output of the main
+      program should be exactly as shown below:
+
+     Invoice number: 6685
+     Invoice date: 2020-12-18
+     Ship to: 1151 Richmond Street
+
+     Code Item name                      QTY Unit Price Total Price
+     ---- ------------------------------ --- ---------- -----------
+     CM01 Computer Monitor                 2     114.98      229.96
+     DS02 Display Docking Station          1     119.23      119.23
+     MK23 Keyboard and Mouse Combo         1      66.00       66.00
+
+                                                        -----------
+     Subtotal                                                415.19
+     Tax                                                      53.97
+
+     Invoice Total                                           469.16
+                                                        ===========
+
+    f)  To test your code, please add and run the following code into the class MainProgram.
+===== PAGE 6 =====
+public static void main(String[] args) {
+  // Create invoice object and set the shipping address
+  Invoice invoice = new Invoice();
+  invoice.addShippingAddress("1151 Richmond Street");
+
+
+  // create three object of type items and add then into the invoice object
+  Item item = new Item("CM01", "Computer Monitor", 114.98, 2);
+  invoice.addItem(item);
+  item = new Item("DS02", "Display Docking Station", 119.23, 1);
+  invoice.addItem(item);
+  item = new Item("MK23", "Keyboard and Mouse Combo", 66.0, 1);
+  invoice.addItem(item);
+
+
+   // print the invoice
+   System.out.println(invoice);
+}

@@ -1,0 +1,615 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 5-1
+Decision Structures – Part 1
+
+Conditional – Decisions - Logical operators
+
+
+
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+       Unit 5: Decision Structures
+
+
+
+5.1: Conditional and Decision Statements
+
+5.2: Logical Operator and Switch Statement
+
+
+
+
+
+                                                                                                                                         Unit 5 - 2
+===== PAGE 3 =====
+5.1: Conditional and Decision Statements
+
+
+
+
+
+                                                                                                                                   Unit 5 - 3
+===== PAGE 4 =====
+                The if Statement
+
+
+❑The if statement decides whether a section of code executes or not.
+
+❑The if statement uses a boolean to decide whether the next statement or block of
+   statements executes.
+
+
+                if (boolean expression is true)
+                   execute next statement.
+
+
+
+
+
+                                                                                                                                                                     Unit 5 - 4
+===== PAGE 5 =====
+                   Relational Operators
+
+
+❑In most cases, the boolean expression, used by the if statement, uses relational
+   operators.
+
+
+                        Relational Operator  Meaning
+                >                           is greater than
+                <                           is less than
+                >=                         is greater than or equal to
+                <=                         is less than or equal to
+                ==                         is equal to
+                !=                         is not equal to
+
+
+
+
+
+                                                                                                                                                                     Unit 5 - 5
+===== PAGE 6 =====
+    Having Multiple Conditionally-Executed Statements
+
+
+❑Conditionally executed statements can be grouped into a block by using curly braces
+   {} to enclose them.
+
+❑If curly braces are used to group conditionally executed statements, the if statement is
+  ended by the closing curly brace.
+
+                if (expression)
+               {
+                   statement1;
+                   statement2;
+               }                     Curly brace ends the statement.
+
+
+
+
+
+                                                                                                                                                                     Unit 5 - 6
+===== PAGE 7 =====
+               Flowcharts
+
+
+•   If statements can be modeled as a flow chart.
+
+
+
+
+
+                                                           Yes                                                          Is it cold  if (coldOutside)
+                                                 outside?
+    wearCoat();
+                                                      Wear a coat.
+
+
+
+
+
+                                                                                                                                             Unit 5 - 7
+===== PAGE 8 =====
+               Flowcharts
+
+
+•   If statements can be modeled as a flow chart.
+
+
+
+  if (coldOutside)
+  {                                                    Is it cold          Yes
+    wearCoat();                       outside?
+    wearHat();                                                      Wear a coat.
+    wearGloves();
+  }                                                   Wear a hat.
+                                  No
+                                                      Wear gloves.
+  //continue
+
+
+
+
+
+                                                                                                                                             Unit 5 - 8
+===== PAGE 9 =====
+if Statements and Boolean Expressions
+
+
+
+
+   import java.util.Scanner;
+
+   public class SimpleIf {
+       public static void main(String[] args) {
+           int x, y;
+
+           Scanner keyboard = new Scanner(System.in);
+
+           System.out.print("Enter value X: ");
+           x = keyboard.nextInt();
+
+           System.out.print("Enter value Y: ");
+           y = keyboard.nextInt();
+
+           if (x > y)
+               System.out.println("X is greater than Y");
+
+           if (x == y)
+               System.out.println("X is equal to Y");
+
+           if (x != y) {
+               System.out.println("X is not equal to Y");
+               x = y;
+               System.out.println("However, now it is.");
+           }
+       }
+   }
+
+
+
+                                                                                                                                           Unit 5 - 9
+===== PAGE 10 =====
+                Boolean Expressions
+
+
+❑A boolean expression is any variable or calculation that results in a true or false
+   condition.
+
+
+                      Expression                Meaning
+
+                x > y                            Is x greater than y?
+
+                x < y                            Is x less than y?
+
+                x >= y                          Is x greater than or equal to y?
+
+                x <= y                          Is x less than or equal to y.
+
+                x == y                          Is x equal to y?
+
+                x != y                          Is x not equal to y?
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 10
+===== PAGE 11 =====
+        Programming Style and if Statements
+
+
+❑An if statement can span more than one line; however, it is still one statement.
+
+
+
+                   if (average > 95)
+                      grade = ′A′;
+
+
+   is functionally equivalent to:
+
+
+                   if (average > 95) grade = ′A′;
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 11
+===== PAGE 12 =====
+      Programming Style and if Statements (cont’d)
+
+
+❑Rules of thumb:
+
+   ➢The conditionally executed statement should be on the line after the if condition.
+
+   ➢The conditionally executed statement should be indented one level from the if condition.
+
+   ➢If an if statement does not have the block curly braces, it is ended by the first semicolon
+       encountered after the if condition.
+
+
+
+             if (expression)                                         No semicolon here.
+                   statement;          Semicolon ends statement here.
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 12
+===== PAGE 13 =====
+Having Multiple Conditionally-Executed Statements (cont’d)
+
+
+❑Remember that when the curly braces are not used, then only the next statement after
+   the if condition will be executed conditionally.
+
+
+             if (expression)
+
+                statement1;         Only this statement is conditionally executed.
+
+                statement2;
+
+                statement3;
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 13
+===== PAGE 14 =====
+                         Flags
+
+
+❑A flag is a boolean variable that monitors some condition in a program. Mainly when
+   the condition’s expression is complex.
+
+❑When a condition is true, the flag is set to true.
+
+❑The flag can be tested to see if the condition has changed.
+
+               if (average > 95)
+                   highScore = true;
+
+
+❑Later, this condition can be tested:
+
+               if (highScore)
+                   System.out.println("That′s a high score!");
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 14
+===== PAGE 15 =====
+               Comparing Characters
+
+
+❑Characters can be tested using the relational operators.
+
+❑Characters are stored in the computer using the Unicode character format.
+
+❑Unicode is stored as a sixteen (16) bit number.
+
+❑Characters are ordinal, meaning they have an order in the Unicode character set.
+
+❑Since characters are ordinal, they can be compared to each other.
+
+
+
+                  char c = ′A′;
+                  If (c < ′Z′)
+                      System.out.println("A is less than Z");
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 15
+===== PAGE 16 =====
+                        if-else Statements
+
+
+❑The if-else statement adds the ability to conditionally execute code when the if
+   condition is false.
+
+                      if (expression)
+
+                            statementOrBlockIfTrue;
+
+                      else
+                            statementOrBlockIfFalse;
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 16
+===== PAGE 17 =====
+public class PayCalculator
+{
+           public static void main(String[] args)                         This code is purposefully broken
+           {
+
+               double grossPay,     // Holds the gross pay
+               overtimePay;  // Holds pay for overtime
+
+               // Determine whether the employee worked more than 40 hours.
+               if (hoursWorked > 40)
+               {
+                   // Calculate regular pay for the first 40 hours.
+                   grossPay = 40 * payRate;
+
+                   // Calculate overtime pay at 1.5 times the regular hourly pay rate.
+                   overtimePay = (hoursWorked - 40) * (payRate * 1.5);
+
+                   // Add the overtime pay to the regular pay.
+                   grossPay += overtimePay;
+               }
+               else
+               {
+                      // No overtime worked.
+                      grossPay = payRate * hoursWorked;
+               }
+
+               System.out.printf("You made %f.2 last week, with %f.2 overtime ", grossPay, overtimePay) ;
+
+           }
+}
+
+
+
+
+                                                                                                                                                      Unit 5 - 17
+===== PAGE 18 =====
+if-else Statements Flowchart
+
+
+
+
+
+       No                                     Yes                           Is it cold
+                        outside?
+
+Wear shorts.                        Wear a coat.
+
+
+
+
+
+                                                                                                                       Unit 5 - 18
+===== PAGE 19 =====
+                Nested if Statements
+
+
+❑If an if statement appears inside another if statement (single or block) it is called a
+   nested if statement.
+
+❑The nested if is executed only if the outer if statement results in a true condition.
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 19
+===== PAGE 20 =====
+                 if- else Matching
+
+
+❑Curly brace use is not required if there is only one statement to be conditionally
+   executed.
+
+❑However, sometimes curly braces can help make the program more readable.
+
+❑Additionally, proper indentation makes it much easier to match up else statements with
+   their corresponding if statement.
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 20
+===== PAGE 21 =====
+                 if-else Matching
+
+
+
+            if (employed == ′y′)
+            {
+               if (recentGrad == ′y′)
+               {This If
+                  System.out.println("You qualify for the " +and else
+                                     "special interest rate.");go                                                                                           This If and
+               }together                                                                                              else go
+               else                                                                                               together
+               {
+                  System.out.println("You must be a recent " +
+                                "college graduate to qualify.");
+               }
+            }
+            else
+            {
+               System.out.println("You must be employed to qualify.");
+            }
+
+
+
+                                                                                                                                                                         Unit 5 - 21
+===== PAGE 22 =====
+              if-else-if Statements
+
+
+❑if-else-if statements can become very complex.
+
+❑Imagine the following decision set.
+
+
+   if it is very cold, wear a heavy coat,
+
+   else, if it is chilly, wear a light jacket,
+
+   else, if it is windy wear a windbreaker,
+
+   else, if it is hot, wear no jacket.
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 22
+===== PAGE 23 =====
+              if-else-if Statements
+
+
+
+                      if (expression)         NOTE: As soon as a statement is true,
+                        statement or block      the rest of the structure is ignored.
+                      else if (expression)
+                          statement or block
+                          // Put as many else ifs as needed here
+                      else
+                          statement or block
+
+❑Care must be used since else statements match up with the immediately preceding
+  unmatched if statement.
+
+
+
+❑Examine the following Score example:
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 23
+===== PAGE 24 =====
+public class GradeCalculator
+{
+   public static void main (String[] args)
+   {
+           char grade;                           F = Less than 60           Scanner input = new Scanner(System.in);
+           int score =input.nextInt();                                  D = Greater than or equal to 60 and less than 70
+           if (score < 60)                     C = Greater than or equal to 70 and less than 80           {
+              grade = 'F';
+           }                               B = Greater than or equal to 80 and less than 90
+           else
+           {                                     A = Greater than or equal to 90
+              if (score < 70)
+              {
+                 grade = 'D';
+              }
+              else
+              {
+                 if (score < 80)
+                 {
+                    grade = 'C';
+                 }
+                 else
+                 {
+                    if (score < 90)
+                    {
+                       grade = 'B';
+                    }
+                    else
+                    {
+                       grade = 'A';
+                    }
+                 }
+              }
+            }
+          System.out.println(”Your grade is ”+grade);
+   }
+}
+
+
+                                                                                                                                                                         Unit 5 - 24
+===== PAGE 25 =====
+public class GradeCalculator
+{
+   public static void main (String[] args)
+   {
+           char grade;                          F = Less than 60           Scanner input = new Scanner(System.in);
+           int score =input.nextInt();              D = Greater than or equal to 60 and less than 70
+           if              (score < 60)                    C = Greater than or equal to 70 and less than 80           {
+              grade = 'F';
+           }                             B = Greater than or equal to 80 and less than 90
+           else
+           {                             A = Greater than or equal to 90              if (score < 70)
+              {
+                 grade = 'D';
+              }
+              else                              NOTE: As soon as a statement is true,
+              {
+                 if (score < 80)                             the rest of the structure is ignored.
+                 {
+                    grade = 'C';
+                 }
+                 else                                                               If the score is less than 60, the else
+                 {
+                    if (score < 90)                         statement will be ignored
+                    {
+                       grade = 'B';
+                    }
+                    else
+                    {
+                       grade = 'A';
+                    }
+                 }
+              }
+            }
+          System.out.println(”Your grade is ”+grade);
+   }
+}
+
+
+                                                                                                                                                                     Unit 5 - 25
+===== PAGE 26 =====
+public class GradeCalculator
+{
+   public static void main (String[] args)
+   {
+           char grade;                          F = Less than 60           Scanner input = new Scanner(System.in);
+           int score =input.nextInt();              D = Greater than or equal to 60 and less than 70
+           if              (score < 60)                    C = Greater than or equal to 70 and less than 80           {
+              grade = 'F';
+           }                             B = Greater than or equal to 80 and less than 90
+           else
+           {                             A = Greater than or equal to 90              if (score < 70)
+              {
+                 grade = 'D';
+              }
+              else                              NOTE: As soon as a statement is true,
+              {
+                 if (score < 80)                             the rest of the structure is ignored.
+                 {
+                    grade = 'C';
+                 }
+                 else                                                               If the score is greater than 60, we go into                 {
+                    if (score < 90)                                                      the else, but if the score is less than 70,
+                    {
+                       grade = 'B';                          the rest is ignored
+                    }
+                    else
+                    {
+                       grade = 'A';
+                    }
+                 }
+              }
+            }
+          System.out.println(”Your grade is ”+grade);
+   }
+}
+
+
+                                                                                                                                                                     Unit 5 - 26

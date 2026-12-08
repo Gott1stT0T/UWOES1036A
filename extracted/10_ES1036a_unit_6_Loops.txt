@@ -1,0 +1,1047 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 6
+Repetition Structures
+For – While – Do While
+
+
+
+
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+         Unit 6: Loops and Files
+
+
+
+6.1: The Increment and Decrement Operators
+
+6.2: The Looping Statements
+
+6.3: Running Totals and Sentinel Values
+
+6.4: The break and continue Statements
+
+6.4: Deciding Which Loop to Use
+
+
+
+
+
+                                                                                                                                         Unit 6 - 2
+===== PAGE 3 =====
+6.1: The Increment and Decrement Operators
+
+
+
+
+
+                                                                                                                                        Unit 6 - 3
+===== PAGE 4 =====
+       The Increment and Decrement Operators
+
+
+There are numerous times where a variable must simply be incremented or
+  decremented.
+
+
+                         number = number + 1;
+                         number = number – 1;
+
+
+Java provide shortened ways to increment and decrement a variable’s value.
+
+Using the ++ or -- unary operators, this task can be completed quickly.
+
+                         number++;  or  ++number;
+                         number--;  or  --number;
+
+
+
+
+
+                                                                                                                                                                     Unit 6 - 4
+===== PAGE 5 =====
+          Differences Between Prefix and Postfix
+
+
+When an increment or decrement are the only operations in a statement, there is no
+   difference between prefix and postfix notation.
+
+  When used in an expression:
+
+    prefix notation indicates that the variable will be incremented or decremented prior to the rest of
+       the equation being evaluated.
+
+    postfix notation indicates that the variable will be incremented or decremented after the rest of the
+       equation has been evaluated.
+
+Example: See next slide.
+
+
+
+
+
+                                                                                                                                                                     Unit 6 - 5
+===== PAGE 6 =====
+/**
+ * This program demonstrates the ++ and –- operators in prefix mode.
+ */
+public class Prefix
+{
+   public static void main(String[] args)
+   {
+      int number = 4;
+
+      // Display the value in number.
+      System.out.println("number is " + number);
+      System.out.println("I will increment number.");
+
+      // Increment number.
+      ++number;
+
+      // Display the value in number.
+      System.out.println("Now, number is " + number);
+      System.out.println("I will decrement number.");
+
+      // Decrement number.
+      --number;
+
+      // Display the value in number.
+      System.out.println("Now, number is " + number);
+   }
+}
+
+
+
+                                                                                                                                         Unit 6 - 6
+===== PAGE 7 =====
+6.2: The Looping Statements
+
+
+
+
+
+                                                                                                                   Unit 6 - 7
+===== PAGE 8 =====
+       *
+                 Loop structures
+
+
+Sometimes we need to repeat the execution of a some statements multiple times
+
+Loop structures allow us to do that without duplicating the statements themselves
+
+The main components of any loop structure are:
+
+   Statements to be repeated
+
+   Initialization (i.e. starting point)
+
+   Test/Condition to decide whether to execute the statements
+
+  Update the values used for the test towards a stopping criteria
+
+
+
+
+
+                                                                                                                                                                   Unit 6 - 8
+===== PAGE 9 =====
+                 The while Loop
+
+
+Java provides three different looping structures.
+
+The while loop has the form:
+
+                           while(condition)
+                           {
+                               statements;
+                           }
+
+
+While the condition is true, the statements will execute repeatedly.
+
+The while loop is a pretest loop, which means that it will test the value
+   of the condition prior to executing the loop.
+
+
+
+
+
+                                                                                                                                                                     Unit 6 - 9
+===== PAGE 10 =====
+The while loop Flowchart
+
+
+
+
+
+                      true
+  boolean
+                                 statement(s)
+   expression?
+
+
+
+
+            false
+
+
+
+
+
+                                                                                                                    Unit 6 - 10
+===== PAGE 11 =====
+                 The while Loop
+
+
+Care must be taken to set the condition to false somewhere in the loop so the loop will
+   end.
+
+Loops that do not end are called infinite loops.
+
+A while loop executes 0 or more times. If the condition is false, the loop will not
+   execute.
+
+Example: See next slide.
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 11
+===== PAGE 12 =====
+/**
+ * This program demonstrates the while loop.
+ */
+
+public class WhileLoop
+{
+   public static void main(String[] args)
+   {
+      int number = 1;
+
+      while (number <= 3)
+      {
+         System.out.println("Hello");
+         number++;
+      }
+
+      System.out.println("That's all!");
+   }
+}
+
+
+
+                                                                                                                                         Unit 6 - 12
+===== PAGE 13 =====
+                            Infinite Loops
+
+
+In order for a while loop to end, the condition must become false. The following loop
+   will not end:
+
+                  int x = 20;
+                  while(x > 0)
+                  {
+                      System.out.println("x is greater than 0");
+                  }
+
+
+
+The variable x never gets decremented so it will always be greater than 0.
+
+Adding the x-- above fixes the problem.
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 13
+===== PAGE 14 =====
+                            Infinite Loops
+
+
+This version of the loop decrements x during each iteration:
+
+
+
+                   int x = 20;
+                  while(x > 0)
+                  {
+                       System.out.println("x is greater than 0");
+                       x--;
+                  }
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 14
+===== PAGE 15 =====
+               Block Statements in Loops
+
+
+Curly braces are required to enclose block statement while loops. (like block if
+   statements)
+
+
+                             while (condition)
+                             {
+                                statement;
+                                statement;
+                                statement;
+                             }
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 15
+===== PAGE 16 =====
+          The while Loop for Input Validation
+
+
+Input validation is the process of ensuring that user input is valid.
+
+
+                  System.out.print("Enter a number in the range of 1 through 100: ");
+
+                  number = keyboard.nextInt();
+
+                  // Validate the input.
+                  while (number < 1 || number > 100)
+                   {
+                      System.out.println("That number is invalid.");
+                      System.out.print("Enter a number in the range of 1 through 100: ");
+                      number = keyboard.nextInt();
+                   }
+
+
+Example:
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 16
+===== PAGE 17 =====
+import java.util.Scanner;
+/**
+ * This program calculates the number of soccer teams that a youth league may
+ * create from the number of available players. Input validation is demonstrated
+ * with while loops.
+ */
+
+public class SoccerTeams
+{
+   public static void main(String[] args)
+   {
+      final int MIN_PLAYERS = 9,  // Minimum players per team
+                MAX_PLAYERS = 15; // Maximum players per team
+      int players,          // Number of available players
+          teamSize,         // Number of players per team
+          teams,            // Number of teams
+          leftOver;         // Number of left over players
+
+      // Create a scanner object for keyboard input.
+      Scanner keyboard = new Scanner(System.in);
+
+      // Get the number of players per team.
+      System.out.print("Enter the number of players per team: ");
+      teamSize = keyboard.nextInt();
+
+                                                                         Continues..
+
+
+
+
+                                                                                                                                                               Unit 6 - 17
+===== PAGE 18 =====
+      // Validate the input.
+      while (teamSize < MIN_PLAYERS || teamSize > MAX_PLAYERS) {
+          System.out.println("You should have at least " + MIN_PLAYERS +
+                              " but no more than " + MAX_PLAYERS + " per team.");
+          System.out.print("Enter the number of players per team: ");
+          teamSize = keyboard.nextInt();
+      }
+
+      // Get the available number of players.
+      System.out.print("Enter the available number of players: ");
+      players = keyboard.nextInt();
+
+      // Validate the input.
+      while (players < 0) {
+          System.out.println("Please do not enter a negative number.");
+          System.out.print("Enter the available number of players: ");
+          players = keyboard.nextInt();
+      }
+
+      teams = players / teamSize;      // Calculate the number of teams.
+      leftOver = players % teamSize;   // Calculate the number of left over players.
+
+      // Display the results.
+      System.out.println("There will be " + teams + " teams with " + leftOver +
+                          " players left over.");
+   }
+}
+
+
+
+                                                                                                                                                         Unit 6 - 18
+===== PAGE 19 =====
+               The do-while Loop
+
+
+The do-while loop is a post-test loop, which means it will execute the loop prior to
+   testing the condition.
+
+The do-while loop (sometimes called a do loop) takes the form:
+                     do
+
+                    {
+
+                       statement(s);
+
+                    } while (condition);
+
+
+Example:
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 19
+===== PAGE 20 =====
+import java.util.Scanner;
+// This program demonstrates a user-controlled loop.
+public class TestAverage1 {
+   public static void main(String[] args) {
+      String input;                   // To hold keyboard input
+      double score1, score2, score3;  // Three test scores
+      double average;                 // Average test score
+      char repeat;                    // Holds 'y' or 'n'
+
+      Scanner keyboard = new Scanner(System.in);
+      System.out.println("This program calculates the average of three test scores.");
+      do
+      {
+         System.out.print("Enter score #1: ");
+         score1 = keyboard.nextDouble();
+         System.out.print("Enter score #2: ");
+         score2 = keyboard.nextDouble();
+         System.out.print("Enter score #3: ");
+         score3 = keyboard.nextDouble();
+
+         average = (score1 + score2 + score3) / 3.0;
+         System.out.println("The average is " + average + "\n" );
+
+         System.out.println("Would you like to average another set of test scores?");
+         System.out.print("Enter Y for yes or N for no: ");
+         input = keyboard.next();     // Read a string.
+         repeat = input.charAt(0);    // Get the first char.
+      } while (repeat == 'Y' || repeat == 'y');
+   }
+}
+
+
+
+                                                                                                                                                         Unit 6 - 20
+===== PAGE 21 =====
+The do-while Loop Flowchart
+
+
+
+
+
+                   statement(s)
+
+
+
+                                     true
+             boolean
+                 expression?
+
+
+
+
+                            false
+
+
+
+
+
+                                                                                                                          Unit 6 - 21
+===== PAGE 22 =====
+                 The for Loop
+
+
+The for loop is a pre-test loop.
+
+The for loop allows the programmer to initialize a control variable, test a condition,
+  and modify the control variable all in one line of code.
+
+The for loop takes the form:
+
+                     for(initialization; test; update)
+                     {
+                         statement(s);
+                     }
+
+
+See example:
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 22
+===== PAGE 23 =====
+      The for Loop Flowchart
+
+
+Initialization
+
+
+
+
+
+                  true boolean
+                             statement(s)               update
+ expression?
+
+
+
+
+          false
+
+
+
+
+
+                                                                                                                                   Unit 6 - 23
+===== PAGE 24 =====
+/**
+ * This program demonstrates the for loop.
+ */
+
+public class Squares
+{
+   public static void main(String[] args)
+   {
+      int number; // Loop control variable
+
+      System.out.println("Number   Number Squared");
+      System.out.println("-----------------------");
+
+      for (number = 1; number <= 10; number++)
+      {
+         System.out.println(number + "\t\t" +
+                            number * number);
+      }
+   }
+}
+
+
+
+
+
+                                                                                                                                         Unit 6 - 24
+===== PAGE 25 =====
+            The Sections of The for Loop
+
+
+The initialization section of the for loop allows the loop to initialize its own control
+   variable.
+
+The test section of the for statement acts in the same manner as the condition section
+   of a while loop.
+
+The update section of the for loop is the last thing to execute at the end of each loop.
+
+Example:
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 25
+===== PAGE 26 =====
+import java.util.Scanner;
+// This program demonstrates a user-controlled for loop.
+
+public class UserSquares
+{
+   public static void main(String[] args)
+   {
+      int number,    // Loop control variable
+          maxValue;  // Maximum value to display
+
+      Scanner keyboard = new Scanner(System.in);
+
+      System.out.println("I will display a table of numbers and their squares.");
+
+      // Get the maximum value to display.
+      System.out.print("How high should I go? ");
+      maxValue = keyboard.nextInt();
+
+      // Display the table.
+      System.out.println("Number   Number Squared");
+      System.out.println("-----------------------");
+
+      for (number = 1; number <= maxValue; number++)
+      {
+         System.out.println(number + "\t\t" + number * number);
+      }
+   }
+}
+
+
+
+                                                                                                                                                     Unit 6 - 26
+===== PAGE 27 =====
+             The for Loop Initialization
+
+
+The initialization section of a for loop is optional; however, it is usually provided.
+
+Typically, for loops initialize a counter variable that will be tested by the test section
+   of the loop and updated by the update section.
+
+The initialization section can initialize multiple variables.
+
+Variables declared in this section have scope only for the for loop.
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 27
+===== PAGE 28 =====
+              The Update Expression
+
+
+The update expression is usually used to increment or decrement the counter
+   variable(s) declared in the initialization section of the for loop.
+
+The update section of the loop executes last in the loop.
+
+The update section may update multiple variables.
+
+Each variable updated is executed as if it were on a line by itself.
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 28
+===== PAGE 29 =====
+                      Practice!
+Determine the number of times that each of the following  for loops is executed.
+
+for (int k=3; k<=10; k++)
+                                                                              Program flow
+   System.out.println(“do nothing”);
+                                                                                                          Initial Action
+
+
+for (int k=3; k<=10; ++k){                                                                                                                       false                                                                                            test  System.out.println(“do nothing”);
+  k=k+2;                                                                                            true
+}                                                                      Statement
+                                                                              block
+
+for (int count=-2; count<=10; count++)                       Action after
+                                                                                 each iteration     System.out.println(“do nothing”);
+                                                                                         (Update/ inc. / dec.)
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 29
+===== PAGE 30 =====
+             Modifying The Control Variable
+
+
+You should avoid updating the control variable of a for loop within the body of the
+   loop.
+
+The update section should be used to update the control variable.
+
+Updating the control variable in the for loop body leads to hard to maintain code
+  and difficult debugging.
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 30
+===== PAGE 31 =====
+             Multiple Initializations and Updates
+
+
+The for loop may initialize and update multiple variables.
+
+                  for(int i = 5, int j = 0; i < 10 || j < 20; i++, j+=2)
+                 {
+                    statement(s);
+                 }
+
+
+Note that the only parts of a for loop that are mandatory are the semicolons.
+                  for(;;)
+                 {
+                    statement(s);
+                 } // infinite loop
+
+
+If left out, the test section defaults to true.
+
+
+                                                                                                                                                                    Unit 6 - 31
+===== PAGE 32 =====
+              Watch out! Scope-rule Revisited
+
+Any variable declared in the for-header has a local scope in the for-body.
+
+   That is, any variable declared in the for-header belongs to that for-structure, and it can not be
+       accessed outside the for-body.
+
+
+     public class MyClass {
+         public static void main(String[] args) {
+                     int x = 2;
+                      for(int i = 1; i<=1; i++)
+                                 i = i+x;
+                   System.out.println (i);  //Compilation error! i is out of scope
+                 }
+      }
+
+
+
+
+
+                                                                                                                                                                               Unit 6 - 32
+===== PAGE 33 =====
+6.3: Running Totals and Sentinel Values
+
+
+
+
+
+                                                                                                                                 Unit 6 - 33
+===== PAGE 34 =====
+                   Running Totals
+
+
+Loops allow the program to keep running totals while evaluating data.
+
+Imagine needing to keep a running total of user input.
+
+
+
+Example:
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 34
+===== PAGE 35 =====
+Logic for Calculating a Running Total
+
+
+
+
+
+                                                                                                                                   Unit 6 - 35
+===== PAGE 36 =====
+import java.util.Scanner;
+// This program calculates a running total.
+
+public class TotalSales {
+   public static void main(String[] args) {
+      int days;          // The number of days
+      double sales;      // A day's sales amount
+      double totalSales; // Accumulator
+
+      Scanner keyboard = new Scanner(System.in);
+
+      System.out.print("For how many days do you have sales amounts? ");
+      days = keyboard.nextInt();
+
+      totalSales = 0.0;   // Set the accumulator to 0.
+
+      // Get the sales amounts and calculate a running total.
+      for (int count = 1; count <= days; count++)
+      {
+         System.out.print("Enter the sales for day " + count + ": ");
+         sales = keyboard.nextDouble();
+         totalSales += sales;   // Add sales to total.
+      }
+      // Display the total sales.
+      System.out.printf("The total sales are $%,.2f\n", totalSales);
+   }
+}
+
+
+
+                                                                                                                                                   Unit 6 - 36
+===== PAGE 37 =====
+                      Sentinel Values
+
+
+Sometimes the end point of input data is not known.
+
+A sentinel value can be used to notify the program to stop acquiring input.
+
+If it is a user input, the user could be prompted to input data that is not normally in the
+   input data range (i.e. –1 where normal input would be positive.)
+
+Programs that get file input typically use the end-of-file marker to stop acquiring
+   input data.
+
+Example:
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 37
+===== PAGE 38 =====
+import java.util.Scanner;
+public class SoccerPoints {
+   public static void main(String[] args) {
+      int points,           // Game points
+          totalPoints = 0;  // Accumulator
+      Scanner keyboard = new Scanner(System.in);
+      // Display general instructions.
+      System.out.println("Enter the number of points your team");
+      System.out.println("has earned for each game this season.");
+      System.out.println("Enter -1 when finished.\n");
+
+      // Get the first number of points.
+      System.out.print("Enter game points or -1 to end: ");
+      points = keyboard.nextInt();
+
+      // Accumulate the points until -1 is entered.
+      while (points != -1)       {
+         totalPoints += points; // Add points to totalPoints.
+
+         // Get the next number of points.
+         System.out.print("Enter game points or -1 to end: ");
+         points = keyboard.nextInt();
+      }
+      // Display the total number of points.
+      System.out.println("The total points are " + totalPoints);
+   }
+}
+
+
+
+                                                                                                                                                  Unit 6 - 38
+===== PAGE 39 =====
+                   Nested Loops
+
+
+Like if statements, loops can be nested.
+
+If a loop is nested, the inner loop will execute all of its iterations for each time the
+   outer loop executes once.
+
+                     for(int i = 0; i < 10; i++)
+                        for(int j = 0; j < 10; j++)
+                           loop statements;
+
+
+
+The loop statements in this example will execute 100 times.
+
+Example:
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 39
+===== PAGE 40 =====
+import java.text.DecimalFormat;
+/**
+ * This program uses nested loops to simulate
+ * a clock.
+ */
+
+public class Clock
+{
+   public static void main(String[] args)
+   {
+      DecimalFormat fmt = new DecimalFormat("00");
+
+      for (int hours = 1; hours <= 12; hours++)
+      {
+          for (int minutes = 0; minutes <= 59; minutes++)
+          {
+             for (int seconds = 0; seconds <= 59; seconds++)
+             {
+                System.out.print(fmt.format(hours) + ":");
+                System.out.print(fmt.format(minutes) + ":");
+                System.out.println(fmt.format(seconds));
+              }
+          }
+       }
+   }
+}
+
+
+
+
+                                                                                                                                           Unit 6 - 40
+===== PAGE 41 =====
+           Typical Uses of Loops: Nested Loops
+
+
+
+
+
+•  Nested loops are used for any nested repetition of the code, and for any 2D presentation/ processing of
+   Data.
+public static void main(String[] args)
+{
+   int i, j; //declaring loop counters i and j
+  for (i = 0; i < 2; i++) //outer loop runs from 0 to 1 (2 times)
+   {
+     for (j = 0; j < 2; j++) //inner loop runs from 0 to 1 (2 times)
+      {
+      System.out.printf( "outer loop i = %d, inner loop j = %d\n" , i,  j);
+      } //inner loop ends                                                                        // The output
+   } //outer loop ends                                                                outer loop i = 0, inner loop j = 0
+} //end of main()                                                                outer loop i = 0, inner loop j = 1
+                                                                outer loop i = 1, inner loop j = 0
+                                                                outer loop i = 1, inner loop j = 1
+
+                                                                                                                                                                     Unit 6 - 41
+===== PAGE 42 =====
+                                                                   𝟏!Another example on nested loop: This program prints the result of 𝒚= σ𝒏=𝟎𝑵 𝒙𝒏𝟐𝒏+
+
+      public static void main(String args[]) {
+
+       double y = 0, x; int N; // y must be initialized to 0 because it will be used for series summation
+
+       Scanner input = new Scanner(System.in);
+
+       System.out.print("Enter x: " ); x = input.nextInt();
+        System.out.print("Enter N: " ); N = input.nextInt();                                       Outer loop
+
+         for (int n = 0; n <= N; n++)//outer loop as required by the summation- range from 0 to N
+           { //inner loop 1: calculate first part x^n and stores the result in variable p1
+        double p1 = 1; // p1 must be initialized to 1 because it will be used for series multiplication
+          for (int i = 1; i <= n; i++) // This loop runs from 1 to n                                        Inner loop 1
+                         p1 = p1 * x;
+                    // inner loop 2: calculate second part (2n+1)! stores the result in variable p2
+        double p2 = 1; // p2 must be initialized to 1 because it will be used for series multiplication
+
+          for (int j = 1; j <= 2 * n + 1; j++) // This loop runs from 1 to 2n+1
+                                                                                   Inner loop 2                         p2 *= j; //same as: p2 = p2 * j;
+             //calculate y for each iteration n (n = 0, n = 1, ..etc.), and update y
+
+        y = y + p1*p2;
+            } // outer loop ends here
+         System.out.printf("y = %.2f\n" , y);
+        } // main() ends here
+
+
+
+                                                                                                                                                                        Unit 6 - 42
+===== PAGE 43 =====
+              The break Statement
+
+
+The break statement can be used to abnormally terminate a loop.
+
+The use of the break statement in loops bypasses the normal mechanisms and makes
+   the code hard to read and maintain.
+
+It is considered bad form to use the break statement in this manner.
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 43
+===== PAGE 44 =====
+             The continue Statement
+
+
+The continue statement will cause the currently executing iteration of a loop to
+   terminate and the next iteration will begin.
+
+The continue statement will cause the evaluation of the condition in while and
+  for loops.
+
+Like the break statement, the continue statement should be avoided because it
+  makes the code hard to read and debug.
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 44
+===== PAGE 45 =====
+6.4: Deciding Which Loop to Use
+
+
+
+
+
+                                                                                                                       Unit 6 - 45
+===== PAGE 46 =====
+              Deciding Which Loops to Use
+
+
+The while loop:
+
+    Pretest loop
+
+   Use it where you do not want the statements to execute if the condition is false in the beginning.
+
+The do-while loop:
+
+    Post-test loop
+
+   Use it where you want the statements to execute at least one time.
+
+The for loop:
+
+    Pretest loop
+
+   Use it where there is some type of counting variable that can be evaluated.
+
+
+
+                                                                                                                                                                    Unit 6 - 46
+===== PAGE 47 =====
+               Homework problem
+
+
+Write a program to display each of the following outputs using nested for-loop:
+
+
+
+
+
+           X               X          XXXX
+           XX             XX          XXX
+           XXX           XXX         XX
+           XXXX         XXXX         X
+
+
+
+
+
+                                                                                                                                                                    Unit 6 - 47

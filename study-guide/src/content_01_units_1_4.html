@@ -1,0 +1,1037 @@
+<!-- ============================================================ UNIT 1 -->
+<section class="chapter" id="u1" aria-labelledby="u1-title">
+  <h2 class="chapter-title" id="u1-title" data-num="01" data-toc="课程概览">
+    <span class="ch-num">01</span>
+    <span>课程概览与学习路线<span class="ch-en">Course overview · how the course works</span></span>
+  </h2>
+
+  <p class="lead">
+    Unit 1 不考语法细节，但它决定了你后面 11 个单元的学习方式：这门课的目标不是“看懂 Java”，而是
+    <strong>能独立写出一个解决小问题的面向对象程序</strong>。先弄清楚考核结构、工具链和练习节奏，后面的代码才有落点。
+  </p>
+
+  <div class="unit-meta">
+    <span class="chip accent"><b>考试权重</b> 课程信息</span>
+    <span class="chip"><b>Midterm</b> 25%</span>
+    <span class="chip"><b>Final</b> 40%</span>
+    <span class="chip"><b>Labs + Quizzes</b> 35%</span>
+  </div>
+
+  <h3 class="sub-title" id="u1-1" data-num="1.1"><span class="sn">1.1</span>课程目标与为什么要学编程</h3>
+  <div class="card-grid">
+    <div class="card">
+      <span class="big">Goal</span>
+      <h4>用小问题练“完整程序”</h4>
+      <p>使用现代面向对象语言 Java，从读入数据、处理数据到输出结果，写出结构清晰、可运行的小程序。</p>
+    </div>
+    <div class="card">
+      <span class="big">Why</span>
+      <h4>软件无处不在</h4>
+      <p>无论以后做电气、机械还是软件工程，编程都是和计算机系统、数据、自动化工具打交道的基础能力。</p>
+    </div>
+    <div class="card">
+      <span class="big">Transfer</span>
+      <h4>为后续课程和学习新语言</h4>
+      <p>变量、控制流、方法、数组、类与继承这些概念会反复出现在后续 SE 课程和任何一门新语言里。</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title" id="u1-2" data-num="1.2"><span class="sn">1.2</span>课程资源与开发工具</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>资源</th><th>用途</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>OWL（owl.uwo.ca）</td><td>课程通知、课件、录播、Pre-lab、成绩</td><td>每周材料都从这里发布，属于课程必需部分。</td></tr>
+        <tr><td>Gradescope</td><td>Lab 提交与评分</td><td>Lab 开始后会给具体提交流程。</td></tr>
+        <tr><td>IntelliJ IDEA</td><td>编写、编译、运行、调试 Java</td><td>用 <code>@uwo.ca</code> 邮箱可申请免费学生授权；课程推荐 Ultimate。</td></tr>
+        <tr><td>JDK</td><td>Java 开发工具包</td><td>包含编译器 <code>javac</code>、运行环境 JRE 与标准库。</td></tr>
+        <tr><td>教材（不强制）</td><td>Savitch, <em>Absolute Java</em>, 6th ed.</td><td>课件已覆盖考试范围，教材用于补充解释。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title" id="u1-3" data-num="1.3"><span class="sn">1.3</span>考核结构与通过规则</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Weight</th><th>形式</th><th>时间 / 说明</th></tr></thead>
+      <tbody>
+        <tr><td>Quizzes ×4</td><td>15%</td><td>Lab 时间内，闭卷，纸笔写小程序</td><td>与 Lab 交替进行；每次约第一小时。</td></tr>
+        <tr><td>Labs ×5</td><td>20%</td><td>Lab 时间内独立完成</td><td>3/4 次计入最终成绩；最后一次 mandatory。</td></tr>
+        <tr><td>Midterm</td><td>25%</td><td>闭卷、校内、编程题</td><td>秋季学期中（以 OWL 公布为准）。</td></tr>
+        <tr><td>Final</td><td>40%</td><td>闭卷、3 小时、校内</td><td>Regular examination period。</td></tr>
+        <tr><td>Bonus</td><td>最高 5%</td><td>OWL quiz + 出勤</td><td>0.5% / quiz，出勤最多 3%。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <p><strong>Passing rule：</strong>任何权重超过 10% 的 component 都必须达到 50% 或以上；Midterm 与 Final 会合并为 examination component 计算。未满足时，最终成绩不能高于 48%。</p>
+    <p>缺考 Midterm 需要通过 Student Absence Portal 申请 academic consideration；获批后权重通常转入 Final。具体以当年 course outline 为准。</p>
+  </div>
+
+  <h3 class="sub-title" id="u1-4" data-num="1.4"><span class="sn">1.4</span>这门课怎么学：从“看懂”到“写对”</h3>
+  <ul class="checklist">
+    <li><strong>每节课后 24 小时内</strong>把课件代码敲一遍，不看答案；报错先读编译器信息。</li>
+    <li><strong>每个 Unit 做一张“语法卡”</strong>：一行概念 + 一个最小可运行例子 + 一个常见错误。</li>
+    <li><strong>Lab 前先做 Pre-lab</strong>，不要等到 Lab 现场才第一次写 Scanner 或数组。</li>
+    <li><strong>考试前默写模板</strong>：类、main、Scanner、for、数组遍历、构造器、getter/setter、继承、接口。</li>
+    <li><strong>用真题限时</strong>：先自己做，再展开页面里的答案；错题回到对应 Unit 的“易错点”。</li>
+  </ul>
+  <div class="callout exam">
+    <p><strong>考试信号：</strong>这门课的编程题非常重视“能不能从零写一个类/方法”。Unit 7 之后，几乎所有大题都会同时考到：<em>方法签名、数组遍历、构造器、封装、继承/多态</em>。复习时不要把知识点拆得太碎。</p>
+  </div>
+</section>
+
+<!-- ============================================================ UNIT 2 -->
+<section class="chapter" id="u2" aria-labelledby="u2-title">
+  <h2 class="chapter-title" id="u2-title" data-num="02" data-toc="计算机系统">
+    <span class="ch-num">02</span>
+    <span>计算机系统与 Java 运行模型<span class="ch-en">Hardware · software · compiler · JVM</span></span>
+  </h2>
+
+  <p class="lead">
+    这一单元建立“程序到底跑在哪里”的底层图景：CPU 取指—译码—执行，RAM 存指令与数据，硬盘做非易失存储；
+    然后从机器码、汇编、结构化语言一路抽象到 Java 的 bytecode + JVM。考试里最常见的送分点是
+    <strong>JDK / JRE / JVM 的区别</strong>与<strong>编译型 / 解释型</strong>的判断。
+  </p>
+
+  <div class="unit-meta">
+    <span class="chip accent"><b>高频选择</b> 硬件组成</span>
+    <span class="chip"><b>必背</b> JDK vs JRE vs JVM</span>
+    <span class="chip"><b>必背</b> bytecode 与平台无关</span>
+  </div>
+
+  <h3 class="sub-title" id="u2-1" data-num="2.1"><span class="sn">2.1</span>计算机硬件：CPU、内存与设备</h3>
+
+  <h4>基本定义</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Term</th><th>定义</th><th>例子 / 关键词</th></tr></thead>
+      <tbody>
+        <tr><td>Computer</td><td>可编程的机器，能高速处理不同任务</td><td>programmable machine</td></tr>
+        <tr><td>Computer program</td><td>指示计算机执行任务的一系列指令（软件）</td><td>a list of instructions</td></tr>
+        <tr><td>Hardware</td><td>计算机的物理设备</td><td>keyboard, mouse, hard disk, printer</td></tr>
+        <tr><td>Software</td><td>运行在计算机上的程序</td><td>OS, application software</td></tr>
+        <tr><td>Computer system</td><td>硬件 + 软件的组合</td><td>hardware + software</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>CPU：计算机的心脏</h4>
+  <p>CPU（Central Processing Unit）负责 <strong>fetch instructions、follow instructions、produce data</strong>。内部由两部分组成：</p>
+  <div class="compare">
+    <div class="card">
+      <h4>Control Unit（控制单元）</h4>
+      <p>协调计算机的所有操作：从内存取指令、译码、把控制信号送到对应部件。</p>
+    </div>
+    <div class="card">
+      <h4>ALU（算术逻辑单元）</h4>
+      <p>执行数学运算与逻辑运算，例如加、减、比较、与/或。</p>
+    </div>
+  </div>
+
+  <h4>Fetch–Decode–Execute cycle</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>阶段</th><th>发生什么</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fetch</strong></td><td>Control Unit 从 main memory 取出下一条指令。</td></tr>
+        <tr><td><strong>Decode</strong></td><td>指令以数字编码；Control Unit 译码并产生电子信号。</td></tr>
+        <tr><td><strong>Execute</strong></td><td>信号被送到合适的部件（ALU、磁盘、其他设备），部件执行操作。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout note">
+    <p>程序是存储在计算机内存中的指令序列。CPU 不断重复 fetch/decode/execute 来处理程序信息。</p>
+  </div>
+
+  <h4>Main Memory（RAM）</h4>
+  <ul>
+    <li>RAM = Random-Access Memory，存放<strong>当前运行的程序</strong>和它们使用的数据。</li>
+    <li>RAM 被划分为 byte；<strong>1 byte = 8 bits</strong>，每个 bit 只能是 0（off）或 1（on）。</li>
+    <li>每个 byte 有唯一编号，称为 <strong>address</strong>；不同内存位置不能有相同地址。</li>
+    <li>RAM 是 <strong>volatile</strong>：断电后内容丢失。</li>
+  </ul>
+  <div class="memory" aria-label="内存地址示意">
+    <div class="memory-row"><span class="memory-box">address 16</span><span class="memory-arrow">→</span><span class="memory-box">149</span></div>
+    <div class="memory-row"><span class="memory-box">address 23</span><span class="memory-arrow">→</span><span class="memory-box">72</span></div>
+    <div class="memory-row"><span class="muted small">每个 byte 一个地址；地址是“位置编号”，不是其中存储的值。</span></div>
+  </div>
+
+  <h4>Secondary storage、Input 与 Output</h4>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Secondary storage</h4>
+      <p>长期、非易失存储：disk drive、solid-state drive、USB drive、CD/DVD。容量大，但比 RAM 慢。</p>
+    </div>
+    <div class="card">
+      <h4>Input devices</h4>
+      <p>从外界收集数据：keyboard、mouse、touchscreen、digital camera；磁盘/USB/CD 读取时也算 input。</p>
+    </div>
+    <div class="card">
+      <h4>Output devices</h4>
+      <p>向外界发送数据：monitor、printer；磁盘/USB/CD 写入时也算 output。</p>
+    </div>
+  </div>
+
+  <details class="qa">
+    <summary><span class="qtag">CHECK</span>Unit 2 课件知识检查：先自己回答，再展开</summary>
+    <div class="qa-body">
+      <ol>
+        <li>A CPU consists of an ALU, scanner, and a processor. <strong>False</strong> — CPU 主要由 Control Unit 和 ALU 组成；scanner 是输入设备。</li>
+        <li>Instructions and data are stored in ______. <strong>RAM</strong>（运行期间）。</li>
+        <li>Standard input of a computer system? <strong>Keyboard</strong>。</li>
+        <li>Any two memory locations can NOT have the same address. <strong>True</strong>。</li>
+        <li>One byte has ______ bits. <strong>8</strong>。</li>
+      </ol>
+    </div>
+  </details>
+
+  <h3 class="sub-title" id="u2-2" data-num="2.2"><span class="sn">2.2</span>软件：操作系统与应用软件</h3>
+  <div class="compare">
+    <div class="card">
+      <h4>Operating System</h4>
+      <p>管理硬件设备、控制进程的一组程序。现代 OS 通常是 <strong>multitasking</strong>，可同时运行多个程序。例：UNIX、Linux、Windows、macOS。</p>
+    </div>
+    <div class="card">
+      <h4>Application Software</h4>
+      <p>让计算机对用户“有用”的程序，提供更专门的工作环境。例：spreadsheets、word processors、accounting、tax software、games。</p>
+    </div>
+  </div>
+
+  <h4>什么是编程？</h4>
+  <p>编程是<strong>通过给计算机指令来实现问题解</strong>的过程。一个程序必须被设计的不只是“能跑”，还要考虑：</p>
+  <ul class="clean">
+    <li>指令的逻辑流程（logical flow）</li>
+    <li>数学过程（mathematical procedures）</li>
+    <li>语句的布局与屏幕呈现</li>
+    <li>信息如何呈现给用户、程序是否 user-friendly</li>
+    <li>语法（syntax）必须严格遵守；程序很少第一次就正确，需要不断 analyze、experiment、correct、redesign。</li>
+  </ul>
+
+  <h3 class="sub-title" id="u2-3" data-num="2.3"><span class="sn">2.3</span>语言层次：机器码 → 汇编 → 高级语言</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>层次</th><th>形式</th><th>特点</th><th>例子</th></tr></thead>
+      <tbody>
+        <tr><td>Human language</td><td>自然语言</td><td>计算机不理解</td><td>“What's the result of adding 5 to 7?”</td></tr>
+        <tr><td>High-level language</td><td>接近人类表达</td><td>可读、可移植、需要翻译</td><td>Java, C, C++, Python</td></tr>
+        <tr><td>Assembly language</td><td>符号化指令</td><td>用助记符代替二进制；仍需 assembler 翻译</td><td><code>MOV AL, 61h</code></td></tr>
+        <tr><td>Machine language</td><td>二进制 0/1</td><td>CPU 直接执行；与硬件相关</td><td><code>0110100101010</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>汇编的意义：</strong>把二进制指令变成人类能记住的名字。例如保存数字 97 到 AL 寄存器：二进制 → 十六进制 <code>61h</code> → 汇编 <code>MOV AL, 61h</code>。但汇编仍依赖具体 CPU，不可直接跨平台。</p>
+  <p><strong>结构化语言</strong>（C、Pascal）加入了 functions/procedures、有意义的变量名、data types、control flow（for/while/if/case）、block <code>{ }</code> 和可复用库。程序通常分成多个文件，编译 = translation + linking。</p>
+  <p><strong>面向对象</strong>（Java）进一步增强软件的组织性与可维护性：把数据和行为封装进 class/object。</p>
+
+  <h3 class="sub-title" id="u2-4" data-num="2.4"><span class="sn">2.4</span>编译器、解释器与 Java 的“两段式”执行</h3>
+  <div class="compare">
+    <div class="card">
+      <h4>Compiler</h4>
+      <p>把<strong>整个 source code</strong> 一次性翻译成 machine-code / object-code 文件，再执行。C++ 是典型编译型语言。</p>
+    </div>
+    <div class="card">
+      <h4>Interpreter</h4>
+      <p>从 source code <strong>一次读一条语句</strong>，翻译成机器码后立即执行。MATLAB、Python 常用解释器。</p>
+    </div>
+  </div>
+
+  <p>Java 两者都像，但又不完全属于任何一类：</p>
+  <ol>
+    <li><code>javac</code> 把 <code>.java</code> 源码编译成<strong>与平台无关的 bytecode</strong>，扩展名 <code>.class</code>。</li>
+    <li>JVM（Java Virtual Machine）在目标平台上<strong>解释/执行 bytecode</strong>；它一次执行一条 virtual statement。</li>
+    <li>因此同一份 <code>.class</code> 可以在 Windows、UNIX、macOS 的 JVM 上运行——这就是 “write once, run anywhere”。</li>
+  </ol>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>概念</th><th>包含 / 作用</th><th>关键句</th></tr></thead>
+      <tbody>
+        <tr><td><strong>JDK</strong></td><td>Java Development Kit：JRE + 开发工具（编译器 <code>javac</code> 等）</td><td>写 Java 程序需要 JDK。</td></tr>
+        <tr><td><strong>JRE</strong></td><td>Java Runtime Environment：JVM + Java 标准库</td><td>只运行、不写代码时只需要 JRE。</td></tr>
+        <tr><td><strong>JVM</strong></td><td>执行 bytecode 的虚拟机；是 Java 的“解释器”</td><td>bytecode 不能直接被 CPU 执行，要靠 JVM。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <p><strong>常见混淆：</strong>“Java 是解释型语言”只说对了一半。Java 先<strong>编译</strong>成 bytecode，再由 JVM <strong>解释/执行</strong>，所以常被称为“虚拟机器语言”，同时使用 compiler 与 interpreter。bytecode 是 machine independent，但 <strong>JVM 是平台相关的</strong>。</p>
+  </div>
+
+  <h4>最小可运行程序与命令</h4>
+  ```java title="Hello.java"
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, ES1036a!");
+    }
+}
+```
+  ```bash title="Terminal"
+javac Hello.java     # 生成 Hello.class
+java Hello           # 启动 JVM，执行 bytecode
+```
+
+  <div class="console"><span class="tag">Program output</span>Hello, ES1036a!</div>
+
+  <h4>Java 的三个 Edition 与 IDE</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Edition</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td>Java SE（Standard Edition）</td><td>开发普通应用与 applet 的核心工具。</td></tr>
+        <tr><td>Java EE（Enterprise Edition）</td><td>大型企业应用、服务器、Web 服务。</td></tr>
+        <tr><td>Java ME（Micro Edition）</td><td>手机、寻呼机、家电等小型设备的优化运行环境。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>IDE 把 editor、compiler、debugger 等工具集成到一个界面：Eclipse、NetBeans、IntelliJ IDEA、Android Studio。课程推荐 IntelliJ IDEA Ultimate（学生免费）。</p>
+
+  <div class="callout exam">
+    <p><strong>Unit 2 必背：</strong>① 1 byte = 8 bits；② RAM 易失、按 byte 编址；③ CPU = Control Unit + ALU；④ JDK ⊃ JRE ⊃ JVM；⑤ Java 源码 → <code>javac</code> → bytecode <code>.class</code> → JVM；⑥ bytecode 平台无关，JVM 平台相关。</p>
+  </div>
+</section>
+
+<!-- ============================================================ UNIT 3 -->
+<section class="chapter" id="u3" aria-labelledby="u3-title">
+  <h2 class="chapter-title" id="u3-title" data-num="03" data-toc="Java 基础语法">
+    <span class="ch-num">03</span>
+    <span>Java 基础语法：变量、类型与运算<span class="ch-en">Variables · primitives · operators · style</span></span>
+  </h2>
+
+  <p class="lead">
+    Unit 3 是整门课的地基：一个 Java 程序由什么组成、变量如何声明和赋值、八种基本类型、整数除法与类型转换、
+    运算符优先级、注释和代码风格。这里的每个小知识点都会在后面的类、数组、继承题里反复出现。
+  </p>
+
+  <div class="unit-meta">
+    <span class="chip accent"><b>必考</b> 整数除法 / 类型转换</span>
+    <span class="chip"><b>必考</b> 运算符优先级</span>
+    <span class="chip"><b>易错</b> <code>+</code> 与字符串拼接</span>
+    <span class="chip"><b>易错</b> 局部变量无默认值</span>
+  </div>
+
+  <h3 class="sub-title" id="u3-1" data-num="3.1"><span class="sn">3.1</span>Java 的历史与程序结构</h3>
+  <p>
+    Java 是通用的面向对象语言，最初由 Sun Microsystems 开发（后被 Oracle 收购），核心口号是
+    <strong>“write once, run anywhere” (WORA)</strong>。项目 1991 年由 James Gosling 等人启动，最初叫 Oak；
+    Sun 于 1995 年发布 Java 1.0。课程以较新的 LTS 版本为背景（课件提到 Java 21 是 LTS，Java 26 为 2026 年 3 月的最新版本）。
+  </p>
+
+  <h4>一个 Java 程序由什么组成</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Element</th><th>说明</th><th>例子</th></tr></thead>
+      <tbody>
+        <tr><td>Key words</td><td>语言中有特殊含义的保留字，只能按预定用途使用</td><td><code>public</code>, <code>class</code>, <code>static</code>, <code>void</code></td></tr>
+        <tr><td>Operators</td><td>对一个或多个 operand 进行运算的符号或词</td><td><code>+</code>, <code>*</code>, <code>&amp;&amp;</code>, <code>=</code></td></tr>
+        <tr><td>Punctuation</td><td>标记语句开始/结束、分隔列表项等</td><td><code>;</code>, <code>{ }</code>, <code>( )</code></td></tr>
+        <tr><td>Programmer-defined names</td><td>程序员定义的 identifiers，用来标识内存位置和程序部件</td><td><code>hours</code>, <code>grossPay</code>, <code>Payroll</code></td></tr>
+        <tr><td>Syntax</td><td>写程序必须遵守的规则，规定关键字、运算符、标点如何组合</td><td>缺分号 → compile-time error</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Java 代码组织在 <strong>class</strong> 里；class 内有 <strong>variables</strong>（数据占位符）和 <strong>methods</strong>（处理数据的代码）。一个方法还可以有自己的局部变量。</p>
+
+  ```java title="Simple.java"
+// This is a simple Java program.
+public class Simple {
+    public static void main(String[] args) {
+        System.out.println("Programming is great fun!");
+    }
+}
+```
+  <div class="console"><span class="tag">Program output</span>Programming is great fun!</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>组成部分</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>Comment</td><td><code>//</code> 到行尾；编译器忽略。</td></tr>
+        <tr><td>Blank line</td><td>提高可读性，编译器不关心。</td></tr>
+        <tr><td>Class header</td><td><code>public class Simple</code>：定义一个 public、名为 Simple 的类。</td></tr>
+        <tr><td>Opening / closing brace</td><td><code>{ }</code> 包围 class body 或 method body；必须成对。</td></tr>
+        <tr><td>Method header</td><td><code>public static void main(String[] args)</code>：main 是应用起点。</td></tr>
+        <tr><td>Statement</td><td>一条完整指令，以分号结束。</td></tr>
+        <tr><td>String literal</td><td>双引号内的一串字符，例如 <code>"Programming is great fun!"</code>。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip">
+    <p><strong>文件与类：</strong>Java 源文件扩展名 <code>.java</code>；一个文件可以有很多类，但只能有一个 <code>public</code> class，且 public class 名必须与文件名完全一致（大小写也一致）。Java 大小写敏感。</p>
+    <p><strong>语句与行：</strong>一行可以有多条语句，一条语句也可以跨多行。分号结束的是 statement，不是 class header、method header 或 brace。</p>
+  </div>
+
+  <h4>二进制、十六进制与内存地址</h4>
+  <p>计算机用晶体管的 on/off 表示 1/0，所以底层是二进制。人类用十进制是因为有十根手指；机器只有两个状态。二进制转十进制时，每一位是 2 的幂：</p>
+  <div class="formula">1011₂ = (1 × 2³) + (0 × 2²) + (1 × 2¹) + (1 × 2⁰) = 8 + 0 + 2 + 1 = 11₁₀</div>
+  <p>二进制太长、易抄错，因此用十六进制压缩：<strong>1 个 hex digit = 4 bits（一个 nibble）</strong>。例如 <code>1010 1100 0011</code> 分组为 <code>1010 = A</code>、<code>1100 = C</code>、<code>0011 = 3</code>，写成 <code>0xAC3</code>。内存地址常以十六进制显示，例如 <code>0x7FFF5FBFF0B0</code>。</p>
+  <div class="table-wrap">
+    <table class="table-compact">
+      <thead><tr><th>Binary</th><th>Hex</th><th>Decimal</th></tr></thead>
+      <tbody>
+        <tr><td>0000</td><td>0</td><td>0</td></tr>
+        <tr><td>0101</td><td>5</td><td>5</td></tr>
+        <tr><td>1010</td><td>A</td><td>10</td></tr>
+        <tr><td>1111</td><td>F</td><td>15</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>print、println 与转义序列</h4>
+  <div class="compare">
+    <div class="card">
+      <h4><code>System.out.print</code></h4>
+      <p>输出后<strong>不换行</strong>，下一次输出接着同一行。</p>
+    </div>
+    <div class="card">
+      <h4><code>System.out.println</code></h4>
+      <p>输出后<strong>追加换行</strong>；不传参数时只输出一个空行。</p>
+    </div>
+  </div>
+  ```java title="PrintVsPrintln.java"
+System.out.print("These lines will be");
+System.out.print("printed on");
+System.out.println("the same line.");
+// These lines will beprinted onthe same line.
+```
+  <p>字符串里可以放 <strong>escape sequence</strong>，它们由两个字符组成，但编译器把它当作一个字符。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Escape</th><th>含义</th><th>示例输出</th></tr></thead>
+      <tbody>
+        <tr><td><code>\n</code></td><td>newline，换到下一行</td><td><code>"A\nB"</code> → 两行</td></tr>
+        <tr><td><code>\t</code></td><td>tab，水平制表</td><td><code>"A\tB"</code> → A 与 B 之间一个制表位</td></tr>
+        <tr><td><code>\\</code></td><td>反斜杠本身</td><td><code>"C:\\temp"</code> → C:\temp</td></tr>
+        <tr><td><code>\"</code></td><td>双引号</td><td><code>"He said \"hi\""</code></td></tr>
+        <tr><td><code>\'</code></td><td>单引号（char 用）</td><td><code>'\''</code></td></tr>
+        <tr><td><code>\r</code></td><td>carriage return</td><td>回到行首（平台相关）</td></tr>
+        <tr><td><code>\b</code></td><td>backspace</td><td>退格</td></tr>
+        <tr><td><code>\f</code></td><td>form feed</td><td>换页</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <p>String literal <strong>不能直接跨行</strong>。如果一行太长，用 <code>+</code> 把多个字符串拼接起来，而不是在源码里直接按 Enter。</p>
+  </div>
+
+  <details class="qa">
+    <summary><span class="qtag">LIST</span>Java reserved keywords（课件完整列表）</summary>
+    <div class="qa-body">
+      <p class="small"><code>abstract</code>, <code>assert</code>, <code>boolean</code>, <code>break</code>, <code>byte</code>, <code>case</code>, <code>catch</code>, <code>char</code>, <code>class</code>, <code>const</code>, <code>continue</code>, <code>default</code>, <code>do</code>, <code>double</code>, <code>else</code>, <code>enum</code>, <code>extends</code>, <code>false</code>, <code>final</code>, <code>finally</code>, <code>float</code>, <code>for</code>, <code>goto</code>, <code>if</code>, <code>implements</code>, <code>import</code>, <code>instanceof</code>, <code>int</code>, <code>interface</code>, <code>long</code>, <code>native</code>, <code>new</code>, <code>null</code>, <code>package</code>, <code>private</code>, <code>protected</code>, <code>public</code>, <code>return</code>, <code>short</code>, <code>static</code>, <code>strictfp</code>, <code>super</code>, <code>switch</code>, <code>synchronized</code>, <code>this</code>, <code>throw</code>, <code>throws</code>, <code>transient</code>, <code>true</code>, <code>try</code>, <code>void</code>, <code>volatile</code>, <code>while</code>.</p>
+    </div>
+  </details>
+
+  <h3 class="sub-title" id="u3-2" data-num="3.2"><span class="sn">3.2</span>变量、字面量与标识符</h3>
+  <p><strong>Variable</strong> 是内存中有名字的存储位置；<strong>literal</strong> 是直接写在代码里的值。程序员决定变量的数量和类型。</p>
+  <div class="memory">
+    <div class="memory-row"><span class="memory-box ref">hours</span><span class="memory-arrow">→</span><span class="memory-box obj">40</span><span class="muted small">变量名代表存储位置；40 是 literal。</span></div>
+  </div>
+
+  ```java title="Variable.java"
+public class Variable {
+    public static void main(String[] args) {
+        int value;                  // declaration
+        value = 5;                  // assignment
+        System.out.print("The value is ");
+        System.out.println(value);
+    }
+}
+```
+  <div class="console"><span class="tag">Program output</span>The value is 5</div>
+
+  <ul>
+    <li><strong>Declaration：</strong><code>int value;</code> 告诉编译器变量名和它能保存的数据类型；以分号结束。</li>
+    <li><strong>Assignment：</strong><code>value = 5;</code> 把右边的值存入左边的变量；赋值本身不打印任何东西。</li>
+    <li><strong>Initialization：</strong><code>int value = 5;</code> 声明与赋值合并。</li>
+    <li>变量一次只能保存一个值；后赋的值会覆盖之前的值。</li>
+  </ul>
+
+  <div class="callout danger">
+    <p><strong>局部变量没有默认值。</strong>方法内声明的变量在使用前必须显式初始化，否则编译错误：<code>variable value might not have been initialized</code>。只有<strong>字段</strong>（instance/static field）才会自动获得 0 / 0.0 / false / null 等默认值。</p>
+  </div>
+
+  <h4>标识符（Identifiers）规则</h4>
+  <ul>
+    <li>用于 class、variable、method 的名字；不能是 Java reserved keyword。</li>
+    <li>只能包含：字母 <code>a–z / A–Z</code>、数字 <code>0–9</code>、下划线 <code>_</code>、美元符号 <code>$</code>。</li>
+    <li>第一个字符不能是数字。例如 <code>1name</code> 非法。</li>
+    <li>不能包含空格。例如 <code>first Name</code> 非法。</li>
+    <li>区分大小写：<code>itemsOrdered</code> 与 <code>itemsordered</code> 是两个不同标识符。</li>
+  </ul>
+
+  <h4>命名约定</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>类型</th><th>约定</th><th>示例</th></tr></thead>
+      <tbody>
+        <tr><td>Variable / method</td><td>小驼峰：首字母小写，后续单词首字母大写</td><td><code>caTaxRate</code>, <code>getArea</code></td></tr>
+        <tr><td>Class</td><td>大驼峰：每个单词首字母大写</td><td><code>BigLittle</code>, <code>Rectangle</code></td></tr>
+        <tr><td>Constant（<code>final</code>）</td><td>全大写，单词间下划线</td><td><code>CAL_SALES_TAX</code></td></tr>
+        <tr><td>Package</td><td>全小写，通常反向域名</td><td><code>java.util</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>名字应具有描述性。比较 <code>double tr = 0.0725;</code> 与 <code>double salesTaxRate = 0.0725;</code>：后者让代码“自我解释”（self-documenting），更易维护。</p>
+
+  <h3 class="sub-title" id="u3-3" data-num="3.3"><span class="sn">3.3</span>八种基本数据类型</h3>
+  <p>Java 有 8 种 primitive data types，它们内建于语言，不是从 class 派生：<code>byte</code>、<code>short</code>、<code>int</code>、<code>long</code>、<code>float</code>、<code>double</code>、<code>boolean</code>、<code>char</code>。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Size</th><th>范围 / 取值</th><th>默认值（字段）</th><th>典型用途</th></tr></thead>
+      <tbody>
+        <tr><td><code>byte</code></td><td>8 bits</td><td>−128 … 127</td><td>0</td><td>节省空间的整数</td></tr>
+        <tr><td><code>short</code></td><td>16 bits</td><td>−32,768 … 32,767</td><td>0</td><td>较小整数</td></tr>
+        <tr><td><code>int</code></td><td>32 bits</td><td>−2,147,483,648 … 2,147,483,647</td><td>0</td><td>默认整数类型</td></tr>
+        <tr><td><code>long</code></td><td>64 bits</td><td>−9,223,372,036,854,775,808 … 9,223,372,036,854,775,807</td><td>0L</td><td>大整数，字面量加 <code>L</code></td></tr>
+        <tr><td><code>float</code></td><td>32 bits</td><td>约 ±3.4 × 10<sup>38</sup>，约 7 位有效数字</td><td>0.0f</td><td>单精度小数，字面量加 <code>F</code></td></tr>
+        <tr><td><code>double</code></td><td>64 bits</td><td>约 ±1.7 × 10<sup>308</sup>，约 15 位有效数字</td><td>0.0</td><td>默认浮点类型</td></tr>
+        <tr><td><code>boolean</code></td><td>JVM 相关</td><td><code>true</code> / <code>false</code></td><td>false</td><td>条件、旗标</td></tr>
+        <tr><td><code>char</code></td><td>16 bits</td><td>0 … 65,535（Unicode）</td><td><code>'\u0000'</code></td><td>单个字符</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>整数类型与字面量</h4>
+  <ul>
+    <li><code>byte</code>、<code>short</code>、<code>int</code>、<code>long</code> 只能保存<strong>整数</strong>；不能存小数点。</li>
+    <li>整数 literal 默认是 <code>int</code>。超过 int 范围必须加 <code>L</code>：<code>long worldPopulation = 8_000_000_000L;</code>。</li>
+    <li>下划线可用于提高可读性：<code>8_000_000_000L</code>；不能放在数字开头/结尾或小数点旁。</li>
+    <li><code>int price = 19.99;</code> 是 compile-time error——double 不能自动变 int。</li>
+  </ul>
+
+  <h4>浮点类型与字面量</h4>
+  <ul>
+    <li><code>float</code> 单精度，<code>double</code> 双精度；浮点 literal 默认是 <code>double</code>。</li>
+    <li><code>19.99</code> 是 double；<code>19.99F</code> 是 float。</li>
+    <li>literal 不能包含货币符号或逗号：<code>grossPay = $1,257.00;</code> 错误；写成 <code>1257.00</code>。</li>
+    <li>科学计数法用 E notation：<code>4.728197E4</code> 表示 47,281.97。</li>
+  </ul>
+
+  <h4>boolean 与 char</h4>
+  <ul>
+    <li><code>boolean</code> 只有 <code>true</code>/<code>false</code>；不能把 boolean 复制给 int，反之亦然。</li>
+    <li><code>char</code> 是单个字符，literal 用<strong>单引号</strong>：<code>'a'</code>、<code>'Z'</code>、<code>'\n'</code>、<code>'1'</code>。</li>
+    <li>字符串用<strong>双引号</strong>：<code>"A"</code> 是 String，<code>'A'</code> 是 char。</li>
+    <li>char 内部以 Unicode 数字存储，占 2 bytes；前 256 个字符与 ASCII 兼容。</li>
+  </ul>
+
+  <div class="callout warn">
+    <p><strong>强类型：</strong>Java 是 strongly-typed language，对每个变量和值的类型都非常严格。<code>int age = 25; age = "Hello";</code> 会直接编译错误，而不是运行时才报错。</p>
+  </div>
+
+  <h4>变量声明与初始化示例</h4>
+  ```java title="PrimitiveDemo.java"
+public class PrimitiveDemo {
+    public static void main(String[] args) {
+        byte age = 25;
+        short students = 1500;
+        int population = 500000;
+        long worldPopulation = 8_000_000_000L;
+
+        float commission = 19.99F;
+        double distance = 42.195;
+        boolean passed = true;
+        char grade = 'A';
+
+        System.out.println(age + " " + students + " " + population);
+        System.out.println(worldPopulation + " " + commission + " " + distance);
+        System.out.println(passed + " " + grade);
+    }
+}
+```
+
+  <h3 class="sub-title" id="u3-4" data-num="3.4"><span class="sn">3.4</span>算术运算、优先级与类型转换</h3>
+
+  <h4>算术运算符</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>+</code></td><td>加法（或字符串拼接）</td><td><code>5 + 7</code> → 12</td></tr>
+        <tr><td><code>-</code></td><td>减法</td><td><code>7 - 5</code> → 2</td></tr>
+        <tr><td><code>*</code></td><td>乘法</td><td><code>5 * 7</code> → 35</td></tr>
+        <tr><td><code>/</code></td><td>除法</td><td><code>7 / 2</code> → 3；<code>7 / 2.0</code> → 3.5</td></tr>
+        <tr><td><code>%</code></td><td>取余 / modulus</td><td><code>7 % 2</code> → 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>这些是 <strong>binary operators</strong>：必须有两个 operand（左、右各一个）。除以 0 是错误：整数除 0 抛 <code>ArithmeticException</code>；浮点除 0 会得到 <code>Infinity</code> 或 <code>NaN</code>（补充，考试可能用来区分）。</p>
+
+  <div class="callout exam">
+    <p><strong>整数除法：</strong><code>1 / 2</code> 的结果是 <strong>0</strong>，不是 0.5。两个 int 相除会直接截断小数部分（truncate），不是四舍五入。想得到小数，至少一边要是 double：<code>1 / 2.0</code> 或 <code>(double) 1 / 2</code>。</p>
+  </div>
+
+  ```java title="ArithmeticDemo.java"
+public class ArithmeticDemo {
+    public static void main(String[] args) {
+        System.out.println(1 / 2);          // 0
+        System.out.println(7 / 2);          // 3
+        System.out.println(7 / 2.0);        // 3.5
+        System.out.println(7 % 3);          // 1
+        System.out.println(21 / 5 * 2);     // 8  -> (21 / 5) * 2
+        System.out.println(10 - 3 + 2);     // 9  -> (10 - 3) + 2
+        System.out.println("Sum: " + 2 + 3);// Sum: 23
+        System.out.println(2 + 3 + " total");// 5 total
+    }
+}
+```
+
+  <h4>优先级与结合性</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>优先级</th><th>运算符</th><th>结合性</th></tr></thead>
+      <tbody>
+        <tr><td>1（最高）</td><td>后缀 <code>++ --</code></td><td>左 → 右</td></tr>
+        <tr><td>2</td><td>前缀 <code>++ --</code>、一元 <code>+ -</code>、<code>!</code></td><td>右 → 左</td></tr>
+        <tr><td>3</td><td><code>* / %</code></td><td>左 → 右</td></tr>
+        <tr><td>4</td><td><code>+ -</code></td><td>左 → 右</td></tr>
+        <tr><td>5</td><td><code>&lt; &gt; &lt;= &gt;=</code></td><td>左 → 右</td></tr>
+        <tr><td>6</td><td><code>== !=</code></td><td>左 → 右</td></tr>
+        <tr><td>7</td><td><code>&amp;&amp;</code></td><td>左 → 右</td></tr>
+        <tr><td>8</td><td><code>||</code></td><td>左 → 右</td></tr>
+        <tr><td>9</td><td><code>?:</code> 三元</td><td>右 → 左</td></tr>
+        <tr><td>10（最低）</td><td><code>= += -= *= /= %=</code></td><td>右 → 左</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>括号可以强制改变顺序；最内层括号先算，同层从左到右。复杂表达式不要靠记忆，直接加括号。</p>
+  <div class="formula">x = ((4 * 5) / (5 - 2)) - 25; &nbsp; // 20 / 3 - 25 = 6 - 25 = -19</div>
+
+  <h4>字符串拼接与 <code>+</code> 的左结合</h4>
+  <p><code>+</code> 有两种用途：数值加法、字符串拼接。规则：<strong>只要任意一边是 String，结果就是 String</strong>，并且按从左到右依次结合。</p>
+  ```java title="StringPlus.java"
+System.out.println("Hello " + "World");          // Hello World
+System.out.println("The value is: " + 5);        // The value is: 5
+System.out.println("Sum: " + 2 + 3);             // Sum: 23
+System.out.println(2 + 3 + " total");            // 5 total
+System.out.println("Second = " + (6 + 4));       // Second = 10
+```
+  <div class="callout tip">
+    <p><strong>口诀：</strong>先看左边。如果 <code>+</code> 左边已经是 String，后面全部拼接；如果左边是数字，先做加法，直到遇到 String 才切换成拼接。需要先算加法时加括号。</p>
+  </div>
+
+  <h4>复合赋值与自增/自减</h4>
+  ```java title="Compound.java"
+int x = 10;
+x += 5;      // x = x + 5  -> 15
+x -= 3;      // 12
+x *= 2;      // 24
+x /= 4;      // 6
+x %= 4;      // 2
+
+int a = 5;
+System.out.println(a++);  // 打印 5，之后 a=6（postfix）
+System.out.println(++a);  // 先 a=7，再打印 7（prefix）
+```
+  <ul>
+    <li><strong>Prefix</strong> <code>++a</code>：先加/减，再参与表达式。</li>
+    <li><strong>Postfix</strong> <code>a++</code>：先用原值参与表达式，再加/减。</li>
+    <li>如果自增/自减是语句中唯一的操作，两者没有区别。</li>
+  </ul>
+
+  <h4>基本类型转换：widening / narrowing / cast</h4>
+  <p>Java 的基本类型有“排名”：<code>double &gt; float &gt; long &gt; int &gt; short &gt; byte</code>（char 可参与整数运算，但有自己的语义）。</p>
+  <div class="compare">
+    <div class="card good">
+      <h4>Widening（自动允许）</h4>
+      <p>低排名 → 高排名，不会丢失量级。例：<code>int y = 10; double x = y;</code>。</p>
+    </div>
+    <div class="card bad">
+      <h4>Narrowing（默认不允许）</h4>
+      <p>高排名 → 低排名可能丢精度。例：<code>double y = 2.5; int x = y;</code> 编译错误；必须显式 cast：<code>x = (int) y;</code>。</p>
+    </div>
+  </div>
+  <p><strong>Mixed integer operations：</strong><code>byte</code> / <code>short</code> 参与算术时会临时提升为 <code>int</code>，结果也是 <code>int</code>。所以 <code>short a = b + c;</code> 会编译错误，需要 <code>a = (short)(b + c);</code>。</p>
+  <p><strong>混合浮点：</strong>如果任一 operand 是 double，另一个会提升为 double，结果为 double；float、long 同理。</p>
+
+  <h4>命名常量 <code>final</code></h4>
+  ```java title="Constants.java"
+final double CAL_SALES_TAX = 0.0725;
+// CAL_SALES_TAX = 0.08;  // 编译错误：final 不能再次赋值
+```
+  <ul>
+    <li><code>final</code> 常量只能保存一个值；初始化后不能再改。</li>
+    <li>声明时可以不初始化，但使用前必须初始化，否则编译错误。</li>
+    <li>约定全大写 + 下划线；把 magic number 换成常量，便于统一修改。</li>
+  </ul>
+
+  <h4>Scope（作用域）</h4>
+  <p>Scope 是程序中可以访问某个变量的范围。方法内声明的变量是 <strong>local variable</strong>：作用域从声明处开始，到方法结束；在声明之前不能使用。</p>
+  ```java title="ScopeDemo.java"
+public class ScopeDemo {
+    public static void main(String[] args) {
+        int x = 10;
+        if (x > 5) {
+            int y = 20;       // y 只在 if block 内可见
+            System.out.println(x + y);
+        }
+        // System.out.println(y);  // 编译错误：y out of scope
+    }
+}
+```
+
+  <h3 class="sub-title" id="u3-5" data-num="3.5"><span class="sn">3.5</span>注释与代码风格</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>类型</th><th>写法</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td>Single-line</td><td><code>// comment</code></td><td>行尾或整行说明；编译器忽略到行尾。</td></tr>
+        <tr><td>Multiline</td><td><code>/* comment */</code></td><td>可跨多行；中间全部忽略。</td></tr>
+        <tr><td>Documentation</td><td><code>/** comment */</code></td><td>写在 class/method header 前，<code>javadoc</code> 可生成 HTML 文档。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  ```java title="Comment3.java"
+/**
+ * This class creates a program that calculates company payroll.
+ */
+public class Comment3 {
+    /**
+     * The main method is the program's starting point.
+     */
+    public static void main(String[] args) {
+        double payRate;      // Holds the hourly pay rate
+        double hours;        // Holds the hours worked
+        int employeeNumber;  // Holds the employee number
+    }
+}
+```
+  <p><code>javadoc Comment3.java</code> 会在同目录生成 <code>index.html</code> 等文档文件。注释是给人看的，不是给编译器看的；但好的注释能解释“为什么”，而代码本身应尽量 self-documenting。</p>
+
+  <h4>Programming style</h4>
+  <ul>
+    <li>编译器把程序当作一长串字符处理，不关心换行、空格；但人类读者非常依赖排版。</li>
+    <li>Whitespace 包括 space、tab、newline、carriage return；Java 编译器会忽略。</li>
+    <li>每个 block 缩进 2–4 个空格；避免用 tab（不同编辑器宽度不同）。</li>
+    <li>一行不要过长；相关语句放一起，用空行分隔逻辑块。</li>
+  </ul>
+  <div class="compare">
+    <div class="card bad">
+      <h4>可读性差</h4>
+      <p><code>public class Compact {public static void main(String[] args){int shares=220; double averagePrice=14.67; System.out.println("There were "+ shares+" shares sold at $"+averagePrice+ " per share.");}}</code></p>
+    </div>
+    <div class="card good">
+      <h4>可读性好</h4>
+      <p>类、方法、变量分行；缩进一致；长字符串用 <code>+</code> 分成多行。功能相同，维护成本完全不同。</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title" id="u3-6" data-num="3.6"><span class="sn">3.6</span>Unit 3 易错点与考点清单</h3>
+  <div class="callout danger">
+    <p><strong>1. 整数除法：</strong><code>1/2 == 0</code>，<code>7/2 == 3</code>。只要两个 operand 都是整数，就先截断再参与后续运算。</p>
+    <p><strong>2. 字符串拼接：</strong><code>"Sum: " + 2 + 3</code> 是 <code>Sum: 23</code>；<code>2 + 3 + " total"</code> 是 <code>5 total</code>。括号决定先算哪一段。</p>
+    <p><strong>3. 局部变量未初始化：</strong>方法内 <code>int x;</code> 后直接 <code>System.out.println(x);</code> 编译错误；字段才有默认值。</p>
+    <p><strong>4. 窄化转换：</strong><code>int x = 2.5;</code> 编译错误；<code>int x = (int) 2.5;</code> 得到 2（截断，不是四舍五入）。</p>
+    <p><strong>5. char vs String：</strong><code>'A'</code> 是 char，<code>"A"</code> 是 String；char 用单引号。</p>
+    <p><strong>6. 分号：</strong>class header、method header、if/for 的 header 后面<strong>不</strong>加分号；statement 才加分号。</p>
+  </div>
+  <div class="callout exam">
+    <p><strong>典型考题：</strong>给一段代码问输出（整数除法、<code>+</code> 拼接、前缀/后缀自增、混合类型）；给变量声明判断哪一行编译错误；问某个 literal 的类型或范围。</p>
+  </div>
+</section>
+
+<!-- ============================================================ UNIT 4 -->
+<section class="chapter" id="u4" aria-labelledby="u4-title">
+  <h2 class="chapter-title" id="u4-title" data-num="04" data-toc="对象与 String">
+    <span class="ch-num">04</span>
+    <span>对象、String 与输入输出<span class="ch-en">Objects · references · String · Scanner · printf</span></span>
+  </h2>
+
+  <p class="lead">
+    从 Unit 4 开始，你写的不再只是“一堆变量”，而是<strong>对象</strong>。本单元先建立 object / class / reference 的基本模型，
+    再深入 String（不可变对象）和 Scanner / printf。这里的“变量里存的是地址”是后面所有类、数组、继承题的内存基础。
+  </p>
+
+  <div class="unit-meta">
+    <span class="chip accent"><b>核心模型</b> 引用 ≠ 对象</span>
+    <span class="chip"><b>必考</b> String 方法</span>
+    <span class="chip"><b>易错</b> nextInt 后接 nextLine</span>
+    <span class="chip"><b>必考</b> printf 格式符</span>
+  </div>
+
+  <h3 class="sub-title" id="u4-1" data-num="4.1"><span class="sn">4.1</span>面向对象：对象、类、属性与方法</h3>
+  <p>面向对象范式试图模拟现实世界的组织方式：</p>
+  <ul>
+    <li><strong>Object = thing</strong>（具体的东西）。</li>
+    <li><strong>Class = concept / type</strong>（概念或类型）；共享相似属性和行为的 things 属于同一个 class。</li>
+    <li>每个由 class 创建出来的 object 是该 class 的 <strong>instance</strong>；实例之间互相独立。</li>
+  </ul>
+  <p>软件中的 object 有两种能力：<strong>store data</strong>（attributes / fields）和 <strong>perform operations</strong>（methods）。</p>
+
+  ```java title="Student.java"
+public class Student {
+    String name;
+    int studentID;
+    double grade;
+
+    void displayInfo() {
+        System.out.println(name + " " + grade);
+    }
+}
+```
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Class 是蓝图</h4>
+      <p>描述某一类对象能保存什么数据、能执行什么操作。类是 non-primitive data type。</p>
+    </div>
+    <div class="card">
+      <h4>Object 是实例</h4>
+      <p>在内存中真实存在，拥有自己的字段值；同一个类可以创建很多独立对象。</p>
+    </div>
+    <div class="card">
+      <h4>Package 是组织单位</h4>
+      <p>一组相关 class 放在同一个 package（目录）里；Java API 的类按 package 组织。</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title" id="u4-2" data-num="4.2"><span class="sn">4.2</span>基本类型变量 vs 引用变量：内存里到底存了什么</h3>
+  <p>基本类型变量<strong>直接保存值</strong>；对象变量<strong>保存对象地址</strong>，称为 reference variable。对象本身在 heap，变量在 stack（局部变量时）。</p>
+
+  <div class="memory">
+    <div class="memory-row"><span class="memory-box ref">int number</span><span class="memory-arrow">→</span><span class="memory-box obj">25</span><span class="muted small">primitive：变量里就是 25</span></div>
+    <div class="memory-row"><span class="memory-box ref">String name</span><span class="memory-arrow">→</span><span class="memory-box obj">String@1234</span><span class="memory-arrow">→</span><span class="memory-box obj">"Jane Doe"</span><span class="muted small">reference：变量里是地址</span></div>
+  </div>
+
+  ```java title="ReferenceDemo.java"
+public class ReferenceDemo {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = x;              // 复制值：y 是独立的 5
+        y = 9;
+        System.out.println(x);  // 5
+
+        String a = "Hello";
+        String b = a;           // 复制地址：a、b 指向同一个 String 对象
+        System.out.println(a == b); // true（同一个对象）
+    }
+}
+```
+
+  <p>创建一个对象的标准写法：</p>
+  ```java title="CreateObject.java"
+Scanner input = new Scanner(System.in);
+// class/type  reference   new   constructor argument
+```
+  <ul>
+    <li>声明引用变量时，它还没有指向对象；局部引用变量如果没有初始化，不能直接使用。</li>
+    <li><code>new</code> 在 heap 中创建对象，并返回地址；<code>=</code> 把地址存入变量。</li>
+    <li><code>null</code> 表示“不指向任何对象”；对 null 调用方法会抛 <code>NullPointerException</code>。</li>
+    <li>对象变量之间的赋值<strong>不复制对象</strong>，只复制地址，因此两个变量可能指向同一个对象（aliasing）。</li>
+  </ul>
+
+  <div class="callout warn">
+    <p><strong>String 是特例：</strong>String 可以用 literal 直接创建（<code>String s = "Hello";</code>），其他对象通常必须用 <code>new</code>。但两种写法得到的都是“指向 String 对象的引用”，不是把字符直接塞进变量。</p>
+  </div>
+
+  <h4>String 是不可变对象（immutable）</h4>
+  <p>String 对象一旦创建，内容不能改变。所有“修改”String 的方法都会<strong>返回一个新的 String 对象</strong>，原对象不变。</p>
+  ```java title="ImmutableString.java"
+String s = "Hello";
+s.toUpperCase();            // 返回 "HELLO"，但 s 仍然指向 "Hello"
+System.out.println(s);      // Hello
+
+s = s.toUpperCase();        // 把新对象的地址重新赋给 s
+System.out.println(s);      // HELLO
+```
+
+  <h3 class="sub-title" id="u4-3" data-num="4.3"><span class="sn">4.3</span>String 类与常用方法</h3>
+  <p>Java 没有“字符序列”的 primitive type；String 是 Java 标准库中的 class。注意 <code>String</code> 的 S 大写，类名约定大写开头。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>作用</th><th>示例（<code>String s = "Cool Java!!!";</code>）</th></tr></thead>
+      <tbody>
+        <tr><td><code>length()</code></td><td>返回字符个数</td><td><code>s.length()</code> → 12</td></tr>
+        <tr><td><code>charAt(index)</code></td><td>返回指定下标的字符；下标从 0 开始</td><td><code>s.charAt(3)</code> → <code>'l'</code></td></tr>
+        <tr><td><code>concat(s1)</code></td><td>返回拼接后的新字符串</td><td><code>"Cool".concat(" Java")</code> → <code>"Cool Java"</code></td></tr>
+        <tr><td><code>toUpperCase()</code></td><td>返回全大写的新字符串</td><td><code>s.toUpperCase()</code> → <code>"COOL JAVA!!!"</code></td></tr>
+        <tr><td><code>toLowerCase()</code></td><td>返回全小写的新字符串</td><td><code>s.toLowerCase()</code> → <code>"cool java!!!"</code></td></tr>
+        <tr><td><code>trim()</code></td><td>去掉首尾空白，返回新字符串</td><td><code>"  hi  ".trim()</code> → <code>"hi"</code></td></tr>
+        <tr><td><code>equals(other)</code></td><td>比较内容是否相同（区分大小写）</td><td><code>"Java".equals("Java")</code> → true</td></tr>
+        <tr><td><code>equalsIgnoreCase(other)</code></td><td>忽略大小写比较内容</td><td><code>"JAVA".equalsIgnoreCase("java")</code> → true</td></tr>
+        <tr><td><code>compareTo(other)</code></td><td>按字典序比较，返回负/0/正</td><td><code>"A".compareTo("B")</code> → 负数</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  ```java title="StringMethods.java"
+public class StringMethods {
+    public static void main(String[] args) {
+        String myString = "Cool Java!!!";
+        System.out.println(myString.length());          // 12
+        System.out.println(myString.charAt(3));         // l
+        System.out.println(myString.concat(" Nice"));   // Cool Java!!! Nice
+        System.out.println(myString.toUpperCase());     // COOL JAVA!!!
+        System.out.println(myString.toLowerCase());     // cool java!!!
+        System.out.println("  hi  ".trim());            // hi
+    }
+}
+```
+
+  <div class="callout exam">
+    <p><strong>String 比较：</strong>永远用 <code>equals</code> 比较内容，不要用 <code>==</code>。`==` 比较的是两个引用是否指向同一个对象；两个内容相同的 String 可能是不同对象。<code>String</code> 的 <code>length()</code> 有括号；数组的 <code>length</code> 没有括号，Unit 8 会专门对比。</p>
+  </div>
+
+  <h3 class="sub-title" id="u4-4" data-num="4.4"><span class="sn">4.4</span>Scanner：从键盘读入数据</h3>
+  <p><code>Scanner</code> 位于 <code>java.util</code>，使用前要 import。它包装 <code>System.in</code>（标准输入流，通常来自键盘）。</p>
+
+  ```java title="ScannerSetup.java"
+import java.util.Scanner;
+
+public class ScannerSetup {
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);
+        // Scanner  keyboard  =  new  Scanner(System.in);
+        // 类/类型   引用变量     创建   构造器参数
+    }
+}
+```
+
+  <div class="callout note">
+    <p><strong>从文件读：</strong>Scanner 也可以连接文件而不是键盘：<code>Scanner inputFile = new Scanner(new File("students.txt"));</code>。需要 <code>import java.io.File;</code>；文件不存在会抛 <code>FileNotFoundException</code>，考试代码常在 main 后写 <code>throws Exception</code> 或 try/catch。</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>读入类型</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>nextLine()</code></td><td>String</td><td>读一整行，包含空格，直到换行符；返回不含换行符的内容。</td></tr>
+        <tr><td><code>next()</code></td><td>String</td><td>读一个 token（以空白分隔），遇到空格就停。</td></tr>
+        <tr><td><code>nextInt()</code></td><td>int</td><td>读整数；不会消费行尾换行符。</td></tr>
+        <tr><td><code>nextDouble()</code></td><td>double</td><td>读浮点数。</td></tr>
+        <tr><td><code>nextByte()</code> / <code>nextShort()</code> / <code>nextLong()</code></td><td>对应整数类型</td><td>按类型读取。</td></tr>
+        <tr><td><code>nextFloat()</code></td><td>float</td><td>读单精度浮点数。</td></tr>
+        <tr><td><code>nextBoolean()</code></td><td>boolean</td><td>读 true/false。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  ```java title="PayrollInput.java"
+import java.util.Scanner;
+
+public class PayrollInput {
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);
+
+        System.out.print("What is your name? ");
+        String name = keyboard.nextLine();
+
+        System.out.print("How many hours did you work this week? ");
+        int hours = keyboard.nextInt();
+
+        System.out.print("What is your hourly pay rate? ");
+        double payRate = keyboard.nextDouble();
+
+        double grossPay = hours * payRate;
+        System.out.println("Hello " + name);
+        System.out.println("Your gross pay is $" + grossPay);
+    }
+}
+```
+
+  <h4>读单个字符</h4>
+  <p>Scanner 没有 <code>nextChar()</code>。常用做法：先 <code>nextLine()</code> 读一行，再用 <code>charAt(0)</code> 取第一个字符。</p>
+  ```java title="ReadChar.java"
+System.out.print("Are you having fun? (Y=yes, N=no) ");
+String input = keyboard.nextLine();
+char answer = input.charAt(0);
+```
+
+  <h4>nextInt() 后接 nextLine() 的经典坑</h4>
+  <p>键盘输入进入 <strong>keyboard buffer</strong>。按 Enter 会把换行符 <code>\n</code> 留在 buffer 中。<code>nextInt()</code>/<code>nextDouble()</code> 只读取数字，<strong>不消费</strong>这个换行；紧接着的 <code>nextLine()</code> 会读到残留的换行并立即返回空字符串。</p>
+  ```java title="BufferBug.java"
+System.out.print("Age: ");
+int age = keyboard.nextInt();          // 只读 25，留下 \n
+System.out.print("Name: ");
+String name = keyboard.nextLine();     // 读到 \n，name 变成 ""
+System.out.println("[" + name + "]");  // []
+```
+  <div class="callout tip">
+    <p><strong>修复：</strong>在读取字符串之前多调用一次 <code>keyboard.nextLine();</code>，把这个残留换行“吃掉”（忽略返回值）。或者统一用 <code>nextLine()</code> 读入后再 <code>Integer.parseInt()</code>，但这会增加异常处理。</p>
+  </div>
+  ```java title="BufferFix.java"
+System.out.print("Age: ");
+int age = keyboard.nextInt();
+keyboard.nextLine();                   // consume leftover newline
+
+System.out.print("Name: ");
+String name = keyboard.nextLine();     // now reads the actual name
+```
+
+  <h3 class="sub-title" id="u4-5" data-num="4.5"><span class="sn">4.5</span>printf：格式化输出</h3>
+  <p><code>System.out.printf(FormatString, ArgumentList)</code>：FormatString 包含普通文本和格式说明符（format specifiers），每个说明符按顺序对应后面的参数。</p>
+
+  ```java title="PrintfDemo.java"
+public class PrintfDemo {
+    public static void main(String[] args) {
+        String name = "Ringo";
+        int age = 20;
+        double grade = 87.456;
+        double pay = 1253874.12;
+
+        System.out.printf("Name: %s, Age: %d, Grade: %.1f%n", name, age, grade);
+        System.out.printf("|%6d|%n", 9);          // |     9|
+        System.out.printf("|%-10s|%n", "Jay");    // |Jay       |
+        System.out.printf("$%,.2f%n", pay);       // $1,253,874.12
+    }
+}
+```
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Specifier</th><th>含义</th><th>示例</th></tr></thead>
+      <tbody>
+        <tr><td><code>%d</code></td><td>整数（byte/short/int/long）</td><td><code>%d</code>, <code>%6d</code>, <code>%-,6d</code></td></tr>
+        <tr><td><code>%f</code></td><td>浮点数；默认 6 位小数</td><td><code>%f</code>, <code>%.2f</code>, <code>%8.2f</code></td></tr>
+        <tr><td><code>%s</code></td><td>字符串</td><td><code>%s</code>, <code>%10s</code>, <code>%-10s</code></td></tr>
+        <tr><td><code>%c</code></td><td>单个字符</td><td><code>%c</code></td></tr>
+        <tr><td><code>%b</code></td><td>boolean</td><td><code>%b</code></td></tr>
+        <tr><td><code>%n</code></td><td>平台相关换行符</td><td>优先于 <code>\n</code></td></tr>
+        <tr><td><code>%%</code></td><td>输出一个百分号</td><td><code>%%</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>字段宽度与精度</h4>
+  <ul>
+    <li><code>%6d</code>：至少 6 个字符宽，右对齐；不足补空格。值比宽度长时字段自动扩展，不会截断。</li>
+    <li><code>%-10s</code>：10 个字符宽，左对齐。</li>
+    <li><code>%.2f</code>：小数点后 2 位，会四舍五入。</li>
+    <li><code>%8.2f</code>：总宽度 8，其中小数 2 位。</li>
+    <li><code>%,.2f</code>：用逗号分组千位。</li>
+  </ul>
+  ```text title="宽度 / 精度拆解"
+%8.2f
+ │ │ └── precision：小数点后 2 位
+ │ └──── field width：总宽度 8（含小数点与小数位）
+ └────── conversion：浮点数
+```
+
+  <div class="callout exam">
+    <p><strong>printf 常考：</strong>给格式串和参数问输出；给输出反推格式串；<code>%d</code> 配 double 会抛 <code>IllegalFormatConversionException</code>。注意 <code>%n</code> 与 <code>\n</code> 的区别，以及 <code>%-10s</code> 的左对齐。</p>
+  </div>
+
+  <h3 class="sub-title" id="u4-6" data-num="4.6"><span class="sn">4.6</span>Package 与 import</h3>
+  <p>Package 是相关 class 的集合（目录），Java API 的类按 package 组织。例如 <code>Scanner</code> 在 <code>java.util</code>；<code>String</code>、<code>System</code>、<code>Math</code> 在 <code>java.lang</code>。</p>
+  ```java title="Two Import Styles.java"
+import java.util.Scanner;   // explicit：只导入 Scanner
+import java.util.*;         // wildcard：导入 java.util 下所有类
+
+// java.lang 自动导入，不需要写 import java.lang.*;
+```
+  <div class="callout note">
+    <p><strong>UML / API 查法：</strong>String 的完整文档在 Oracle Java API 页面。考试不会让你背所有方法，但 <code>length</code>、<code>charAt</code>、<code>substring</code>、<code>equals</code>、<code>compareTo</code>、<code>toUpperCase</code>、<code>trim</code> 这些必须熟练。</p>
+  </div>
+
+  <h4>Unit 4 易错点</h4>
+  <div class="callout danger">
+    <p><strong>1.</strong> 对象变量存地址，不是对象本身；<code>b = a</code> 只复制地址，两个变量指向同一个对象。</p>
+    <p><strong>2.</strong> String 不可变；<code>s.toUpperCase();</code> 不会改变 <code>s</code>，必须写 <code>s = s.toUpperCase();</code>。</p>
+    <p><strong>3.</strong> <code>nextInt()</code> 后直接 <code>nextLine()</code> 会读到空行；先清掉换行。</p>
+    <p><strong>4.</strong> <code>%d</code> 不能配 double；<code>%f</code> 默认 6 位小数；<code>%.2f</code> 会四舍五入。</p>
+    <p><strong>5.</strong> <code>String.length()</code> 有括号；<code>charAt</code> 下标从 0 开始，越界会抛 <code>StringIndexOutOfBoundsException</code>。</p>
+  </div>
+</section>

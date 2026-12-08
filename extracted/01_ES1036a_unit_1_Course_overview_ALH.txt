@@ -1,0 +1,288 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 1
+Course Introduction
+
+
+
+
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+       Unit 1: Course Overview
+
+01                02
+ The Goal            Course Resources
+
+
+03                 04
+ Lecture and Labs    Components and
+  Timetable           Evaluation
+===== PAGE 3 =====
+01
+The Goal
+===== PAGE 4 =====
+                                                                           •  For a small problem
+ The Goal
+
+                                                                           •  Using modern object-oriented language
+
+
+●                                           (Java)  Be able to write a
+  computer program
+===== PAGE 5 =====
+Why ES1036?
+
+              Software is everywhere,
+                         • a little bit Knowledge of programming is required for everyone
+
+
+           Some will be software engineers
+                         • to make it easier to learn the upper year SE courses and to new
+                    programming languages
+
+
+             Understand and participate in exciting academic and
+               professional
+               discussions, both at meetups and online.
+===== PAGE 6 =====
+02
+Course Resources
+===== PAGE 7 =====
+Course Resources
+
+
+
+     ●  Course notes and supplemental materials are available on
+        course website (OWL)
+
+
+
+     ●  [Not required] Walter Savitch, Absolute Java, 6th Edition,
+        ISBN: 9780133947793, 2016, Pearson.
+===== PAGE 8 =====
+Course Website - http://owl.uwo.ca
+
+
+
+     ●  The course website is an integral part of this course.
+
+     ●  All course notes and pre-recorded videos will be available there.
+
+     ●  All pre-lab materials are through the website .
+
+     ●  Each week, we post new course materials. Make sure you do the tasks for each week on time.
+
+     ●  All grades (except final exam and final grade) will be available there.
+===== PAGE 9 =====
+Gradescope- http://gradescope.ca
+
+
+
+     ●Labs will be submitted through Gradescope.
+
+       ●Information will be provided when the labs start
+===== PAGE 10 =====
+03
+ Lecture and Labs Timetable
+===== PAGE 11 =====
+In-Person Lectures
+
+
+
+      ●On-Campus Lectures:
+
+        ○When: Monday, Wednesday, and Friday
+
+          ○Section 001: From 10:30 AM to 11:30 AM
+
+          ○Section 002: From 11:30 AM to 12:30 PM
+
+          ○Section 003: From 2:30 PM to 3:30 PM
+===== PAGE 12 =====
+       In-Person Lab Activities
+
+
+Section 004        Wednesday 7:30 PM – 9:30 PM
+
+Section 005          Thursday 1:30 PM – 3:30 PM
+
+Section 006          Thursday 5:30 PM – 7:30 PM
+
+Section 007        Monday 4:30 PM – 6:30 PM
+
+Section 008          Thursday 7:30 PM – 9:30 PM
+
+Section 009        Wednesday 5:30 PM – 7:30 PM
+===== PAGE 13 =====
+
+===== PAGE 14 =====
+04
+Components and Evaluation
+===== PAGE 15 =====
+Course Evaluation
+
+
+
+                       Name               %        Assigned           Due Date              Weeks           CEAB GAs
+                                        Worth                                                               ASSESSED
+
+               Quizzes (Total = 4)      15%       During lab      End of lab time    Sept. 21st, Oct.     IESE1,
+                                                     time                            26th, Nov. 9th and   IESE2
+                                                                                     Nov. 23rd
+
+
+                 Labs (Total = 5)       20%       During lab      End of lab time    Oct. 5th, Oct 19th   ET1, ET2,
+                                                     time                            ,Nov 2nd , Nov 16th  P1
+                                                                                    , Nov 30th
+
+               Mid-Term Examination      25%    Saturday October 18th (Tentative)         Oct 24th            KB4
+                 Final Examination        40%      During the regular examination                               KB4
+                                                              period
+                       BONUS              5%      Mixture of quiz and attendance            TBD.              KB4
+
+
+      ●  To obtain a passing grade in the course, a mark of 50% or more must be achieved on any component worth more
+          than 10%. Note that the examination component is the weighted combined midterm and final grade.
+
+      ●   If the above conditions are not met, your final grade cannot be greater than 48%. Students who have failed this
+          course (i.e., final average < 50%) must repeat all components of the course.
+===== PAGE 16 =====
+Labs Activities (20%)
+
+
+      ●  One lab exercise on specified weeks (starting October 5th). You will implement the concepts we cover in class
+          through five programming assignments.
+
+      ●  Lab preparation handouts will be posted on on OWL the week prior to the lab, you need to work on it
+         immediately and reach out to the instructor during office hours or during the Friday hands-on of the same week.
+
+      ●  The lab tasks will be handed out at the beginning of your session. You will work individually on the lab
+         computer with NO additional resources. The TAs will not answer technical questions during the lab.
+
+      ●  Ask help from TA’s during the designated lab office hours or the instructor’s office hours.
+
+      ●  The 3/4 assignments counted towards your final grade. Academic consideration will not be granted for missed
+          assignments. The final lab is mandatory, should illness or extenuating circumstances arise a makeup will be
+          offered. It is your responsibility to contact the instructor by the next day to arrange a makeup.
+===== PAGE 17 =====
+In-person Programming Quizzes (15%)
+
+
+
+      ●  These are 4 quizzes to be completed in-person. Held during your laboratory times and supervised by the
+           TAs.
+
+      ●  The quizzes will take place on alternating weeks from the lab during the first hour of the session. The
+          second hour will be used as office hours to consult with the TAs.
+
+      ●  You will be given questions written on a piece of paper typically asking you to write a small-size Java
+         program. Quizzes have equal weights and are a closed-book assessment.
+
+      ●  Quizzes are mandatory should illness or extenuating circumstances arise a makeup will be offered. It is
+          your responsibility to contact the instructor by the next day to arrange a makeup.
+===== PAGE 18 =====
+Midterm Examination (25%)
+
+
+
+   ●A closed book on-campus exam.
+
+     ●All questions are programming questions and worth 20%
+
+     ●Scheduled on Saturday October 24th , 2026 at 10am.
+
+     ●Missing the midterm exam of this course requires an academic consideration
+         request form supported by formal documentation(s) through STUDENT
+       ABSENCE PORTAL.
+        https://www.eng.uwo.ca/undergraduate/online-forms/index.html
+
+     ●If granted, the midterm weight will contribute to the final exam mark.
+===== PAGE 19 =====
+Final Examination (40%)
+
+
+
+    ●A closed book on-campus exam for three hours and will take place during the
+           regular examination period.
+
+      ●Worth 40%
+
+      ●You will get an exam review prior to the exam.
+===== PAGE 20 =====
+Bonus (5%)
+
+
+
+    ●On selected weeks quizzes will be posted on OWL for your completion. Each
+         of these quizzes will be worth 0.5%
+
+       ●Additionally, you may earn up to 3% bonus based on attendance.
+
+
+                             Percentage of                   Grade (Out of 3)
+                              Attendance/Participation
+                          1 - 30                        0
+                          31 - 55                        0
+                          56 - 72                        1
+                          78 - 89                       2
+                          90 and above                   3
+===== PAGE 21 =====
+Class Attendance
+
+
+
+     ●The class attendance is mandatory for all lectures. Students' attendance will be
+         recorded and participation activities will be performed.
+
+    ●Any student who, in the opinion of the instructor, is absent too frequently
+        from class or laboratory periods in any course will be reported to the Dean
+         of the Faculty offering the course (after due warning has been given). On the
+        recommendation of the Department concerned, and with the permission of the
+       Dean of that Faculty, the student will be debarred from taking the regular
+        examination in the course.
+===== PAGE 22 =====
+How to Get Help
+
+
+
+ ➢  Drop in during your lab sessions or the instructor’s office hours
+
+ ➢  Use of personal email is discouraged for class related questions
+
+ ➢   If you must use email, please use your UWO email account and add “[ES 1036a]” in the subject line
+
+ ➢  Your emails questions will typically be answered within 24 hours
+===== PAGE 23 =====
+My Recommendations
+
+
+
+
+    ●Read the lecture slides and participate in hands-on activity.
+
+
+     ●Attend class regularly and ask questions.
+
+
+     ●Complete the lab preparation exercises on your own, and on time.
+
+     ●Seek help when you need, specially during my office consultation hours.
+===== PAGE 24 =====
+What else?
+
+
+
+     ●Please read the course outlines carefully.
+
+
+
+    ●I will do my best to let you enjoy learning Java and make it one of your
+          favorite topics.
+
+
+
+    ●Good Luck!

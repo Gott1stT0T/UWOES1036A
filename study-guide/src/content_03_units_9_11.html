@@ -1,0 +1,1086 @@
+<!-- ============================================================ UNIT 9 -->
+<section class="chapter" id="u9" aria-labelledby="u9-title">
+  <h2 class="chapter-title" id="u9-title" data-num="09" data-toc="类与对象">
+    <span class="ch-num">09</span>
+    <span>类与对象：封装、构造器与 UML<span class="ch-en">Classes · encapsulation · constructors · design</span></span>
+  </h2>
+
+  <p class="lead">
+    从这一单元开始，你不再只是“使用别人写好的 String/Scanner”，而是自己定义新的数据类型。
+    一个类把<strong>数据（fields）</strong>和<strong>操作（methods）</strong>放在一起，并通过访问控制决定谁能看、谁能改。
+    这部分是后面继承、多态、接口以及期末大题的核心。
+  </p>
+
+  <div class="unit-meta">
+    <span class="chip accent"><b>核心</b> 封装 / 数据隐藏</span>
+    <span class="chip"><b>必考</b> 构造器</span>
+    <span class="chip"><b>必考</b> UML 转代码</span>
+    <span class="chip"><b>易错</b> default constructor</span>
+  </div>
+
+  <h3 class="sub-title" id="u9-1" data-num="9.1"><span class="sn">9.1</span>为什么自己写类：从“散变量”到对象</h3>
+  <p>如果没有类，描述一个矩形要两个松散变量；代码里没有任何东西说明它们属于同一个对象，也无法把“计算面积”与数据绑定。</p>
+  <div class="compare">
+    <div class="card bad">
+      <h4>没有类</h4>
+      <p><code>double kitchenLength = 7;<br>double kitchenWidth = 5;<br>double bedroomLength = 10;<br>double bedroomWidth = 8;</code></p>
+    </div>
+    <div class="card good">
+      <h4>有类</h4>
+      <p><code>Rectangle kitchen = new Rectangle();<br>kitchen.setLength(7);<br>kitchen.setWidth(5);<br>System.out.println(kitchen.getArea());</code></p>
+    </div>
+  </div>
+
+  <h4>类与对象的关系</h4>
+  <ul>
+    <li><strong>Class</strong> 是蓝图/概念/类型；它规定对象能保存哪些字段、能执行哪些方法。</li>
+    <li><strong>Object</strong> 是内存中真实存在的实例；每个实例有自己的一份 instance fields。</li>
+    <li>一个类可以创建很多对象，对象之间互相独立。</li>
+    <li>类本身是 <strong>non-primitive data type</strong>，可以像 int 一样声明变量：<code>Rectangle r;</code>。</li>
+  </ul>
+
+  <div class="memory">
+    <div class="memory-row"><span class="memory-box ref">Rectangle r</span><span class="memory-arrow">→</span><span class="memory-box obj">Rectangle 对象</span><span class="memory-box">length 0.0</span><span class="memory-box">width 0.0</span></div>
+    <div class="memory-row"><span class="muted small">r 保存对象地址；对象本身在 heap，字段有默认值 0.0。</span></div>
+  </div>
+
+  <p>类通常放在自己的 <code>.java</code> 文件里；如果类是 <code>public</code>，文件名必须与类名一致。一个应用可以由多个类组成，其中<strong>只有一个类需要 main</strong>，其余类提供功能。</p>
+
+  <h3 class="sub-title" id="u9-2" data-num="9.2"><span class="sn">9.2</span>字段、方法与对象状态</h3>
+  <p>对象有两种能力：<strong>store data</strong>（attributes / fields）和 <strong>perform operations</strong>（methods）。方法可以读取/修改字段，也可以有自己的局部变量。</p>
+
+  ```java title="Rectangle.java"
+public class Rectangle {
+    private double length;
+    private double width;
+
+    public void setLength(double len) {
+        length = len;
+    }
+
+    public void setWidth(double w) {
+        width = w;
+    }
+
+    public double getLength() {
+        return length;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public double getArea() {
+        return length * width;
+    }
+}
+```
+
+  ```java title="RectangleDemo.java"
+public class RectangleDemo {
+    public static void main(String[] args) {
+        Rectangle r = new Rectangle();
+        r.setLength(10);
+        r.setWidth(5);
+
+        System.out.println("Width = " + r.getWidth());
+        System.out.println("Length = " + r.getLength());
+        System.out.println("Area = " + r.getArea());
+    }
+}
+```
+  <div class="console"><span class="tag">Program output</span>Width = 5.0
+Length = 10.0
+Area = 50.0</div>
+
+  <p><strong>Driver program</strong>：带 main 的类只负责创建对象、调用方法、测试功能。被测试的类（如 Rectangle）可以没有 main；两个文件放在同一目录下。</p>
+
+  <h3 class="sub-title" id="u9-3" data-num="9.3"><span class="sn">9.3</span>封装、访问修饰符与数据隐藏</h3>
+  <p><strong>Encapsulation</strong> 把完成目标所需的字段和方法包在同一个类里，使类 self-contained。<strong>Data hiding</strong> 进一步用 <code>private</code> 隐藏字段，只通过 public methods 访问。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Modifier</th><th>谁能访问</th><th>课程中的用法</th></tr></thead>
+      <tbody>
+        <tr><td><code>public</code></td><td>任何其他类</td><td>需要被外部使用的 class、method</td></tr>
+        <tr><td><code>private</code></td><td>只有本类内部的代码</td><td>字段几乎总是 private</td></tr>
+        <tr><td><code>protected</code></td><td>同 package 的类，或子类（Unit 11 详述）</td><td>介于 private 与 public 之间</td></tr>
+        <tr><td>default（无修饰符）</td><td>同一个 package 内</td><td>package-private；Unit 11 对比</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <p><strong>为什么字段要 private：</strong>如果外部代码能直接改 <code>length</code>，类就无法保证“长度不能为负”等规则。通过 setter 修改，类可以在赋值前校验，保持对象处于合法状态。</p>
+  </div>
+
+  <h4>UML 类图</h4>
+  <div class="card-grid">
+    <div class="card"><span class="big">1</span><h4>Class name</h4><p>简洁反映类代表什么，例如 <code>Rectangle</code>。</p></div>
+    <div class="card"><span class="big">2</span><h4>Attributes</h4><p>字段及其类型；<code>- length : double</code> 表示 private double。</p></div>
+    <div class="card"><span class="big">3</span><h4>Methods</h4><p>方法及参数/返回类型；<code>+ getArea() : double</code>。</p></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>UML 符号</th><th>Java 含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>+</code></td><td>public</td></tr>
+        <tr><td><code>-</code></td><td>private</td></tr>
+        <tr><td><code>#</code></td><td>protected</td></tr>
+        <tr><td><code>name : Type</code></td><td>字段/参数的类型写在冒号后</td></tr>
+        <tr><td><code>method(...) : Type</code></td><td>返回类型写在冒号后；void 也写 <code>: void</code></td></tr>
+        <tr><td><em>italic</em></td><td>抽象类或抽象方法（Unit 11）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Accessor 与 mutator</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>类型</th><th>别名</th><th>作用</th><th>示例</th></tr></thead>
+      <tbody>
+        <tr><td>Accessor</td><td>getter</td><td>读取字段值，通常返回该字段</td><td><code>public double getLength() { return length; }</code></td></tr>
+        <tr><td>Mutator</td><td>setter</td><td>修改字段值，通常 void</td><td><code>public void setLength(double len) { length = len; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>不是每个字段都必须有 getter/setter；只暴露“其他类确实需要”的部分。字段 private + 必要的 public 方法，是封装的标准做法。</p>
+
+  <h4>Stale data（过期数据）</h4>
+  <p>如果一个值可以由其他字段计算出来（例如面积 = length × width），不要把它存成字段。否则 length 改变后，area 可能仍是旧值。</p>
+  <div class="compare">
+    <div class="card bad">
+      <h4>存 area 字段</h4>
+      <p><code>length=20; width=5; area=50;</code> — setLength(20) 后 area 还是 50，已经 stale。</p>
+    </div>
+    <div class="card good">
+      <h4>每次计算</h4>
+      <p><code>public double getArea() { return length * width; }</code> — 永远基于当前字段，不会过期。</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title" id="u9-4" data-num="9.4"><span class="sn">9.4</span>构造器：让对象一创建就合法</h3>
+  <p>构造器在 <code>new</code> 创建对象时自动运行，用来初始化字段。没有构造器时，Java 提供一个 default constructor，把字段设为默认值（0 / 0.0 / false / null）。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>规则</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>名字</td><td>必须与类名完全相同。</td></tr>
+        <tr><td>返回类型</td><td><strong>没有</strong>返回类型，连 <code>void</code> 都不写。</td></tr>
+        <tr><td>调用时机</td><td><code>new Rectangle(5.0, 15.0)</code> 时自动调用。</td></tr>
+        <tr><td>访问</td><td>通常 <code>public</code>，否则其他类无法创建对象。</td></tr>
+        <tr><td>重载</td><td>可以写多个参数列表不同的构造器。</td></tr>
+        <tr><td>默认构造器</td><td>只有在你<strong>一个构造器都没写</strong>时，Java 才提供。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  ```java title="Rectangle.java（带构造器）"
+public class Rectangle {
+    private double length;
+    private double width;
+
+    public Rectangle(double len, double w) {
+        length = len;
+        width = w;
+    }
+
+    public double getArea() {
+        return length * width;
+    }
+}
+```
+
+  ```java title="ConstructorDemo.java"
+public class ConstructorDemo {
+    public static void main(String[] args) {
+        Rectangle box = new Rectangle(5.0, 15.0);
+        System.out.println("The box's length is " + box.getLength());
+        System.out.println("The box's width is " + box.getWidth());
+        System.out.println("The box's area is " + box.getArea());
+    }
+}
+```
+
+  <div class="callout danger">
+    <p><strong>一旦你写了任何构造器，Java 就不再提供默认无参构造器。</strong>如果 Rectangle 只有 <code>Rectangle(double, double)</code>，那么 <code>new Rectangle()</code> 会编译错误。需要无参创建时，必须自己再写一个 no-arg constructor。</p>
+  </div>
+
+  ```java title="NoArgConstructor.java"
+public Rectangle() {
+    length = 1.0;
+    width = 1.0;
+}
+```
+
+  <h3 class="sub-title" id="u9-5" data-num="9.5"><span class="sn">9.5</span>实例字段、作用域与 shadowing</h3>
+  <p><strong>Instance field</strong>：每个对象有自己的一份；<strong>instance method</strong>：没有 <code>static</code>，必须通过对象调用。方法代码只有一份，但执行时会作用在某个具体对象上。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>变量声明位置</th><th>名称</th><th>可见范围</th></tr></thead>
+      <tbody>
+        <tr><td>方法内部</td><td>local variable</td><td>从声明处到方法/block 结束</td></tr>
+        <tr><td>方法参数</td><td>parameter variable</td><td>整个方法体（本质是局部变量）</td></tr>
+        <tr><td>类内、方法外</td><td>instance field</td><td>类的所有实例方法可见</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  ```java title="Scope.java"
+public class Scope {
+    private double length;      // instance field
+    private double width;       // instance field
+
+    public void setLength(double len) {   // parameter
+        length = len;
+    }
+
+    public double getArea() {
+        double area = length * width;     // local
+        return area;
+    }
+}
+```
+
+  <div class="callout warn">
+    <p><strong>Shadowing：</strong>如果参数/局部变量与字段同名，局部变量会“遮住”字段，<code>length = length;</code> 只是把参数赋给自己，字段仍然是 0.0。Unit 10 会用 <code>this.length = length;</code> 解决。</p>
+  </div>
+
+  <h3 class="sub-title" id="u9-6" data-num="9.6"><span class="sn">9.6</span>Package、import 与类布局</h3>
+  <p>Package 是一组相关类的目录。Java API 的类按 package 组织：<code>Scanner</code> 在 <code>java.util</code>，<code>String</code>/<code>System</code>/<code>Math</code> 在 <code>java.lang</code>（自动导入）。</p>
+  ```java title="ImportDemo.java"
+import java.util.Scanner;   // 只导入 Scanner
+// import java.util.*;      // 导入 java.util 下所有类
+
+public class ImportDemo {
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);
+        String name = keyboard.nextLine();  // String 无需 import
+    }
+}
+```
+
+  <h4>典型类文件布局</h4>
+  <ol>
+    <li>fields（通常 private）</li>
+    <li>constructors</li>
+    <li>mutators（setters）</li>
+    <li>accessors（getters）</li>
+    <li>其他方法（如 getArea、toString）</li>
+    <li>main（如果这个类是 driver，可放最前或最后）</li>
+  </ol>
+
+  <h3 class="sub-title" id="u9-7" data-num="9.7"><span class="sn">9.7</span>面向对象设计：从问题描述找类</h3>
+  <ol>
+    <li>读问题描述，<strong>划出所有名词</strong>；每个名词都是候选类。</li>
+    <li>筛选与问题真正相关的类，去掉重复/过于泛化的名词。</li>
+    <li>为每个类找 responsibilities：
+      <ul>
+        <li><strong>knowing</strong> → fields（它知道什么）</li>
+        <li><strong>doing</strong> → methods（它做什么）</li>
+      </ul>
+    </li>
+    <li>把结果画成 UML 的 attributes / methods 两栏。</li>
+  </ol>
+  <p>例：Person 知道 name、yearOfBirth，能 report age。Age 每年变化，所以 <code>getAge()</code> 应该计算，而不是存成字段（避免 stale data）。</p>
+
+  <h4>设计检查：Rectangle</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>问题</th><th>决定</th></tr></thead>
+      <tbody>
+        <tr><td>需要哪些数据？</td><td>length、width（double）</td></tr>
+        <tr><td>需要哪些动作？</td><td>set/get 两边、getArea</td></tr>
+        <tr><td>哪些数据可改？</td><td>length、width 通过 setter 改</td></tr>
+        <tr><td>哪些数据可见？</td><td>字段 private，方法 public</td></tr>
+        <tr><td>有什么规则？</td><td>边长不能为负（setter 可校验）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title" id="u9-8" data-num="9.8"><span class="sn">9.8</span>Unit 9 易错点与考点清单</h3>
+  <div class="callout danger">
+    <p><strong>1.</strong> 构造器没有返回类型，连 void 都不能写；名字必须与类名一致。</p>
+    <p><strong>2.</strong> 写了任意构造器后，默认无参构造器消失；需要时自己写。</p>
+    <p><strong>3.</strong> 字段 private，方法 public；不要把所有字段都 public。</p>
+    <p><strong>4.</strong> 每个对象有自己的一份 instance fields；<code>Rectangle a = new Rectangle(); Rectangle b = new Rectangle();</code> 改 a 不影响 b。</p>
+    <p><strong>5.</strong> 不要存可以由其他字段计算出的值（area），否则 stale。</p>
+    <p><strong>6.</strong> UML 的 <code>-</code>/<code>+</code> 分别对应 private/public；类型写在冒号后。</p>
+    <p><strong>7.</strong> public class 名必须与文件名一致；一个文件只能有一个 public class。</p>
+  </div>
+  <div class="callout exam">
+    <p><strong>典型大题：</strong>给 UML 写完整类（字段、构造器、getter/setter、toString）；写 driver 测试；判断构造器调用后字段值；解释为什么 area 要计算方法而不是字段。</p>
+  </div>
+</section>
+
+<!-- ============================================================ UNIT 10 -->
+<section class="chapter" id="u10" aria-labelledby="u10-title">
+  <h2 class="chapter-title" id="u10-title" data-num="10" data-toc="this 与 static">
+    <span class="ch-num">10</span>
+    <span>this、static、重载、toString 与对象复制<span class="ch-en">this · static · overloading · association · copying</span></span>
+  </h2>
+
+  <p class="lead">
+    Unit 10 把“类”写得更专业：用 <code>this</code> 解决同名遮蔽、用 <code>static</code> 表示类级成员、
+    用重载提供多种调用方式、用 <code>toString</code> 控制对象的打印形式、用 association 表达“has-a”，
+    并区分“复制引用”与“深复制对象”。
+  </p>
+
+  <div class="unit-meta">
+    <span class="chip accent"><b>必考</b> this 与 shadowing</span>
+    <span class="chip"><b>必考</b> static vs instance</span>
+    <span class="chip"><b>易错</b> 返回类型不是签名</span>
+    <span class="chip"><b>易错</b> 浅复制 vs 深复制</span>
+  </div>
+
+  <h3 class="sub-title" id="u10-1" data-num="10.1"><span class="sn">10.1</span>作用域回顾与 <code>this</code> 引用</h3>
+  <p>作用域层层嵌套：class scope（字段）→ method scope（参数/局部）→ block scope（if/for 内）。内层变量会遮住外层同名字段，这叫 shadowing。</p>
+  ```java title="ShadowDemo.java"
+public class Rectangle {
+    private double length;
+    private double width;
+
+    public void setLength(double length) {
+        length = length;        // 错误：两边都是参数，字段没变
+    }
+
+    public double getLength() {
+        return length;          // 返回字段 0.0
+    }
+}
+```
+
+  <p><code>this</code> 是对象对自己的引用。用 <code>this.length</code> 明确表示“这个对象的字段”，从而与参数区分。</p>
+  ```java title="ThisDemo.java"
+public class Rectangle {
+    private double length;
+    private double width;
+
+    public Rectangle(double length, double width) {
+        this.length = length;
+        this.width = width;
+    }
+
+    public void setLength(double length) {
+        this.length = length;
+    }
+
+    public double getArea() {
+        return this.length * this.width;
+    }
+}
+```
+
+  <ul>
+    <li>没有同名局部变量时，<code>length</code> 与 <code>this.length</code> 等价；Java 自动补 <code>this.</code>。</li>
+    <li>有同名参数/局部变量时，必须写 <code>this.</code> 才能访问字段。</li>
+    <li><code>this(...)</code> 可以在一个构造器中调用另一个构造器，但必须是<strong>第一条语句</strong>。</li>
+  </ul>
+
+  ```java title="ConstructorChaining.java"
+public Rectangle() {
+    this(1.0, 1.0);      // 调用另一个构造器
+}
+
+public Rectangle(double length, double width) {
+    this.length = length;
+    this.width = width;
+}
+```
+  <div class="callout danger">
+    <p><code>this(...)</code> 只能在构造器中使用，且必须是第一条语句；否则编译错误：<code>call to this must be first statement in constructor</code>。</p>
+  </div>
+
+  <h3 class="sub-title" id="u10-2" data-num="10.2"><span class="sn">10.2</span>static 成员：属于类，不属于某个对象</h3>
+  <p><code>static</code> 字段/方法属于类本身，用<strong>类名</strong>调用，不需要创建对象。</p>
+  ```java title="StaticBasics.java"
+double val = Math.sqrt(25.0);    // 类名.静态方法
+System.out.println(Math.PI);     // 类名.静态字段
+```
+
+  <h4>static field：只有一份</h4>
+  ```java title="Countable.java"
+public class Countable {
+    private static int instanceCount = 0;
+
+    public Countable() {
+        instanceCount++;
+    }
+
+    public int getInstanceCount() {
+        return instanceCount;
+    }
+}
+```
+  <div class="console"><span class="tag">Program output</span>3 instances of the class were created.</div>
+  <ul>
+    <li>static 字段在类加载时初始化一次，所有对象共享同一份。</li>
+    <li>primitive static 字段未初始化时默认 0；boolean 为 false；引用为 null。</li>
+    <li>实例字段每个对象各一份；static 字段只有一份，位于类旁边而不是对象里。</li>
+  </ul>
+
+  <h4>static method：没有 this</h4>
+  ```java title="Metric.java"
+public class Metric {
+    public static double milesToKilometers(double miles) {
+        return miles * 1.609;
+    }
+
+    public static double kilometersToMiles(double kilometers) {
+        return kilometers / 1.609;
+    }
+}
+```
+  ```java title="MetricDemo.java"
+double kilos = Metric.milesToKilometers(10.0);
+System.out.printf("%.2f miles = %.2f km%n", 10.0, kilos);
+```
+
+  <div class="callout warn">
+    <p><strong>static 方法不能直接访问实例字段</strong>，因为它没有 <code>this</code>，不知道要操作哪个对象。下面的代码会编译错误：</p>
+    ```java title="StaticError.java"
+public static double area() {
+    return length * width;   // error: non-static variable cannot be referenced
+}                            //        from a static context
+```
+    <p>static 方法只能直接访问 static 字段/方法，或通过传入的对象访问实例成员。</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>instance</th><th>static</th></tr></thead>
+      <tbody>
+        <tr><td>归属</td><td>某个对象</td><td>类本身</td></tr>
+        <tr><td>调用</td><td><code>obj.method()</code></td><td><code>ClassName.method()</code></td></tr>
+        <tr><td>字段副本</td><td>每个对象一份</td><td>全类一份</td></tr>
+        <tr><td>this</td><td>有</td><td>没有</td></tr>
+        <tr><td>能访问实例字段</td><td>能</td><td>不能（直接访问）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title" id="u10-3" data-num="10.3"><span class="sn">10.3</span>把对象传给方法 / 从方法返回对象</h3>
+  <p>对象参数传递的仍然是<strong>引用的值</strong>（地址的拷贝）。方法可以通过这个引用修改对象内容，但不能改变调用者变量指向哪个对象。</p>
+  ```java title="PassObject.java"
+public class PassObject {
+    public static void main(String[] args) {
+        InventoryItem item = new InventoryItem("Wrench", 20);
+        displayItem(item);
+    }
+
+    public static void displayItem(InventoryItem i) {
+        System.out.println("Description: " + i.getDescription());
+        System.out.println("Units: " + i.getUnits());
+    }
+}
+```
+
+  ```java title="RenameVsReplace.java"
+public static void rename(InventoryItem it) {
+    it.setDescription("Hammer");        // 修改同一个对象：调用者看得到
+}
+
+public static void replace(InventoryItem it) {
+    it = new InventoryItem("Saw", 5);   // 只改副本的地址：调用者看不到
+}
+```
+
+  <p>方法也可以返回对象引用：返回类型写类名，<code>return</code> 返回对象地址。调用者拿到的是同一个对象，不是副本。</p>
+  ```java title="ReturnObject.java"
+public static InventoryItem getData() {
+    return new InventoryItem("Hummer", 15);
+}
+
+InventoryItem item = getData();   // item 指向新对象
+```
+
+  <h3 class="sub-title" id="u10-4" data-num="10.4"><span class="sn">10.4</span>方法重载（overloading）与绑定</h3>
+  <p>同一个类中可以有多个同名方法，只要<strong>参数列表不同</strong>（类型、数量、顺序）。这叫 overloading。调用时编译器根据实参选择最匹配的版本，称为 binding。</p>
+  ```java title="MyMath.java"
+public class MyMath {
+    public static int square(int number) {
+        return number * number;
+    }
+
+    public static double square(double number) {
+        return number * number;
+    }
+}
+```
+  ```java title="OverloadingDemo.java"
+System.out.println(MyMath.square(5));     // 调用 square(int) -> 25
+System.out.println(MyMath.square(2.5));   // 调用 square(double) -> 6.25
+```
+
+  <div class="callout exam">
+    <p><strong>返回类型不是签名的一部分。</strong><code>public static void show(int a)</code> 与 <code>public static int show(int a)</code> 不能共存——参数列表相同，编译器认为它们是同一个方法。只改返回类型不是重载。</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Signature</th><th>是否可共存</th></tr></thead>
+      <tbody>
+        <tr><td><code>square(int)</code> 与 <code>square(double)</code></td><td>可以（参数类型不同）</td></tr>
+        <tr><td><code>show(int)</code> 与 <code>show(int, double)</code></td><td>可以（参数数量不同）</td></tr>
+        <tr><td><code>show(int, double)</code> 与 <code>show(double, int)</code></td><td>可以（顺序不同）</td></tr>
+        <tr><td><code>show(int)</code> 与 <code>int show(int)</code></td><td>不可以（只有返回类型不同）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>构造器也可以重载，提供多种创建对象的方式：</p>
+  ```java title="InventoryItem.java"
+public InventoryItem() {
+    description = "";
+    units = 0;
+}
+
+public InventoryItem(String d) {
+    description = d;
+    units = 0;
+}
+
+public InventoryItem(String d, int u) {
+    description = d;
+    units = u;
+}
+```
+
+  <h3 class="sub-title" id="u10-5" data-num="10.5"><span class="sn">10.5</span>toString：对象的字符串表示</h3>
+  <p>每个类都继承 <code>Object</code> 的 <code>toString()</code>。不重写时，默认返回类似 <code>Stock@15db9742</code>（类名 + 哈希）。重写后，<code>println</code> 和字符串拼接会自动调用它。</p>
+  ```java title="Stock.java"
+public class Stock {
+    private String symbol;
+    private double sharePrice;
+
+    public Stock(String sym, double price) {
+        symbol = sym;
+        sharePrice = price;
+    }
+
+    @Override
+    public String toString() {
+        return "Trading symbol: " + symbol +
+               "\nShare price: " + sharePrice;
+    }
+}
+```
+  ```java title="StockDemo1.java"
+Stock xyzCompany = new Stock("XYZ", 9.62);
+System.out.println(xyzCompany);                    // 自动调用 toString()
+System.out.println(xyzCompany.toString());         // 显式调用
+System.out.println("The stock data is:\n" + xyzCompany); // 拼接也调用
+```
+  <div class="callout note">
+    <p><code>toString</code> 返回 String，不负责打印；打印是 <code>println</code> 做的。重写时签名必须是 <code>public String toString()</code>，不能加参数。</p>
+  </div>
+
+  <h3 class="sub-title" id="u10-6" data-num="10.6"><span class="sn">10.6</span>Association：对象之间的 “has-a” 关系</h3>
+  <p>一个类把另一个类的对象作为字段，称为 <strong>association</strong>，表达 “has-a”。例如 Course 有 Instructor 和 Textbook：Course 对象不“包含”它们，只保存它们的引用。</p>
+  ```java title="Course.java"
+public class Course {
+    private String courseName;
+    private Instructor instructor;
+    private Textbook textbook;
+
+    public Course(String name, Instructor instr, Textbook book) {
+        courseName = name;
+        instructor = instr;
+        textbook = book;
+    }
+
+    public Instructor getInstructor() {
+        return instructor;
+    }
+
+    public Textbook getTextbook() {
+        return textbook;
+    }
+
+    @Override
+    public String toString() {
+        return "Course name: " + courseName +
+               "\nInstructor Information:\n" + instructor +
+               "\nTextbook Information:\n" + textbook;
+    }
+}
+```
+  <p>UML 用一条线连接两个类，表示一个类持有另一个类的引用。在内存中，Course 的字段保存 Instructor/Textbook 的地址，而不是把整个对象复制进来。</p>
+
+  <h3 class="sub-title" id="u10-7" data-num="10.7"><span class="sn">10.7</span>复制对象：reference copy vs deep copy</h3>
+  <div class="compare">
+    <div class="card bad">
+      <h4>Reference copy</h4>
+      <p><code>Stock b = a;</code><br>只复制地址；a、b 指向同一个对象。改 b 就是改 a。</p>
+    </div>
+    <div class="card good">
+      <h4>Deep copy</h4>
+      <p><code>Stock b = new Stock(a);</code><br>创建新对象，把字段值复制过去；两个对象独立。</p>
+    </div>
+  </div>
+
+  ```java title="CopyConstructor.java"
+public Stock(Stock object2) {
+    symbol = object2.symbol;
+    sharePrice = object2.sharePrice;
+}
+```
+  ```java title="CopyDemo.java"
+Stock company1 = new Stock("XYZ", 9.62);
+Stock company2 = new Stock(company1);   // deep copy
+Stock company3 = company1;              // reference copy
+
+System.out.println(company1 == company2); // false
+System.out.println(company1 == company3); // true
+```
+
+  <div class="callout warn">
+    <p><strong>浅复制的陷阱：</strong>如果对象里有数组或其他对象字段，简单的 copy constructor 只复制引用，两个对象仍共享内部数组。真正的 deep copy 需要为每个可变引用字段创建新对象/新数组（Unit 8 的数组复制 + 本节）。</p>
+  </div>
+
+  <h3 class="sub-title" id="u10-8" data-num="10.8"><span class="sn">10.8</span>Unit 10 易错点与考点清单</h3>
+  <div class="callout danger">
+    <p><strong>1.</strong> 参数与字段同名时，<code>length = length;</code> 不会改字段；要写 <code>this.length = length;</code>。</p>
+    <p><strong>2.</strong> <code>this(...)</code> 必须是构造器第一条语句。</p>
+    <p><strong>3.</strong> static 方法没有 this，不能直接访问 instance fields。</p>
+    <p><strong>4.</strong> static 字段只有一份，所有对象共享；实例字段每个对象一份。</p>
+    <p><strong>5.</strong> 返回类型不是方法签名的一部分；只改返回类型不能重载。</p>
+    <p><strong>6.</strong> <code>println(obj)</code> 和 <code>"..." + obj</code> 会自动调用 <code>toString()</code>。</p>
+    <p><strong>7.</strong> <code>b = a</code> 是 reference copy；<code>new Class(a)</code> 才是 deep copy。</p>
+    <p><strong>8.</strong> association 是 has-a；继承是 is-a（Unit 11），两者不要混。</p>
+  </div>
+  <div class="callout exam">
+    <p><strong>高频题型：</strong>this 解决 shadowing 后的字段值；static 计数器；重载调用选择；toString 输出；关联类 UML 转代码；复制对象后 <code>==</code> 与内容比较。</p>
+  </div>
+</section>
+
+<!-- ============================================================ UNIT 11 -->
+<section class="chapter" id="u11" aria-labelledby="u11-title">
+  <h2 class="chapter-title" id="u11-title" data-num="11" data-toc="继承与多态">
+    <span class="ch-num">11</span>
+    <span>继承、多态、抽象类与接口<span class="ch-en">Inheritance · overriding · polymorphism · abstract · interfaces</span></span>
+  </h2>
+
+  <p class="lead">
+    Unit 11 是整门课的集大成：用 <code>extends</code> 复用父类，用 overriding 改写行为，用父类引用指向子类对象实现多态，
+    再用 abstract class / interface 规定“必须实现什么”。期末最后几道大题几乎都会落在这里。
+  </p>
+
+  <div class="unit-meta">
+    <span class="chip accent"><b>必考</b> 多态与动态绑定</span>
+    <span class="chip"><b>必考</b> super / 构造器顺序</span>
+    <span class="chip"><b>必考</b> abstract vs interface</span>
+    <span class="chip"><b>易错</b> equals(Object) 签名</span>
+  </div>
+
+  <h3 class="sub-title" id="u11-1" data-num="11.1"><span class="sn">11.1</span>Object 类与继承的基本概念</h3>
+  <p>所有 Java 类都直接或间接继承 <code>java.lang.Object</code>。即使没有写 <code>extends</code>，编译器也会自动加上。因此每个对象都有 <code>toString()</code>、<code>equals()</code>、<code>hashCode()</code>、<code>getClass()</code> 等方法。</p>
+  ```java title="ObjectDefaults.java"
+public class MyClass {
+    // 等价于 public class MyClass extends Object
+}
+
+MyClass a = new MyClass();
+MyClass b = new MyClass();
+System.out.println(a.toString()); // MyClass@15db9742（默认：类名 + 哈希）
+System.out.println(a.equals(b));  // false（默认比较地址）
+System.out.println(a.equals(a));  // true
+```
+
+  <h4>Inheritance：is-a 关系</h4>
+  <p>继承表示“specialized version of”：Student <strong>is a</strong> Person，Instructor <strong>is a</strong> Person，Car <strong>is a</strong> Vehicle。子类拥有父类的非 private 成员，并可以增加自己的字段/方法。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>术语</th><th>别名</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>Superclass</td><td>base class, parent class</td><td>更一般的类</td></tr>
+        <tr><td>Subclass</td><td>derived class, child class</td><td>更专门的类，用 <code>extends</code> 继承</td></tr>
+        <tr><td>is-a</td><td>inheritance</td><td>子类是一种父类</td></tr>
+        <tr><td>has-a</td><td>association</td><td>一个类持有另一个类的引用（Unit 10）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  ```java title="GradedActivity.java"
+public class GradedActivity {
+    private double score;
+
+    public void setScore(double s) {
+        score = s;
+    }
+
+    public double getScore() {
+        return score;
+    }
+
+    public char getGrade() {
+        char letterGrade;
+        if (score >= 90)      letterGrade = 'A';
+        else if (score >= 80) letterGrade = 'B';
+        else if (score >= 70) letterGrade = 'C';
+        else if (score >= 60) letterGrade = 'D';
+        else                  letterGrade = 'F';
+        return letterGrade;
+    }
+}
+```
+
+  ```java title="FinalExam.java"
+public class FinalExam extends GradedActivity {
+    private int numQuestions;
+    private double pointsEach;
+    private int numMissed;
+
+    public FinalExam(int questions, int missed) {
+        numQuestions = questions;
+        numMissed = missed;
+
+        pointsEach = 100.0 / questions;
+        double numericScore = 100.0 - (missed * pointsEach);
+        setScore(numericScore);     // 继承自 GradedActivity
+    }
+
+    public double getPointsEach() {
+        return pointsEach;
+    }
+
+    public int getNumMissed() {
+        return numMissed;
+    }
+}
+```
+
+  <p><code>FinalExam</code> 对象里既有自己的 <code>numQuestions/pointsEach/numMissed</code>，也有父类的 <code>score</code>；但 <code>score</code> 是 private，子类只能通过 <code>setScore/getScore</code> 访问。</p>
+
+  <h3 class="sub-title" id="u11-2" data-num="11.2"><span class="sn">11.2</span>构造器与 super：父类先初始化</h3>
+  <ul>
+    <li>构造器<strong>不会</strong>被继承。</li>
+    <li>创建子类对象时，<strong>父类构造器先执行</strong>，然后才执行子类构造器。</li>
+    <li>如果子类构造器没有显式写 <code>super(...)</code>，Java 会自动调用父类的<strong>无参构造器</strong>。</li>
+    <li><code>super(...)</code> 必须是子类构造器的第一条语句。</li>
+  </ul>
+
+  ```java title="ConstructorOrder.java"
+class SuperClass1 {
+    public SuperClass1() {
+        System.out.println("This is the superclass constructor.");
+    }
+}
+
+class SubClass1 extends SuperClass1 {
+    public SubClass1() {
+        // super(); 自动加在这里
+        System.out.println("This is the subclass constructor.");
+    }
+}
+
+new SubClass1();
+```
+  <div class="console"><span class="tag">Program output</span>This is the superclass constructor.
+This is the subclass constructor.</div>
+
+  ```java title="SuperWithArgs.java"
+class SuperClass2 {
+    public SuperClass2() {
+        System.out.println("no-arg superclass constructor");
+    }
+    public SuperClass2(int arg) {
+        System.out.println("superclass constructor: " + arg);
+    }
+}
+
+class SubClass2 extends SuperClass2 {
+    public SubClass2() {
+        super(10);      // 明确选择带参构造器
+        System.out.println("subclass constructor");
+    }
+}
+```
+  <div class="callout danger">
+    <p>如果父类<strong>只有带参构造器</strong>，而子类构造器没有显式调用 <code>super(参数)</code>，编译会失败——因为 Java 找不到可调用的无参父类构造器。解决：父类补一个 no-arg 构造器，或子类显式调用 <code>super(...)</code>。</p>
+  </div>
+
+  <h3 class="sub-title" id="u11-3" data-num="11.3"><span class="sn">11.3</span>方法重写（overriding）与 @Override</h3>
+  <p>子类写一个与父类<strong>签名完全相同</strong>的方法，就覆盖了父类版本，这叫 overriding。对象调用该方法时，执行子类版本。</p>
+
+  ```java title="CurvedActivity.java"
+public class CurvedActivity extends GradedActivity {
+    private double rawScore;
+    private double percentage;
+
+    public CurvedActivity(double percent) {
+        percentage = percent;
+        rawScore = 0.0;
+    }
+
+    @Override
+    public void setScore(double s) {
+        rawScore = s;
+        super.setScore(rawScore * percentage);   // 调用父类版本
+    }
+
+    public double getRawScore() {
+        return rawScore;
+    }
+
+    public double getPercentage() {
+        return percentage;
+    }
+}
+```
+
+  <ul>
+    <li><code>@Override</code> 让编译器检查“确实覆盖了父类方法”；拼错方法名会立即报错。</li>
+    <li><code>super.method(...)</code> 调用父类被覆盖的版本。</li>
+    <li><code>final</code> 方法不能被重写；<code>final</code> 类不能被继承。</li>
+    <li>重写要求签名相同、返回类型兼容、访问权限不能更严格。</li>
+  </ul>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Overloading</th><th>Overriding</th></tr></thead>
+      <tbody>
+        <tr><td>方法名</td><td>相同</td><td>相同</td></tr>
+        <tr><td>参数列表</td><td>必须不同</td><td>必须相同（签名相同）</td></tr>
+        <tr><td>发生位置</td><td>同一个类，或父子类之间</td><td>只能在继承关系中（子类覆盖父类）</td></tr>
+        <tr><td>选择依据</td><td>编译时根据实参类型</td><td>运行时根据对象实际类型（动态绑定）</td></tr>
+        <tr><td>返回类型</td><td>可以不同，但不是签名的一部分</td><td>必须兼容（通常相同）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>toString 与 equals 的重写</h4>
+  ```java title="StockToString.java"
+@Override
+public String toString() {
+    return "Trading symbol: " + symbol +
+           "\nShare price: " + sharePrice;
+}
+```
+
+  <p><code>==</code> 比较引用地址；<code>Object.equals</code> 默认也比较地址。要按内容比较，必须正确重写 <code>equals(Object)</code>：</p>
+  ```java title="StockEquals.java"
+@Override
+public boolean equals(Object obj) {
+    if (!(obj instanceof Stock))
+        return false;
+
+    Stock other = (Stock) obj;
+    return symbol.equals(other.symbol) &&
+           sharePrice == other.sharePrice;
+}
+```
+
+  <div class="callout exam">
+    <p><strong>签名陷阱：</strong><code>public boolean equals(Stock other)</code> 的参数是 Stock，不是 Object，因此它是<strong>重载</strong>，不是重写。只有 <code>public boolean equals(Object obj)</code> 才真正覆盖 <code>Object.equals</code>。加上 <code>@Override</code> 可以让编译器帮你发现这个问题。</p>
+  </div>
+
+  <h3 class="sub-title" id="u11-4" data-num="11.4"><span class="sn">11.4</span>多态与动态绑定</h3>
+  <p><strong>Polymorphism</strong> = “many forms”。父类引用可以指向子类对象：</p>
+  ```java title="PolymorphicReference.java"
+GradedActivity exam = new FinalExam(50, 7);
+exam = new PassFailActivity(70);
+exam = new PassFailExam(100, 10, 70);
+```
+
+  <ul>
+    <li>引用类型决定“你能调用哪些方法”（编译时）。</li>
+    <li>对象实际类型决定“调用哪个重写版本”（运行时，<strong>dynamic binding / late binding</strong>）。</li>
+    <li>通过父类引用只能调用父类声明的方法；要访问子类特有方法，需要显式向下转型。</li>
+  </ul>
+
+  ```java title="Polymorphic.java"
+GradedActivity[] tests = new GradedActivity[3];
+
+tests[0] = new GradedActivity();
+tests[1] = new PassFailExam(20, 5, 60);
+tests[2] = new FinalExam(50, 7);
+
+for (int i = 0; i < tests.length; i++) {
+    System.out.println("Test " + (i + 1) +
+        ": score " + tests[i].getScore() +
+        ", grade " + tests[i].getGrade());
+}
+```
+  <p>数组元素都是 <code>GradedActivity</code> 引用，但实际对象不同；循环里的 <code>getGrade()</code> 会根据每个对象的实际类型选择版本。</p>
+
+  ```java title="Casting.java"
+GradedActivity exam = new PassFailExam(100, 10, 70);
+
+// exam.getPointsEach();                 // 编译错误：GradedActivity 没有此方法
+double points = ((PassFailExam) exam).getPointsEach();  // 向下转型后可调用
+```
+  <div class="callout danger">
+    <p><strong>不能把父类对象赋给子类引用：</strong><code>FinalExam exam = new GradedActivity();</code> 编译错误。不是所有 GradedActivity 都是 FinalExam。向下转型前最好用 <code>instanceof</code> 检查，避免 <code>ClassCastException</code>。</p>
+  </div>
+
+  <h3 class="sub-title" id="u11-5" data-num="11.5"><span class="sn">11.5</span>抽象类与抽象方法</h3>
+  <p><strong>Abstract class</strong> 不能被实例化，只能作为父类。它表示一组类的通用形式；子类继承并补全具体行为。</p>
+  <ul>
+    <li>类声明加 <code>abstract</code>：<code>public abstract class Student</code>。</li>
+    <li><strong>Abstract method</strong> 只有 header，没有 body，以分号结束。</li>
+    <li>包含 abstract method 的类必须声明为 abstract。</li>
+    <li>子类必须 override 所有 abstract methods，否则子类也必须声明为 abstract。</li>
+    <li>抽象类<strong>可以没有</strong>任何 abstract method；它只是不能被实例化。</li>
+  </ul>
+
+  ```java title="Student.java"
+public abstract class Student {
+    private String name;
+    private String idNumber;
+    private int yearAdmitted;
+
+    public Student(String n, String id, int year) {
+        name = n;
+        idNumber = id;
+        yearAdmitted = year;
+    }
+
+    @Override
+    public String toString() {
+        return "Name: " + name + "\nID Number: " + idNumber +
+               "\nYear Admitted: " + yearAdmitted;
+    }
+
+    public abstract int getRemainingHours();   // 没有 body
+}
+```
+
+  ```java title="CompSciStudent.java"
+public class CompSciStudent extends Student {
+    private final int MATH_HOURS = 20;
+    private final int CS_HOURS = 40;
+    private final int GEN_ED_HOURS = 60;
+
+    private int mathHours, csHours, genEdHours;
+
+    public CompSciStudent(String n, String id, int year) {
+        super(n, id, year);
+    }
+
+    @Override
+    public int getRemainingHours() {
+        int reqHours = MATH_HOURS + CS_HOURS + GEN_ED_HOURS;
+        return reqHours - (mathHours + csHours + genEdHours);
+    }
+
+    public void setMathHours(int math) { mathHours = math; }
+    public void setCsHours(int cs) { csHours = cs; }
+    public void setGenEdHours(int genEd) { genEdHours = genEd; }
+}
+```
+
+  ```java title="AbstractDemo.java"
+Student s = new CompSciStudent("Jennifer Haynes", "167W98337", 2018);
+// Student s2 = new Student(...);  // 错误：abstract 不能实例化
+System.out.println(s.getRemainingHours());
+```
+
+  <div class="callout note">
+    <p>UML 中抽象类名和抽象方法名用<em>斜体</em>表示。抽象类可以同时有具体方法和抽象方法；具体方法可以被子类直接继承。</p>
+  </div>
+
+  <h3 class="sub-title" id="u11-6" data-num="11.6"><span class="sn">11.6</span>接口（interface）</h3>
+  <p>Interface 像“全是抽象方法的抽象类”，用来规定一组行为。它不能被实例化；实现类必须写出所有方法。</p>
+  <ul>
+    <li>用 <code>interface</code> 而不是 <code>class</code>。</li>
+    <li>方法默认是 <code>public abstract</code>，只有 header + 分号。</li>
+    <li>字段默认是 <code>public static final</code>，必须初始化。</li>
+    <li>类用 <code>implements</code> 实现接口；一个类可以实现多个接口。</li>
+    <li>一个类只能 extends 一个父类，但可以 implements 多个接口。</li>
+  </ul>
+
+  ```java title="RetailItem.java"
+public interface RetailItem {
+    public double getRetailPrice();
+}
+```
+
+  ```java title="CompactDisc.java"
+public class CompactDisc implements RetailItem {
+    private String title;
+    private String artist;
+    private double retailPrice;
+
+    public CompactDisc(String cdTitle, String cdArtist, double cdPrice) {
+        title = cdTitle;
+        artist = cdArtist;
+        retailPrice = cdPrice;
+    }
+
+    public String getTitle()  { return title; }
+    public String getArtist() { return artist; }
+
+    @Override
+    public double getRetailPrice() {
+        return retailPrice;
+    }
+}
+```
+
+  <h4>接口多态</h4>
+  ```java title="PolymorphicInterfaceDemo.java"
+CompactDisc cd = new CompactDisc("Greatest Hits", "Joe Looney Band", 18.95);
+DvdMovie movie = new DvdMovie("Wheels of Fury", 137, 12.95);
+
+showPrice(cd);
+showPrice(movie);
+
+private static void showPrice(RetailItem item) {
+    System.out.printf("Price: $%,.2f%n", item.getRetailPrice());
+}
+```
+  <p><code>RetailItem</code> 引用可以指向任何实现该接口的对象。通过接口引用只能调用接口中声明的方法；要调用子类特有方法，需要显式转型。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Abstract class</th><th>Interface</th></tr></thead>
+      <tbody>
+        <tr><td>关键字</td><td><code>abstract class</code></td><td><code>interface</code></td></tr>
+        <tr><td>实例化</td><td>不能</td><td>不能</td></tr>
+        <tr><td>方法</td><td>可以有具体方法 + 抽象方法</td><td>默认全是 public abstract（课程范围）</td></tr>
+        <tr><td>字段</td><td>普通字段可以各种访问权限</td><td>默认 public static final</td></tr>
+        <tr><td>继承/实现</td><td><code>extends</code> 一个父类</td><td><code>implements</code> 多个接口</td></tr>
+        <tr><td>UML</td><td>实线 + 空心三角</td><td>虚线 + 空心三角</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title" id="u11-7" data-num="11.7"><span class="sn">11.7</span>访问权限、final 与设计要点</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Modifier</th><th>同 package 子类</th><th>同 package 其他类</th><th>不同 package 子类</th><th>不同 package 其他类</th></tr></thead>
+      <tbody>
+        <tr><td><code>public</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td><code>protected</code></td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr>
+        <tr><td>default（无）</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr>
+        <tr><td><code>private</code></td><td>✗</td><td>✗</td><td>✗</td><td>✗</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>字段优先 private；需要子类访问时再考虑 protected，但 protected 会扩大耦合。</li>
+    <li><code>final</code> 方法不能 override；<code>final</code> 类不能 extends。</li>
+    <li>继承表达 is-a；如果关系是 has-a，用 association，不要为了复用硬套继承。</li>
+    <li>多态的关键：<strong>引用类型决定“能调用什么”，对象类型决定“实际执行什么”。</strong></li>
+  </ul>
+
+  <h3 class="sub-title" id="u11-8" data-num="11.8"><span class="sn">11.8</span>Unit 11 易错点与考点清单</h3>
+  <div class="callout danger">
+    <p><strong>1.</strong> 构造器不会被继承；父类构造器先执行，<code>super(...)</code> 必须是第一条语句。</p>
+    <p><strong>2.</strong> private 成员在子类对象中存在，但不能直接访问；要通过父类 public/protected 方法。</p>
+    <p><strong>3.</strong> 重写要求签名相同；<code>@Override</code> 能帮你发现拼写/参数错误。</p>
+    <p><strong>4.</strong> 父类引用指向子类对象；通过父类引用只能调用父类声明的方法。</p>
+    <p><strong>5.</strong> 动态绑定看对象实际类型，不看引用类型。</p>
+    <p><strong>6.</strong> 父类对象不能直接赋给子类引用；向下转型前用 <code>instanceof</code> 检查。</p>
+    <p><strong>7.</strong> 抽象类不能实例化，但可以有构造器、具体方法、零个抽象方法。</p>
+    <p><strong>8.</strong> 接口方法默认 public abstract，字段默认 public static final；一个类可实现多个接口。</p>
+    <p><strong>9.</strong> <code>equals(Stock)</code> 不是重写 <code>equals(Object)</code>；参数必须是 Object。</p>
+    <p><strong>10.</strong> 多态数组中，<code>toString()</code>、<code>getGrade()</code> 等会调用实际对象的重写版本。</p>
+  </div>
+  <div class="callout exam">
+    <p><strong>期末大题常见组合：</strong>给 UML（父类/子类/接口）写全部类；写 driver 用父类数组存子类对象；问构造器输出顺序；问某一行能否编译；把 if-else 改成 switch；实现 abstract method / interface method；用 <code>toString</code> 格式化输出。</p>
+  </div>
+</section>

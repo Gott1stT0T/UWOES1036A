@@ -1,0 +1,971 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 5-2
+Decisions Structures – Part 2
+
+Decisions – Logical operators – Switch
+
+
+
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+       Unit 5: Decision Structures
+
+
+
+5.1: Conditional and Decision Statements
+
+5.2: Logical Operator and Switch Statement
+
+
+
+
+
+                                                                                                                                         Unit 5 - 2
+===== PAGE 3 =====
+5.2: Logical Operator and Switch Statement
+
+
+
+
+
+                                                                                                                                      Unit 5 - 3
+===== PAGE 4 =====
+                    Logical Operators
+
+
+❑Java provides two binary logical operators (&& and ||) that are used to combine
+  boolean expressions.
+
+❑Java also provides one unary (!) logical operator to reverse the truth of a boolean
+   expression.
+
+
+
+
+
+                                                                                                                                                                     Unit 5 - 4
+===== PAGE 5 =====
+           Logical Operators
+
+
+
+Operator  Meaning                    Effect
+                      Connects two boolean expressions into one. Both
+ &&     AND    expressions must be true for the overall
+                        expression to be true.
+                      Connects two boolean expressions into one. One
+                          or both expressions must be true for the overall     ||      OR                        expression to be true. It is only necessary for one
+                           to be true, and it does not matter which one.
+                    The ! operator reverses the truth of a boolean
+                        expression.  If it is applied to an expression that is
+     !       NOT     true, the operator returns false. If it is applied to
+                    an expression that is false, the operator returns
+                             true.
+
+
+
+
+
+                                                                                                                                          Unit 5 - 5
+===== PAGE 6 =====
+                The && Operator
+
+
+❑The logical AND operator (&&) takes two operands that must both be boolean
+   expressions.
+
+❑The resulting combined expression is true if (and only if) both operands are true.
+
+
+
+            Expression 1  Expression 2   Expression1 && Expression2
+                  true            false                    false
+                   false           true                     false
+                   false           false                    false
+                  true            true                    true
+
+
+
+
+
+                                                                                                                                                                     Unit 5 - 6
+===== PAGE 7 =====
+import java.util.Scanner;  // Needed for the Scanner class
+
+/**
+ * This program demonstrates the logical && operator.
+ */
+
+public class LogicalAnd
+{
+   public static void main(String[] args)
+   {
+      double salary;       // Annual salary
+      double yearsOnJob;   // Years at current job
+
+      // Create a Scanner object for keyboard input.
+      Scanner keyboard = new Scanner(System.in);
+
+      // Get the user's annual salary.
+      System.out.print("Enter your annual salary: ");
+      salary = keyboard.nextDouble();
+
+      // Get the number of years at the current job.
+      System.out.print("Enter the number of years at your current job: ");
+      yearsOnJob = keyboard.nextDouble();
+
+      // Determine whether the user qualifies for the loan.
+      if (salary >= 50000 && yearsOnJob >= 2)
+      {
+          System.out.println("You qualify for the loan.");
+      }
+      else
+      {
+         System.out.println("You do not qualify.");
+      }
+   }
+}
+
+
+
+
+
+                                                                                                                                      Unit 5 - 7
+===== PAGE 8 =====
+                 The || Operator
+
+
+❑The logical OR operator (||) takes two operands that must both be boolean
+   expressions.
+
+❑The resulting combined expression is false if (and only if) both operands are false.
+
+
+            Expression 1  Expression 2   Expression1 || Expression2
+                   true            false                    true
+                   false           true                    true
+                   false           false                    false
+                   true            true                    true
+
+
+
+
+
+                                                                                                                                                                     Unit 5 - 8
+===== PAGE 9 =====
+import java.util.Scanner;  // Needed for the Scanner class
+
+/**
+ * This program demonstrates the logical || operator.
+ */
+
+public class LogicalOr
+{
+   public static void main(String[] args)
+   {
+      double salary;       // Annual salary
+      double yearsOnJob;   // Years at current job
+
+      // Create a Scanner object for keyboard input.
+      Scanner keyboard = new Scanner(System.in);
+
+      // Get the user's annual salary.
+      System.out.print("Enter your annual salary: ");
+      salary = keyboard.nextDouble();
+
+      // Get the number of years at the current job.
+      System.out.print("Enter the number of years at your current job: ");
+      yearsOnJob = keyboard.nextDouble();
+
+      // Determine whether the user qualifies for the loan.
+      if (salary >= 50000 || yearsOnJob >= 2)
+      {
+          System.out.println("You qualify for the loan.");
+      }
+      else
+      {
+         System.out.println("You do not qualify.");
+      }
+   }
+}
+
+
+
+
+
+                                                                                                                                      Unit 5 - 9
+===== PAGE 10 =====
+            The ! Operator
+
+
+❑The ! operator performs a logical NOT operation.
+
+❑If an expression is true, !expression will be false.
+
+    if (!(temperature > 100))
+        System.out.println("Below the maximum temperature.");
+
+
+❑If temperature > 100 evaluates to false, then the output
+   statement will be run.
+
+         Expression 1           !Expression1
+              true                     false
+              false                     true
+
+
+
+
+                                                                                                                                              Unit 5 - 10
+===== PAGE 11 =====
+                    Short Circuiting
+
+
+❑Logical AND and logical OR operations perform short-circuit evaluation of
+   expressions.
+
+❑Logical AND will evaluate to false as soon as it sees that one of its operands is a
+   false expression.
+
+❑Logical OR will evaluate to true as soon as it sees that one of its operands is a true
+   expression.
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 11
+===== PAGE 12 =====
+       The Increment and Decrement Operators
+
+
+❑There are numerous times where a variable must simply be incremented or
+  decremented.
+
+
+                         number = number + 1;
+                         number = number – 1;
+
+
+❑Java provide shortened ways to increment and decrement a variable’s value.
+
+❑Using the ++ or -- unary operators, this task can be completed quickly.
+
+
+                         number++;  or  ++number;
+                         number--;  or  --number;
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 12
+===== PAGE 13 =====
+          Differences Between Prefix and Postfix
+
+
+❑When an increment or decrement are the only operations in a statement, there is no
+   difference between prefix and postfix notation.
+
+❑ When used in an expression:
+
+    ➢prefix notation indicates that the variable will be incremented or decremented prior to the rest of
+       the equation being evaluated.
+
+    ➢postfix notation indicates that the variable will be incremented or decremented after the rest of the
+       equation has been evaluated.
+
+❑Example: See next slide.
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 13
+===== PAGE 14 =====
+/**
+ * This program demonstrates the ++ and –- operators in prefix mode.
+ */
+public class Prefix
+{
+   public static void main(String[] args)
+   {
+      int number = 4;
+
+      // Display the value in number.
+      System.out.println("number is " + number);
+      System.out.println("I will increment number.");
+
+      // Increment number.
+      ++number;
+
+      // Display the value in number.
+      System.out.println("Now, number is " + number);
+      System.out.println("I will decrement number.");
+
+      // Decrement number.
+      --number;
+
+      // Display the value in number.
+      System.out.println("Now, number is " + number);
+   }
+}
+
+
+
+                                                                                                                                         Unit 5 - 14
+===== PAGE 15 =====
+                 Order of Precedence
+
+
+❑The ! operator has a higher order of precedence than the && and || operators.
+
+❑The && and || operators have a lower precedence than relational operators like <
+  and >.
+
+❑Parenthesis can be used to force the precedence to be changed.
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 15
+===== PAGE 16 =====
+                Order of Precedence
+
+Order of Precedence          Operators                        Description
+
+        1                   ++  --            Pre-increment and Pre-decrement
+
+        2                 (unary negation) !       Unary negation, logical NOT
+
+        3                               * / %                 Multiplication, Division, Modulus
+        4                      + -                 Addition, Subtraction
+                                                        Less-than, Greater-than, Less-than or equal to, Greater-than
+        5                   < > <= >=
+                                                            or equal to
+        6                     == !=                 Is equal to, Is not equal to
+        7                 &&                Logical AND
+        8                                               ||                 Logical NOT
+                             = += -=
+        9                                        Assignment and combined assignment operators.                                 *= /= %=
+
+                            ++  --
+        10                                           Post-increment and post-decrement
+
+
+
+
+
+                                                                                                                                                                 Unit 5 - 16
+===== PAGE 17 =====
+U
+     ❑Unary (++(pre-increment), --(pre-decrement)) (left to right)
+and
+                                                            irrespective of parenthesis)
+only     ❑Unary (!, -) (left to right)
+U
+       ❑Arithmetic (*, /, %, +, -) (left to right) (BODMAS, for review: http://www.mathsisfun.com/operation-
+Are        order-bodmas.html)
+the
+
+      ❑Comparison (< , <= , > , >=, ==, !=) (left to right)best
+      ❑Logical binary (&&, ||) (left to right; if no bracket is used AND (&&) gets evaluated before OR
+         (||))CLAss
+in
+the      ❑Assignment (= , *= , /= , %= , etc) (right to left)
+     ❑Unary (++(post-increment), --(post-decrement)) (left to right) (irrespective of
+           parenthesis)Universe
+     ❑Use parenthesis if you are not sure! Otherwise, please remember:
+       U and only U Are the best CLAss in the Universe
+
+
+
+
+                                                                                                                                                                          Unit 5 - 17
+===== PAGE 18 =====
+              Comparing String Objects
+
+
+❑In most cases, you cannot use the relational operators to compare two String objects.
+
+❑Reference variables contain the address of the object they represent.
+
+❑Unless the references point to the same object, the relational operators will not return
+   true.
+
+❑Examine the following examples:
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 18
+===== PAGE 19 =====
+                        import java.util.Scanner;  // Needed for the Scanner class
+
+                        public class GoodStringCompare
+                        {
+                           public static void main(String[] args)
+                           {
+                              String name1, name2, name3; // Three names
+This program                               Scanner keyboard = new Scanner(System.in);
+correctly compares
+                              System.out.print("Enter a name: "); name1 = keyboard.nextLine();two String objects
+using the equals            System.out.print("Enter a second name: "); name2 = keyboard.nextLine();
+method.
+                              System.out.print("Enter a third name: "); name3 = keyboard.nextLine();
+
+                               // Compare name1 and name2
+                               if (name1.equals(name2))
+                              {
+                                 System.out.println(name1 + " and " + name2 + " are the same.");
+                              }
+                              else
+                              {
+                                 System.out.println(name1 + " and " + name2 + " are NOT the same.");
+                              }
+
+                               // Compare name1 and name3
+                               if (name1.equals(name3))
+                              {
+                                 System.out.println(name1 + " and " + name3 + " are the same.");
+                              }
+                              else
+                              {
+                                 System.out.println(name1 + " and " + name3 + " are NOT the same.");
+                              }
+                           }
+                        }
+
+
+
+
+                                                                                                                                                               Unit 5 - 19
+===== PAGE 20 =====
+                                import java.util.Scanner;  // Needed for the Scanner class
+
+
+                                public class StringCompareTo
+                               {
+                                   public static void main(String[] args)
+                                  {
+This program compares                                      String name1, name2;  // To hold two names
+two String objects
+                                      // Create a Scanner object to read input.using the compareTo                                      Scanner keyboard = new Scanner(System.in);
+method.
+                                      // Get a name.
+                                      System.out.print("Enter a name: ");
+                                     name1 = keyboard.nextLine();
+
+                                      // Get another name.
+                                      System.out.print("Enter another name: ");
+                                     name2 = keyboard.nextLine();
+
+                                      // Compare the names.
+                                      if (name1.compareTo(name2) < 0)
+                                     {
+                                         System.out.println(name1 + " is less than " + name2);
+                                     }
+                                     else if (name1.compareTo(name2) == 0)
+                                     {
+                                         System.out.println(name1 + " is equal to " + name2);
+                                     }
+                                     else if (name1.compareTo(name2) > 0)
+                                     {
+                                         System.out.println(name1 + " is greater than " + name2);
+                                     }
+                                  }
+                               }
+
+
+
+
+
+                                                                                                                                                                 Unit 5 - 20
+===== PAGE 21 =====
+           Ignoring Case in String Comparisons
+
+
+❑In the String class the equals and compareTo methods are case sensitive.
+
+❑In order to compare two String objects that might have different case, use:
+
+
+
+
+             equalsIgnoreCase
+
+             compareToIgnoreCase
+
+
+❑Examine the following example:
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 21
+===== PAGE 22 =====
+import java.util.Scanner;  // Needed for the Scanner class
+
+/**
+ * This program demonstrates a case-insensitive string comparison.
+ */
+
+public class SecretWord
+{
+   public static void main(String[] args)
+   {
+      String input;    // To hold the user's input
+
+      // Create a Scanner object to read input.
+      Scanner keyboard = new Scanner(System.in);
+
+      // Prompt the user to enter the secret word.
+      System.out.print("Enter the secret word: ");
+      input = keyboard.nextLine();
+
+      // Determine if the user entered the secret word.
+      if (input.equalsIgnoreCase("PROSPERO"))
+      {
+         System.out.println("Congratulations! You know the secret word!");
+      }
+      else
+      {
+         System.out.println("Sorry, that is NOT the secret word!");
+      }
+   }
+}
+
+
+
+
+
+                                                                                                                                            Unit 5 - 22
+===== PAGE 23 =====
+                     Variable Scope
+
+❑In Java, a local variable does not have to be declared at the beginning of
+    the method.
+
+❑The scope of a local variable begins at the point it is declared and
+    terminates at the end of the method.
+
+❑When a program enters a section of code where a variable has scope, that
+    variable has come into scope, which means the variable is visible to the
+   program.
+
+
+
+
+
+                                                                                                                                                                  Unit 5 - 23
+===== PAGE 24 =====
+              The switch Statement
+
+
+❑The if-else statement allows you to make true / false branches.
+
+                  if (expression)
+
+                         statementOrBlockIfTrue;
+
+                  else
+
+                         statementOrBlockIfFalse;
+
+❑The switch statement allows you to use an ordinal value to determine how a
+  program will branch.
+
+❑The switch statement can evaluate a char, byte, short, int, or
+  string value and make decisions based on the value.
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 24
+===== PAGE 25 =====
+               The switch Statement
+
+
+❑The switch statement takes the form:
+
+                    switch (testExpression)
+                    {
+                      case case_Value1:
+                        // place one or more statements here
+                        break;
+                      case case_Value2:
+                        // place one or more statements here
+                        break;
+                        // case statements may be repeated
+                        //as many times as necessary
+                      default:
+                        // place one or more statements here
+                    }
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 25
+===== PAGE 26 =====
+               The switch Statement
+
+
+❑The testExpression is a variable or expression that gives a char, byte, short, int or
+   string value.
+
+                           switch (testExpression)
+                           {
+                               …
+                           }
+
+
+❑The switch statement will evaluate the testExpression.
+
+❑If there is an associated case statement that matches that value,
+  program execution will be transferred to that case statement.
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 26
+===== PAGE 27 =====
+               The switch Statement
+
+
+❑Each case statement will have a corresponding case value that must be unique.
+
+
+
+                       case case_Value_1:
+                          // place one or more statements here
+                           break;
+
+❑If the testExpression matches the case value, the Java statements between the colon
+  and the break statement will be executed.
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 27
+===== PAGE 28 =====
+               The case Statement
+
+
+❑The break statement ends the case statement.
+
+❑The break statement is optional.
+
+❑If a case does not contain a break, then program execution continues into the next
+   case.
+
+❑The default section is optional and will be executed if no CaseExpression matches the
+   SwitchExpression.
+
+❑See next example:
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 28
+===== PAGE 29 =====
+import java.util.Scanner;  // Needed for the Scanner class
+
+/**
+ * This program demonstrates the switch statement.
+ */
+
+public class SwitchDemo
+{
+   public static void main(String[] args)
+   {
+      String input; // To hold keyboard input
+      char choice;  // To store the user's choice
+
+      // Create a Scanner object to read input.
+      Scanner keyboard = new Scanner(System.in);
+
+      // Ask the user to enter A, B, or C.                                          What happens if we do not
+      System.out.print("Enter A, B, or C: ");
+      input = keyboard.nextLine();                        break out?
+      choice = input.charAt(0);  // Get the first char
+
+      // Determine which character the user entered.
+      switch (choice)
+      {
+         case 'A':
+            System.out.println("You entered A.");
+            break;
+         case 'B':
+            System.out.println("You entered B.");
+            break;
+         case 'C':
+            System.out.println("You entered C.");
+            break;
+         default:
+            System.out.println("That's not A, B, or C!");
+      }
+   }
+}
+
+
+
+                                                                                                                                      Unit 5 - 29
+===== PAGE 30 =====
+                       public class ScoreConverter {
+                           private double score;
+
+
+                           // Set the value for score
+                           public void setScore(double s) {
+                               score = s;Let’s convert this
+nested if-else            }
+statements to one       public char getGrade() {                                char grade;   // local variable
+switch statement.           if (score < 60)
+                                    grade = 'F';
+                                else if (score < 70)
+                                    grade = 'D';
+                                else if (score < 80)
+                                    grade = 'C';
+                                else if (score < 90)
+                                    grade = 'B';
+                                else
+                                    grade = 'A';
+
+
+                               return grade;
+                            }
+                        }
+
+
+
+                                                                                                                                                                         Unit 5 - 30
+===== PAGE 31 =====
+                Multi Value case Statements
+
+
+❑With Java 12 or later, you can     switch (number)
+    specify multiple values           {
+   separated by commas in a                                 case 1, 3, 5, 7, 9:
+  case statement.                                    System.out.println("Odd");
+
+                                    break;
+
+                                 case 2, 4, 6, 8, 10:
+
+❑When any of the case values           System.out.println("Even");
+   match the switch statement’s           break;
+   TestExpression, the statements in                                 default:
+   the case section are executed.                                    System.out.println("Number out of range");
+
+                              }
+
+
+
+
+
+                                                                                                                                                                     Unit 5 - 31
+===== PAGE 32 =====
+             The Conditional Operator
+
+
+❑The conditional operator is a ternary (three operand) operator.
+
+❑You can use the conditional operator to write a simple statement that works like an if-
+   else statement.
+
+❑The format of the operators is:
+
+
+                   expression1 ? expression2 : expression3
+
+
+❑The conditional operator can also return a value.
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 32
+===== PAGE 33 =====
+             The Conditional Operator
+
+
+❑The conditional operator can be used as a shortened if-else statement:
+
+   x > y ? z = 10 : z = 5;
+
+❑This line is functionally equivalent to:
+
+   if(x > y)
+
+     z = 10;
+
+   else
+
+     z = 5;
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 33
+===== PAGE 34 =====
+             The Conditional Operator
+
+
+❑Many times the conditional operator is used to supply a value.
+
+   number = x > y ? 10 : 5;
+
+❑This is functionally equivalent to:
+
+   if(x > y)
+
+       number = 10;
+
+   else
+
+       number = 5;
+
+
+❑See the following example:
+
+
+
+
+                                                                                                                                                                    Unit 5 - 34
+===== PAGE 35 =====
+import java.util.Scanner;  // Needed for the Scanner class
+
+/**
+ * This program demonstrates the conditional operator.
+ */
+
+public class ConsultantCharges
+{
+   public static void main(String [] args)
+   {
+      double hours,    // To hold the hours worked
+             charges;  // To hold the charges
+
+      // Create a Scanner object to read input.
+      Scanner keyboard = new Scanner(System.in);
+
+      // Get the number of hours worked.
+      System.out.print("How many hours were worked? ");
+      hours = keyboard.nextDouble();
+
+      // Make sure hours is at least 5.
+      hours = hours < 5 ? 5 : hours;
+
+      // Calculate and display the charges.
+      charges = 50.0 * hours;
+      System.out.println("The charges are $" + charges);
+   }
+}
+
+
+
+
+
+                                                                                                                                      Unit 5 - 35
+===== PAGE 36 =====
+   Generating Random Numbers with the Random Class
+
+
+❑Some applications, such as games and simulations, require the use of randomly
+  generated numbers.
+
+❑The Java API has a class, Random, for this purpose. To use the Random class, use the
+   following import statement and create an instance of the class.
+
+
+              import java.util.Random;
+
+              Random randomNumbers = new Random();
+
+
+
+
+
+                                                                                                                                                                    Unit 5 - 36
+===== PAGE 37 =====
+  Some Methods of the Random Class
+
+
+Method         Description
+
+nextDouble()     Returns the next random number as a double. The number
+                        will be within the range of 0.0 and 1.0.
+
+nextFloat()      Returns the next random number as a float. The number
+                        will be within the range of 0.0 and 1.0.
+
+nextInt()         Returns the next random number as an int. The number
+                        will be within the range of an int, which is –2,147,483,648
+                        to +2,147,483,648.
+nextInt(int n)  This method accepts an integer argument, n.  It returns a
+                  random number as an int. The number will be within the
+                     range of 0 to n-1.
+
+
+
+
+
+                                                                                                                                             Unit 5 - 37
+===== PAGE 38 =====
+import java.util.Scanner; // Needed for Scanner class
+import java.util.Random;  // Needed for Random class
+
+public class MathTutor
+{
+   public static void main(String[] args)
+   {
+      int number1;      // First number
+      int number2;      // Second number
+      int sum;          // Sum of numbers
+      int userAnswer;   // User's answer
+
+      // Create a Scanner object for keyboard input.
+      Scanner keyboard = new Scanner(System.in);
+
+      // Create a Random object.
+      Random randomNumbers = new Random();
+
+      // Get two random numbers.
+      number1 = randomNumbers.nextInt(100);
+      number2 = randomNumbers.nextInt(100);
+
+      // Display an addition problem.
+      System.out.println("What is the answer to the following problem?");
+      System.out.print(number1 + " + “ + number2 + " = ? ");
+
+      // Calculate the answer.
+      sum = number1 + number2;
+
+      // Get the user's answer.
+      userAnswer = keyboard.nextInt();
+
+      // Display the user's results.
+      if (userAnswer == sum)
+         System.out.println("Correct!");
+      else
+         System.out.println("Sorry, wrong answer. The correct answer is " + sum);
+   }
+}
+
+
+                                                                                                                                        Unit 5 - 38

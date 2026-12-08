@@ -1,0 +1,1250 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 7
+Methods
+
+Intro – Creating – Calling – Returning
+
+
+
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+                  Unit 7: Methods
+
+
+–  Introduction to Methods
+
+–  The Call Stack and Local Variables
+
+–  Passing Arguments to a Method
+
+–  Returning a Value from a Method
+
+–  Documenting Methods
+
+–  Problem Solving with Methods
+
+
+
+
+
+                                                                                                                                                Unit 7 - 2
+===== PAGE 3 =====
+              Why Write Methods?
+
+
+
+    Divide and conquer                                           Code reuse
+
+ Break a big problem into small, manageable pieces, one method       Methods simplify a program. Write a task once, then call it
+ per piece.                                                       wherever it's needed.
+
+
+                                                        printLine();
+                         Sales report
+
+                                                        printLine();                 printLine()
+
+
+                                                                                                                                                                  written once
+                                                        printLine();      read sales             average                   print
+
+
+
+
+
+Bonus: smaller pieces are easier to read, test and fix. If printLine has a bug, you fix it in one place.
+
+
+
+
+
+                                                                                                                                                                    Unit 7 - 3
+===== PAGE 4 =====
+           Why Move Code into Methods?
+
+
+                               Everything in main                                    One job per method
+
+                                     • Every task in one place, all talking                                                      • Each group has its own job.
+                               at once.                                                                                                                                     • They share only what they need:
+                                     • Hard to follow, hard to find a bug.                                        parameters in, return values out.
+                                     • Nothing can be reused.                                                                   • Easy to read, test and reuse.
+
+
+
+
+
+                             main:                                                                 main:
+                               read 30 sales                                                         getTotalSales
+                               add them up                                                           average
+                               average                                                              displayResults
+                               print report
+
+
+
+
+Separating concerns: main coordinates, and each method does one job well.
+
+
+
+
+                                                                                                                                                                   Unit 7 - 4
+===== PAGE 5 =====
+                  Defining a Method
+
+To create a method, you must write a definition, which consists
+   of a header and a body.
+The method header, which appears at the beginning of a
+   method definition, lists several important things about the
+   method, including the method’s name.
+The method body is a collection of statements that are
+   performed when the method is executed.
+
+
+
+
+
+                                                                                                                                                       Unit 7 - 5
+===== PAGE 6 =====
+             Defining a Method: Header and Body
+
+
+
+
+                                                                                   Header
+public static void displayMessage()
+                                                                 How the method is called: modifiers, return
+{                                                                                           type, name and parentheses.
+   System.out.println("Hello");
+}                                                                           Body
+
+                                                                                  The statements that run each time the
+                                                                            method is called.
+
+
+
+
+Where does it go? Inside the class, next to main, never inside main or any other method.
+
+
+
+
+
+                                                                                                                                                               Unit 7 - 6
+===== PAGE 7 =====
+                 Parts of a Method Header
+
+
+      Method modifiers                       Method name
+
+
+                              Return type                            Parentheses
+
+
+public static void displayMessage()
+ {
+    System.out.println("Hello");
+ }
+
+
+
+public static: more on these modifiers later, when we write our own classes.
+
+
+
+
+
+                                                                                                                                                         Unit 7 - 7
+===== PAGE 8 =====
+                 Parts of a Method Header
+
+
+      Method modifiers                       Method name
+
+
+                              Return type                            Parentheses
+
+
+public static void displayMessage()
+ {
+    System.out.println("Hello");
+ }
+
+
+
+The parentheses may contain parameters: variable declarations that receive the values passed in.
+
+
+
+
+
+                                                                                                                                                         Unit 7 - 8
+===== PAGE 9 =====
+                 Parts of a Method Header
+
+
+      Method modifiers                       Method name
+
+
+                              Return type                                      Parentheses
+
+
+public static void displayMessage(String msg)
+ {
+   System.out.println(msg);
+ }
+
+
+
+String msg is a parameter. The call displayMessage("Hi"); puts "Hi" into msg.
+
+
+
+
+
+                                                                                                                                                         Unit 7 - 9
+===== PAGE 10 =====
+                        Parts of a Method Header
+
+          Method modifiers
+                  •  public—method is publicly available to code outside the class
+More on this         •  static—method belongs to a class, not a specific object.later when we
+discuss classes
+          Return type—void or the data type from a value-returning method
+          Method name—name that is descriptive of what the method does
+          Parentheses—contain nothing or a list of one or more variable
+             declarations if the method is capable of receiving arguments.
+
+
+
+
+
+                                                                                                                                                                              Unit 7 - 10
+===== PAGE 11 =====
+                  The Method Signature
+
+ A method’s signature is its name plus its parameter list: the type, number, and
+   order of its parameters.
+         Not part of the signature          Signature: sum(int, int)
+
+     public static int sum(int num1, int num2)
+
+
+Method header                                       Signature
+
+public static void displayMessage()                  displayMessage()
+
+public static void displayMessage(String msg)        displayMessage(String)
+
+public static int sum(int num1, int num2)            sum(int, int)
+
+
+                 Parameter names (num1, num2) are not part of the signature: only
+                      their types.
+
+
+
+
+                                                                                                                                                              Unit 7 - 11
+===== PAGE 12 =====
+        void Methods and Value-Returning Methods
+
+You have already called both kinds:
+
+
+
+       void method                                             Value-returning method
+
+   Performs a task, then ends. Nothing comes back.              Performs a task and sends a value back to the code that called it.
+
+
+
+                                                  int number = Integer.parseInt("700");       System.out.println("Hi!");
+
+
+   Used as a statement on its own.
+                                                      "700"         parseInt          700           number
+
+                                                                    a String goes in                                an int comes back             stored here
+
+
+
+
+
+  Next: we'll write our own, starting with void methods. Value-returning methods come later in the unit.
+
+
+
+
+
+                                                                                                                                                                      Unit 7 - 12
+===== PAGE 13 =====
+                    Calling a Method
+
+A method executes when it is called.
+The main method is automatically called when a program
+   starts, but other methods are executed by method call
+   statements.
+
+    displayMessage();
+Notice that the method modifiers and the void return type
+  are not written in the method call statement. Those are only
+   written in the method header.
+
+
+
+
+
+                                                                                                                                                        Unit 7 - 13
+===== PAGE 14 =====
+                         Calling a Method
+
+
+                                                                               main runs until it reaches the call.                                                                        1
+ public static void main(String[] args)
+ {
+                                                                              Java jumps into displayMessage and runs its    System.out.println("Before the call");                    2
+                                                                                   body.    displayMessage();
+    System.out.println("After the call");
+                                                               When it finishes, main continues on the next line. }                                                                      3
+
+
+ public static void displayMessage()
+                                                                                              Output
+ {
+    System.out.println("Hello from displayMessage");
+                                                                    Before the call
+ }                                                                    Hello from displayMessage
+                                                                    After the call
+
+
+
+main is called automatically when the program starts; every other method runs only when called. A call uses just the name and
+arguments: no public, static or void.
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 14
+===== PAGE 15 =====
+                          Stack (LIFO)
+
+
+
+                                                             Last in, first out                                        Stack
+
+
+                                      push                pop
+
+
+                                                      Add and remove only at the                                                  4th in (top)
+                                                                                   top. Like a pile of plates: the
+                                                                                           last one added is the first
+                                                  3rd in                taken off.
+
+
+                                           2nd in
+
+
+                                                       1st in
+
+
+
+
+Java's call stack is a stack (LIFO): the most recently called method is always the first one to finish.
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 15
+===== PAGE 16 =====
+             Each Method Call Gets a Stack Frame
+
+
+                                                     The call stack keeps track of calls
+public static void main(String[] args)
+{
+   System.out.println("I am starting in main.");                           Calling a method puts a new frame on top of the                                                                     push
+   deep();                                                                                    stack.
+   System.out.println("Now I am back in main.");
+}
+                                                              When the method returns, its frame is removed                                                                    pop
+                                                                      and the caller continues right after the call.public static void deep()
+{
+   System.out.println("I am now in deep.");
+                                                                                The frame on top is the method running right now.   deeper();                                                                  top
+   System.out.println("Now I am back in deep.");
+}
+
+
+public static void deeper()
+                                                                           For now, think of a frame as a bookmark: it remembers{
+                                                                  where to go back to. Soon we'll see what else it holds.   System.out.println("I am now in deeper.");
+}
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 16
+===== PAGE 17 =====
+              Watching the Stack Grow and Shrink
+
+
+1 main starts            2 deep() called          3 deeper() called         4 deeper returns         5 deep returns
+push main                    push deep                     push deeper                  pop deeper                   pop deep
+
+
+
+                                             deeper()
+
+
+                          deep()              deep()              deep()
+
+
+      main()              main()              main()              main()              main()
+
+
+
+Output                             Output                             Output                             Output                             Output
+
+
+ I am starting in main.     I am now in deep.          I am now in deeper.        Now I am back in deep.     Now I am back in main.
+
+
+
+  Solid frame = the method running now. Faded frames are paused, waiting for the call above them to return. When main returns, the stack is
+  empty and the program ends.
+
+
+
+
+                                                                                                                                                                        Unit 7 - 17
+===== PAGE 18 =====
+                Each Frame Is a Private Context
+
+
+                                                      Each method declares its own local variable, and each variable lives in
+public static void main(String[] args)                                                                                           its method's frame.
+{
+   int mainLevel = 1;
+                                                         The stack while deeper runs              Try it   System.out.println("I am starting in main.");
+   deep();                                                                              What if deep() tries this?                                                                        deeper's frame
+   System.out.println("Now I am back in main.");
+}
+                                                        deeperLevel             3                                                                                                        System.out.println(mainLevel);
+public static void deep()
+{
+                                                                      deep's frame
+   int deepLevel = 2;                                                                            error: cannot find symbol
+                                                                                                    symbol: variable mainLevel   System.out.println("I am now in deep.");
+                                                        deepLevel               2
+   deeper();
+   System.out.println("Now I am back in deep.");                                                     mainLevel is in main's frame. deep's
+}                                                                                                       frame holds only deepLevel, so deep                                                                     main's frame
+                                                                                                                                         can't see it.
+public static void deeper()
+                                                        mainLevel               1
+{
+   int deeperLevel = 3;
+   System.out.println("I am now in deeper.");
+}
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 18
+===== PAGE 19 =====
+               More About Local Variables
+
+
+                                     New rule: no default value
+      Scope
+                                               A local variable must be given a value before it is used.
+Usable only inside the method that declares it, so different methods
+can reuse the same name.
+
+                                            public static void count()
+      Lifetime                                    {
+                                               int total; It exists only while its method runs. When the method's frame is
+popped, the variable is gone.                               System.out.println(total);
+                                           }
+
+    Parameters
+
+Parameter variables are local variables too: they live in the                                                             error: variable total might not have been initialized
+method's frame.
+
+                                                                            Fix: int total = 0;
+
+
+Recap of the call-stack slides: each method's local variables live in its own frame.
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 19
+===== PAGE 20 =====
+                     Stack Frames
+
+
+
+
+public static void main(String[] args)                                        What goes in a frame?
+{
+   int mainLevel = 1;
+                                                                      Local variables   System.out.println("I am starting in main.");
+                                                                                          That method's own variables: mainLevel, deepLevel,   deep();
+                                                                                     deeperLevel   System.out.println("Now I am back in main.");
+}
+                                                                 Parameters
+public static void deep()
+                                                                                         Values passed in when the method is called, e.g. main's
+{
+                                                                                       args
+   int deepLevel = 2;
+   System.out.println("I am now in deep.");
+   deeper();                                                         Return point
+   System.out.println("Now I am back in deep.");                                                                      Where to resume in the caller once this method finishes
+}
+
+
+public static void deeper()
+{
+   int deeperLevel = 3;
+   System.out.println("I am now in deeper.");
+}
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 20
+===== PAGE 21 =====
+                  Check: What Does This Print?
+
+
+                                                           Your prediction (one letter per line)public static void main(String[] args)
+{
+   System.out.println("A");
+   first();
+   System.out.println("D");
+}
+
+
+public static void first()
+{
+   second();
+   System.out.println("B");
+}
+
+
+public static void second()
+{
+                                                                             Hint: draw the stack. Which frame is on top when each line   System.out.println("C");
+                                                                                   prints?}
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 21
+===== PAGE 22 =====
+             Passing Arguments to a Method
+
+  Values that are sent into a method are called arguments.
+
+
+          System.out.println("Hello");
+          number = Integer.parseInt(str);
+
+
+
+  The data type of an argument in a method call must correspond to the
+   variable declaration in the parentheses of the method declaration. The
+   parameter is the variable that holds the value being passed into a
+   method.
+
+
+
+
+
+                                                                                                                                                           Unit 7 - 22
+===== PAGE 23 =====
+                  Arguments and Parameters
+
+
+
+
+
+  Argument                                           Parameter
+
+ The value in the call.                              The variable in the header that receives it.
+
+
+   displayValue(5);                         public static void displayValue(int num)
+
+
+
+
+Types must match: the argument's type must be compatible with the parameter's type. The next slides
+show how this works.
+
+
+
+
+
+                                                                                                                                                                     Unit 7 - 23
+===== PAGE 24 =====
+             Passing 5 to the displayValue Method
+
+
+
+                                                                                                          displayValue's frame
+displayValue(5);                                                   num                      5
+
+                                   5 is copied into num
+
+                                                                                                            Output
+
+                                                                   The value is 5
+public static void displayValue(int num)
+{
+   System.out.println("The value is " + num);
+}                                                                                 Argument: the value in the call
+                                                                                                                          (5). Parameter: the variable that
+                                                                                                      receives it (num).
+
+
+
+
+
+                                                                                                                                                               Unit 7 - 24
+===== PAGE 25 =====
+    Argument and Parameter Data Type Compatibility
+
+When you pass an argument to a method, be sure that the
+   argument’s data type is compatible with the parameter
+   variable’s data type.
+
+Java will automatically perform widening conversions, but
+   narrowing conversions will cause a compiler error.
+
+    double d = 1.0;        Error! Can’t convert
+                      double  to int    displayValue(d);
+
+
+
+
+
+                                                                                                                                                       Unit 7 - 25
+===== PAGE 26 =====
+                  Passing Multiple Arguments
+
+
+
+                                     Order matters! The 1st argument goes into the 1st parameter, the 2nd into
+showSum(5, 10);                                           the 2nd.
+
+
+
+
+
+                                                                                                   showSum's frame
+public static void showSum(double num1, double num2)
+                                                                                            num1           5.0
+{
+   double sum;   // to hold the sum                                   num2           10.0
+   sum = num1 + num2;                                                          sum            15.0
+   System.out.println("The sum is " + sum);
+}                                                                                                                   The int arguments widen to double.
+
+
+
+
+
+                                                                                                                                                               Unit 7 - 26
+===== PAGE 27 =====
+                 Matching a Call to a Signature
+
+    A call must match a signature: same name, same number of arguments, same
+       order, and compatible types.
+
+
+  public static void showSum(double num1, double num2)
+  public static void displayValue(int num)
+
+
+ showSum(5, 10);                              Compiles      the int values widen to double
+
+ showSum(2.5, 7.0);                          Compiles      exact match
+
+ showSum(5);                                               Error        too few arguments
+
+ showSum("5", "10");                                Error      a String can't become a double
+
+ displayValue(2.5);                                  Error      a double won't narrow to an int
+
+
+Same name, different signatures: println(String), println(int) and println(double) are separate methods; Java picks one from the argument.
+This is overloading; more when we write our own classes.
+
+
+
+
+                                                                                                                                                                     Unit 7 - 27
+===== PAGE 28 =====
+                  Check: Which Calls Compile?
+
+
+
+public static void average(int a, int b)
+
+
+a)  average(4, 6);
+                                                                                     For each call: check the name, the number of
+                                                                                    arguments, the order, and whether each type
+b)  average(4.5, 6);                                                                                                                              fits its parameter.
+
+c)  average(6);
+
+d)  average(6, 4);
+
+e)  average("4", "6");
+
+
+
+
+
+                                                                                                                                                                  Unit 7 - 28
+===== PAGE 29 =====
+                Java Always Passes by Value
+
+
+The rule: a parameter receives a copy of what is stored in the argument variable.
+
+
+                                                                      While changeNum runs              After changeNum returns
+ public static void changeNum(int n)
+ {                                                                   changeNum's frame
+    n = 99;                                                                                                                             changeNum's frame is gone
+                                                               n                99 }
+
+
+ public static void main(String[] args)
+                                                                              main's frame                        main's frame
+ {
+    int x = 5;                                                               x                 5         x                 5
+    changeNum(x);
+    System.out.println(x);  // prints 5
+                                                                                     n started as a copy of 5, then became     x was never touched.
+ }
+                                                                                       99.
+
+
+Separate variables: n lives in changeNum's frame, x lives in main's. Changing n never changes x. Object variables follow the same
+rule; next we see what gets copied for them.
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 29
+===== PAGE 30 =====
+         Passing Object References to a Method
+
+Recall that a object type variable does not hold the actual data
+   item that is associated with it, but holds the memory address of
+   the object. A variable associated with an object is called a
+   reference variable.
+
+
+When an object such as a String is passed as an argument, it
+     is actually a reference to the object that is passed.
+
+
+
+
+
+                                                                                                                                                           Unit 7 - 30
+===== PAGE 31 =====
+               Passing Object References to a Method
+
+To know what gets copied, look at what the variable holds.
+
+
+  A primitive variable holds the value itself                 An object variable holds an address
+
+
+    int x = 5;                               String name = "Warren";
+
+
+
+                                                                                                                                                                              String object
+
+      x   5       Passing x copies the number 5.             name                       "Warren"
+
+                                                                                 Passing name copies the address, not the object. The parameter
+                                                                                    refers to the same object.
+
+
+
+   Still pass by value: the value just happens to be an address. Next: what that looks like when we pass a String to a method.
+
+
+
+
+
+                                                                                                                                                                      Unit 7 - 31
+===== PAGE 32 =====
+               Passing a Reference as an Argument
+
+
+
+                                                                                        showLength's frame
+ showLength(name);                                                                                                                                          String object
+                                                                           str
+                                                                                      "Warren"
+ public static void showLength(String str)
+                                                                                           main's frame
+ {
+    System.out.println(str + " is " +                     name
+          str.length() + " characters long.");
+    str = "Joe";  // see next slide                                                                            Both variables refer to the same object.
+ }
+
+
+
+
+Only the address is copied. name's address goes into str; the String object itself is not copied.
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 32
+===== PAGE 33 =====
+            Strings are Immutable Objects
+
+
+Strings are immutable: once a String object is created, it can't be changed.
+
+
+                                                                                                                                                                         String object
+
+                                          name                              "Warren"
+  str = "Joe";
+                                                                                                                  before
+
+                                                                                                                          new String object
+This can't change the "Warren" object, so Java
+creates a new "Joe" object and stores its address in
+                                           str                               "Joe"
+str.
+
+
+
+
+  Back in main, name still refers to "Warren". Assigning to str inside the method doesn't change the caller's variable.
+
+
+
+  Heads up, more to come: some objects are mutable (they can change). A method could change such an object through its
+  reference, and the caller would see the change. We'll see this with our own classes.
+
+
+
+
+
+                                                                                                                                                                  Unit 7 - 33
+===== PAGE 34 =====
+                    Check: What Is Printed?
+
+
+                                                           Your predictionpublic static void bump(int n)
+{
+   n = n + 10;
+}
+
+
+public static void rename(String s)
+{
+   s = "Bob";
+}
+
+public static void main(String[] args)                       Think about: what does each parameter receive a copy of?
+{                                                              Does assigning to n or s change x or who?
+   int x = 1;
+   String who = "Ann";
+   bump(x);
+   rename(who);
+   System.out.println(x + " " + who);
+}
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 34
+===== PAGE 35 =====
+            Returning a Value from a Method
+
+Data can be passed into a method by way of the parameter
+   variables. Data may also be returned from a method, back
+   to the statement that called it.
+
+    int num = Integer.parseInt("700");
+
+The string “700” is passed into the parseInt method.
+
+The int value 700 is returned from the method and
+   assigned to the num variable.
+
+
+
+
+
+                                                                                                                                                           Unit 7 - 35
+===== PAGE 36 =====
+               Defining a Value-Returning Method
+
+
+                             Return type
+
+
+ public static int sum(int num1, int num2)
+ {
+    int result;
+    result = num1 + num2;
+    return result;                                                                       return statement
+
+                                                                                                         Ends the method and sends the }
+                                                                                                            value back to the caller.
+
+
+
+Types must match: result is an int, and sum's return type is int.
+
+
+
+
+
+                                                                                                                                                                Unit 7 - 36
+===== PAGE 37 =====
+                  Calling a Value-Returning Method
+
+
+     total = sum(value1, value2);
+
+
+
+                                             20              40
+
+                                                                    What happens
+60      public static int sum(int num1, int num2)
+                                                                                     20 is copied into num1 and 40 into
+      {                                                                           1    num2.
+         int result;
+         result = num1 + num2;                                     2   sum computes result = 60.
+         return result;
+      }                                                                           3    return sends 60 back; it is stored in
+                                                                                                                                            total.
+
+
+
+
+
+                                                                                                                                                                     Unit 7 - 37
+===== PAGE 38 =====
+                     Returning a boolean Value
+
+Methods can test a value and return true or false.
+
+The method                                                                             Calling code
+
+
+  public static boolean isValid(int number)      int value = 20;
+  {                                              if (isValid(value))
+     boolean status;                                System.out.println("In range");
+     if (number >= 1 && number <= 100)           else
+        status = true;                              System.out.println("Out of range");
+     else
+        status = false;
+     return status;                                                       isValid(20)  returns true, so the program prints In
+  }                                                                         range.
+
+
+
+ Question: Could we simplify the code in isValid?
+
+
+
+
+
+                                                                                                                                                                        Unit 7 - 38
+===== PAGE 39 =====
+             Returning a Reference to a String Object
+
+
+
+                                                                                                            fullName's frame
+   customerName = fullName("John", "Martin");                                                                                   String object
+                                                                                       name
+
+                                                                                          "John
+                                                                                         Martin"                                                                                                          main's frame
+   public static String fullName(String first, String last)
+   {                                                                                  customerName
+      String name;
+                                                                                                                                                                 after the return
+      name = first + " " + last;
+      return name;
+   }
+
+
+name refers to the new String object, return sends a copy of the reference.
+
+The return copies that address into customerName. When fullName's frame is popped, name is gone, but
+   the object lives on because customerName still refers to it.
+
+
+
+                                                                                                                                                                       Unit 7 - 39
+===== PAGE 40 =====
+                  Documenting Methods
+
+  A method should always be
+   documented by writing comments that
+                                              /**
+   appear just before the method’s              The displayMessage method displays
+                                                  a greeting on the screen.
+    definition.                                               */
+                                              public static void displayMessage()
+  The comments should provide a brief      {
+                                                 System.out.println("Hello");
+   explanation of the method’s purpose.
+                                               }
+  The documentation comments begin
+    with /** and end with */.
+
+
+
+
+
+                                                                                                                                                               Unit 7 - 40
+===== PAGE 41 =====
+         @param Tag in Documentation Comments
+
+
+Describe each parameter with an @param tag.
+
+
+Format
+                                           /**
+ @param parameterName Description                                              The sum method returns the sum of its
+                                              two parameters.
+               the general description, which always comes         @param num1 The first number to be added.    After
+                     first.                                  @param num2 The second number to be added.
+                                              @return The sum of num1 and num2.
+                for every parameter, in order: num1, then One each                                    */
+             num2.
+                                           public static int sum(int num1, int num2)
+
+
+
+ Why bother? Someone calling sum can learn what to pass in without reading its body. A description can span several lines.
+
+
+
+
+
+                                                                                                                                                                      Unit 7 - 41
+===== PAGE 42 =====
+         @return Tag in Documentation Comments
+
+Describe the return value with an @return tag.
+
+
+Format
+                                           /**
+ @return Description                                              The sum method returns the sum of its
+                                              two parameters.
+               the general description (and any @param          @param num1 The first number to be added.    After
+                tags).                                 @param num2 The second number to be added.
+                                              @return The sum of num1 and num2.
+           a method returns at most one value.  Only one                                     */
+                                           public static int sum(int num1, int num2)
+
+
+
+  void methods return nothing, so they have no @return tag. The description can span several lines.
+
+
+
+
+
+                                                                                                                                                                      Unit 7 - 42
+===== PAGE 43 =====
+               Example: A Documented Method
+
+
+                                                                  Reading the comments
+/**
+   The sum method returns the sum of its two parameters.                     What the method does, in a
+                                                                                                  Description
+   @param num1 The first number to be added.                                              sentence or two.
+   @param num2 The second number to be added.
+   @return The sum of num1 and num2.                                            One line per parameter.
+                                                                    @param
+*/
+public static int sum(int num1, int num2)
+                                                                                    What the caller gets back.{                                                                                    @return
+   int result;   // result is a local variable
+
+                                                                                                                      Explains a step inside the body.
+                                                                                                                  // comment
+   // Assign the value of num1 + num2 to result.
+   result = num1 + num2;
+
+
+   // Return the value in the result variable.                                                                    /** */ comments document the method for its
+   return result;                                                                                   users. // comments help whoever reads the
+}                                                                                             code.
+
+
+
+
+
+                                                                                                                                                                  Unit 7 - 43
+===== PAGE 44 =====
+                Problem Solving with Methods
+
+
+A large problem can be solved one piece at a time, with a method for each piece. Breaking a
+
+  problem down into smaller pieces this way is called functional decomposition.
+
+
+                                    main
+                                                              Report 30 days of sales
+
+
+
+
+
+     getTotalSales(days)            totalSales / NUM_DAYS        displayResults(total, avg)
+
+    Read each day's sales and return the              Calculate the average. One line, so it                   Print the total and the average.
+                         total.                                           stays in main.
+
+
+
+              30 in, total out                                                         in main                                                      total and avg in
+
+
+  Each piece is small enough to write, test and understand on its own.
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 44
+===== PAGE 45 =====
+                        SalesReport: main
+
+
+                                                           main reads like an outline.import java.util.Scanner;
+                                                                                 The details live in other methods.public class SalesReport
+{
+   public static void main(String[] args)
+   {                                                                                     Get: getTotalSales(NUM_DAYS) sends                                                                           1
+      final int NUM_DAYS = 30;  // Number of days of sales           30 in and gets the total back.
+      double totalSales;        // Total sales for the period
+      double averageSales;      // Average daily sales
+
+                                                                                             Calculate: one line, so it stays in main.      // Get the total sales from the user                          2
+      totalSales = getTotalSales(NUM_DAYS);
+
+      // Calculate the average                                                  Display: displayResults receives both
+                                                                           3
+      averageSales = totalSales / NUM_DAYS;                                   values and prints them.
+
+      // Display the total and average
+      displayResults(totalSales, averageSales);                             Notice what main doesn't contain: no loop, no
+   }                                                                                            Scanner, no printf.
+
+
+
+
+
+                                                                                                                                                                   Unit 7 - 45
+===== PAGE 46 =====
+                   SalesReport: getTotalSales
+
+                                              One job: collect the sales/**
+   The getTotalSales method prompts the user to enter
+   daily sales amounts for the given number of days.                             days receives NUM_DAYS (30) from                                                                              Parameter
+   @param days The number of days.                                                         main.
+   @return The total of the sales entered.
+*/
+                                                                                               keyboard, total and sales live in thispublic static double getTotalSales(int days)                              Locals
+                                                                                                   method's frame only.{
+   Scanner keyboard = new Scanner(System.in);
+   double total = 0.0;
+                                                                               a double: return total sends the sum back
+   double sales;                                                               Returns
+                                                                                                                   to totalSales in main.
+   System.out.println("Enter the sales for each day:");
+   for (int i = 1; i <= days; i++)
+   {                                                                       @param and @return, as on the
+                                                                            Docs      System.out.print("Day " + i + ": ");                                                                                                        previous slides.
+      sales = keyboard.nextDouble();
+      total += sales;
+   }
+   return total;                                                                                   The loop and the Scanner are hidden in here, so main doesn't
+}                                                                            need to know how the input is read.
+
+
+
+
+
+                                                                                                                                                                Unit 7 - 46
+===== PAGE 47 =====
+                     SalesReport: displayResults
+
+
+                                                            One job: the report
+     /**
+        The displayResults method displays the total and                                                                                                                                                          prints, returns nothing.
+                                                                                                        void        average daily sales.
+        @param total The total sales.
+        @param avg The average daily sales.                                                                 total and avg receive main's                                                                                           Params
+     */                                                                                                   two values, in order.
+     public static void displayResults(double total, double avg)
+     {
+        System.out.printf("\nTotal sales: $%,.2f\n", total);
+        System.out.printf("Average daily sales: $%,.2f\n", avg);                                                                                       Want a different format? Only this
+     }                                                                                       method changes. main and
+  }                                                                                                            getTotalSales stay the same.
+
+
+Sample output
+
+
+  Total sales: $45,250.00
+  Average daily sales: $1,508.33
+
+
+
+
+
+                                                                                                                                                                        Unit 7 - 47

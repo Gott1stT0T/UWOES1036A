@@ -1,0 +1,784 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 4-2
+Getting Started with Java Objects
+
+Object – String – Input and Output
+
+
+
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+       Unit 4: Java Fundamentals
+
+
+4.1: What is an object
+
+4.2: The String Object
+
+4.3: Input and Output
+
+
+
+
+
+                                                                                                                                          Unit 4 - 2
+===== PAGE 3 =====
+4.3: Input and Output
+
+
+
+
+
+                                                                                                        Unit 4 - 3
+===== PAGE 4 =====
+               Reading Keyboard Input
+
+
+❑To read input from the keyboard we can use the Scanner class.
+
+❑The Scanner class is defined in java.util, so we will use the following statement at the
+   top of our programs:
+
+               import java.util.Scanner;
+
+❑In Java we can import file in two ways:
+
+    ➢Explicit import Statement: An explicit import statement specifies a single class.
+
+   ➢Wildcard import Statement: A wildcard import-statement imports all the classes in a package
+
+
+
+               import java.util.*; // * is the wildcard
+
+
+
+
+                                                                                                                                                                     Unit 4 - 4
+===== PAGE 5 =====
+           Reading Keyboard Input (cont’d.)
+
+
+❑Scanner objects work with System.in
+
+    ➢System.in is Java's standard input stream.
+
+   ➢For console program standard input usually comes from the keyboard.
+
+❑To create a Scanner object and connect it to the System.in object:
+
+
+                            Scanner keyboard = new Scanner (System.in);
+
+
+             Scanner  keyboard  =   new   Scanner(System.in);
+                ↑            ↑      ↑     ↑         ↑
+               class    reference assign  create   constructor
+                /type      variable          object
+
+
+
+
+
+                                                                                                                                                                     Unit 4 - 5
+===== PAGE 6 =====
+     Reading Keyboard Input (cont’d.)
+
+
+
+
+
+                   Scanner keyboard = new Scanner (System.in);
+
+
+
+
+
+Note: Scanner inputFile = new Scanner(new File("students.txt"));
+
+
+
+                                                                                                                                                 Unit 4 - 6
+===== PAGE 7 =====
+           Reading Keyboard Input (cont’d.)
+
+
+❑The Scanner class has methods for reading:
+
+    ➢Strings using the nextLine method or next method
+
+                                                          byte a = keyboard.nextByte();      // 5 stored as   ➢bytes using the nextByte method
+
+                                                            short b = keyboard.nextShort();    // 5 stored a    ➢integers using the nextInt method
+
+   ➢long integers using the nextLong method                      int c = keyboard.nextInt();        // 5 stored as in
+
+    ➢short integers using the nextShort method                long d = keyboard.nextLong();      // 5 stored a
+
+    ➢floats using the nextFloat method                             float e = keyboard.nextFloat();    // 5.0 stored a
+
+   ➢doubles using the nextDouble method                  double f = keyboard.nextDouble();  // 5.0 store
+
+
+
+
+
+                                                                                                                                                                     Unit 4 - 7
+===== PAGE 8 =====
+     Reading Keyboard Input (cont’d.)
+
+
+byte a = keyboard.nextByte();      // 5 stored as byte
+
+short b = keyboard.nextShort();    // 5 stored as short
+
+int c = keyboard.nextInt();        // 5 stored as int
+
+long d = keyboard.nextLong();      // 5 stored as long
+
+float e = keyboard.nextFloat();    // 5.0 stored as float
+
+double f = keyboard.nextDouble();  // 5.0 stored as double
+
+
+
+
+
+                                                                                                                                               Unit 4 - 8
+===== PAGE 9 =====
+       import java.util.Scanner;
+
+       public class Payroll {
+          public static void main(String[] args) {
+             String name;                     // To hold a name
+             int hours;                       // Hours worked
+             double payRate, grossPay;        // Hourly and Gross pay rate
+
+             // Create a Scanner object to read input.
+             Scanner keyboard = new Scanner(System.in);
+
+             // Get the user's name.
+             System.out.print("What is your name? ");
+             name = keyboard.nextLine();
+
+             // Get the number of hours worked this week.
+             System.out.print("How many hours did you work this week? ");
+             hours = keyboard.nextInt();
+
+             // Get the user's hourly pay rate.
+             System.out.print("What is your hourly pay rate? ");
+             payRate = keyboard.nextDouble();
+
+             // Calculate the gross pay.
+             grossPay = hours * payRate;
+
+             // Display the resulting information.
+             System.out.println("Hello " + name);
+             System.out.println("Your gross pay is $" + grossPay);
+          }
+       }
+
+Program Output
+
+What is your name? Joe Mahoney [Enter]
+How many hours did you work this week? 40 [Enter]
+What is your hourly pay rate? 20 [Enter]
+Hello Joe Mahoney
+Your gross pay is $800.0.
+
+
+                                                                                                                                         Unit 4 - 9
+===== PAGE 10 =====
+                Reading a Character
+
+
+❑The Scanner class does not have a method for reading a single character.
+
+   ➢Use the Scanner class’s nextLine method to read a string from the keyboard.
+
+   ➢Then use the String class’s charAt method to extract the first character of the string.
+
+       ✓Every character in a String is assigned an index which represents its location, starting from 0.
+
+       ✓The charAt method can be used to retrieve string character as char data types. We simply have to call
+            the method and request the position of the char we want and the method will return it.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 10
+===== PAGE 11 =====
+               Reading a Character (cont’d.)
+
+
+
+
+
+                          String input; // To hold a line of input
+                          char answer; // To hold a single character
+
+                          // Create a Scanner object for keyboard input.
+                          Scanner keyboard = new Scanner(System.in);
+
+                          // Ask the user a question.
+                          System.out.print("Are you having fun? (Y=yes, N=no) ");
+
+What is the type of input?                         input = keyboard.nextLine(); // Get a line of input.
+                          answer = input.charAt(0); // Get the first character.
+
+
+
+
+
+                                                                                                                                                                               Unit 4 - 11
+===== PAGE 12 =====
+              Reading a Character (cont’d.)
+
+
+
+input is a String                      String input; // To hold a line of input
+                      char answer; // To hold a single character
+
+                      // Create a Scanner object for keyboard input.
+                      Scanner keyboard = new Scanner(System.in);
+
+                      // Ask the user a question.
+                      System.out.print("Are you having fun? (Y=yes, N=no) ");
+
+                      input = keyboard.nextLine(); // Get a line of input.
+                      answer = input.charAt(0); // Get the first character.
+
+
+            We are using a String object to call one                                                                      This method returns the char
+                     of the methods of the string class: the                                                                  found at the requested index.
+                  charAt method.
+
+
+
+
+
+                                                                                                                                                                         Unit 4 - 12
+===== PAGE 13 =====
+          Mixing Calls to nextLine with Calls to Other
+                  Scanner Methods
+
+
+❑Keystrokes are stored in an area of memory that is sometimes called the keyboard
+   buffer.
+
+❑Pressing the Enter key causes a newline character to be stored in the keyboard
+   buffer.
+
+❑The Scanner methods that are designed to read primitive values, such as nextInt and
+   nextDouble, will ignore the newline and return only the numeric value.
+
+❑The Scanner class’s nextLine method will read the newline that is left over in the
+  keyboard buffer, return it, and terminate without reading the intended input.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 13
+===== PAGE 14 =====
+          Mixing Calls to nextLine with Calls to Other
+                  Scanner Methods
+
+
+❑Keystrokes are stored in an area of memory that is sometimes called the keyboard buffer.
+
+❑Pressing the Enter key causes a newline character to be stored in the keyboard buffer.
+
+❑The Scanner methods that are designed to read primitive values, such as nextInt and nextDouble, will
+   ignore the newline and return only the numeric value.
+
+❑The Scanner class’s nextLine method will read the newline that is left over in the keyboard buffer,
+    return it, and terminate without reading the intended input.
+
+
+
+                                              Keyboard buffer:     int age = keyboard.nextInt();        25
+                                                  25\n    String name = keyboard.nextLine(); Emad
+                                       │ └── leftover
+                                   └──── nextInt() reads 25
+                                       name = ""  ← nextLine() consumes the leftover \n
+
+
+
+                                                                                                                                                                    Unit 4 - 14
+===== PAGE 15 =====
+       Mixing Calls to nextLine with Calls to Other
+            Scanner Methods (cont’d.)
+
+
+❑Remove the newline from the keyboard buffer by calling the Scanner
+   class’s nextLine method, ignoring the return value.
+
+
+
+
+             // Get the user's age.
+             System.out.print("What is your age? ");
+             age = keyboard.nextInt();              Read Primitive
+
+             // Get the user's income
+             System.out.print("What is your annual income? ");  Need to remove the
+             income = keyboard.nextDouble();                     newline from the
+                                                             keyboard buffer
+             // Get the user's name.
+             System.out.print("What is your name? ");
+             name = keyboard.nextLine();            Read String
+
+
+
+
+
+                                                                                                                                                           Unit 4 - 15
+===== PAGE 16 =====
+       Mixing Calls to nextLine with Calls to Other
+            Scanner Methods (cont’d.)
+
+
+❑Remove the newline from the keyboard buffer by calling the Scanner
+   class’s nextLine method, ignoring the return value.
+
+
+
+            // Get the user's age.
+            System.out.print("What is your age? ");
+            age = keyboard.nextInt();
+                                            Read Primitive
+
+            // Get the user's income
+            System.out.print("What is your annual income? ");
+            income = keyboard.nextDouble();                  Need to remove the
+                                                                 newline from the
+            keyboard.nextLine();                                                              keyboard buffer
+            // Get the user's name.
+            System.out.print("What is your name? ");
+                                            Read String            name = keyboard.nextLine();
+
+
+
+
+
+                                                                                                                                                          Unit 4 - 16
+===== PAGE 17 =====
+          The System.out.printf Method
+
+
+❑You can perform formatted console output with the System.out.printf method.
+
+❑The method’s general format is:
+
+              System.out.printf(FormatString, ArgumentList)
+
+   ➢FormatString is a string that contains text and/or special formatting specifiers
+
+   ➢ArgumentList is a list of zero or more additional arguments, formatted according to the format
+        specifiers listed in the FormatString.
+
+
+
+         System.out.printf("Name: %s, Age: %d, Grade: %.1f%n", name, age, grade);
+                                 ↑       ↑           ↑       ↑    ↑    ↑
+                       %s   %d         %.1f     String  int  double
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 17
+===== PAGE 18 =====
+                    Simple Output
+
+
+❑The simplest way you can use the printf method is with only a format string and no
+   additional arguments.
+
+                 System.out.printf("I love Java programming.\n");
+
+
+
+❑This method call simply prints the string
+
+                            I love Java programming.
+
+❑Using the method without any format specifiers is like using the System.out.print
+  method.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 18
+===== PAGE 19 =====
+          Single Format Specifier and Argument
+
+
+❑Let’s look at an example that uses a format specifier and an additional argument:
+
+
+
+
+                 int hours = 40;
+                 System.out.printf("I worked %d hours this week.\n", hours);
+
+❑When this string is printed, the value of the hours argument will be printed in place of
+   the %d format specifier.
+
+
+
+                            I worked 40 hours this week.
+❑The %d format specifier was used because the hours variable is an int.
+
+❑An error will occur if you use %d with a non-integer value.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 19
+===== PAGE 20 =====
+         Multiple Format Specifiers and Arguments
+
+
+❑Here’s another example:
+
+
+                int dogs = 2;
+                int cats = 4;
+                System.out.printf("We have %d dogs and %d cats.\n",dogs, cats);
+
+❑First, notice that this example uses two %d format specifiers in the format string.
+
+
+
+                       We have 2 dogs and 4 cats.❑Also notice that two arguments appear after the format string.
+
+   ➢The value of the first integer argument, dogs, is printed in place of the first %d.
+
+   ➢The value of the second integer argument, cats, is printed in place of the second %d.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 20
+===== PAGE 21 =====
+         Multiple Format Specifiers and Arguments
+
+
+
+❑The following code shows another example:
+
+                int value1 = 3;
+                int value2 = 6;
+                int value3 = 9;
+                System.out.printf("%d %d %d\n", value1, value2, value3);
+
+
+❑In the printf method call, there are three format specifiers and three additional arguments after the format string.
+
+❑This code will produce the following output:
+
+
+                                         3 6 9
+❑These examples show the one-to-one correspondence between the format
+    specifiers and the arguments that appear after the format string.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 21
+===== PAGE 22 =====
+                  Setting the Field Width
+
+
+
+❑A format specifier may also include a field width. Here is an example:
+
+               int number = 9;
+               System.out.printf("The value is %6d\n", number);
+
+
+❑The format specifier %6d indicates that the argument number should be printed in a field that is 6 places wide.  If
+    the value in number is shorter than 6 places, it will be right justified. Here is the output of the code.
+
+
+                             The value is        9
+
+                                    123456❑If the value of the argument is wider than the specified field width, the field
+   width will be expanded to accommodate the value
+
+❑System.out.printf("|%6d|", 12345678); Java does not cut off the number. The field automatically expands from
+   6 to 8 places.
+
+
+
+
+                                                                                                                                                                    Unit 4 - 22
+❑.
+===== PAGE 23 =====
+                  Setting the Field Width
+
+
+
+
+❑If the value of the argument is wider than the specified field width, the field
+   width will be expanded to accommodate the value
+
+
+
+           System.out.printf(”|%6d|", 12345678);
+
+
+❑Java does not cut off the number. The field automatically expands from 6 to 8 places.
+
+                              Requested: 6 places
+                             Needed:  8 places
+
+                                 Output:
+
+                               |12345678|
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 23
+===== PAGE 24 =====
+          Using Field Widths to Print Columns
+
+
+
+❑Field widths can help when you need to print values aligned in columns. For example, look at the following code:
+
+
+
+                 int num1 = 97654, num2 = 598;
+                 int num3 = 86, num4 = 56012;
+                 int num5 = 246, num6 = 2;
+                 System.out.printf("%7d %7d\n", num1, num2);
+                 System.out.printf("%7d %7d\n", num3, num4);
+                 System.out.printf("%7d %7d\n", num5, num6);
+❑This code displays the values of the variables in a table with three rows and two columns. Each column has a width
+    of seven spaces. Here is the output for the code:
+
+
+
+                            97654     598
+                               86   56012
+                              246       2
+
+                           1234567 1234567
+
+
+                                                                                                                                                                    Unit 4 - 24
+===== PAGE 25 =====
+          Printing Formatted Floating-Point Values
+
+
+
+❑If you wish to print a floating-point value, use the %f format specifier. Here is an example:
+
+               double number = 1278.92;
+               System.out.printf("The number is %f\n", number);
+                                      │
+                                  ├── Field width: No minimum width specified
+                                  └── Precision:  6 digits after decimal by default
+❑This code produces the following output:
+
+                              The number is 1278.920000
+
+❑You can also use a field width when printing floating-point values. For example the following code prints the value
+    of number in a field that is 18 spaces wide:
+
+               System.out.printf("The number is %18f\n", number);
+
+                                                                  11 characters                       The number is       1278.920000
+                                           ↑
+                                   7 spaces
+
+
+
+                                                                                                                                                                    Unit 4 - 25
+===== PAGE 26 =====
+          Printing Formatted Floating-Point Values
+
+
+
+❑In addition to the field width, you can also specify the number of digits that appear after the decimal point. Here
+     is an example:
+
+                double grossPay = 874.12;
+                System.out.printf("Your pay is %.2f\n", grossPay);
+
+
+
+❑In this code, the %.2f specifier indicates that the value should appear with two digits after the decimal point. The
+    output of the code is:
+
+
+                             Your pay is 874.12
+
+                                           12
+
+❑The number before the decimal point specifies field width; the number after the decimal point specifies precision.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 26
+===== PAGE 27 =====
+          Printing Formatted Floating-Point Values
+
+
+
+❑When you specify the number of digits to appear after the decimal point, the number will be rounded. For
+   example, look at the following code:
+
+
+
+                double number = 1278.92714;
+                System.out.printf("The number is %.2f\n", number);
+
+
+❑This code will produce the following output:
+
+
+                             The number is 1278.93
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 27
+===== PAGE 28 =====
+          Printing Formatted Floating-Point Values
+
+
+
+❑You can specify both the field width and the number of decimal places together, as shown here:
+
+
+               double grossPay = 874.12;
+               System.out.printf("Your pay is %8.2f\n", grossPay);
+
+
+❑The output of the code is:
+
+
+                       Your pay is   874.12
+
+                                   12345678
+
+                                           12
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 28
+===== PAGE 29 =====
+          Printing Formatted Floating-Point Values
+
+
+
+❑You can also use commas to group digits in a number. To do this, place a comma after the % symbol in the format
+    specifier. Here is an example:
+
+              double grossPay = 1253874.12;
+
+              System.out.printf("Your pay is %,.2f\n", grossPay);
+
+
+❑This code will produce the following output:
+
+
+                             Your pay is 1,253,874.12
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 29
+===== PAGE 30 =====
+             Printing Formatted String Values
+
+
+❑If you wish to print a string argument, use the %s format specifier. Here is an
+  example:
+
+
+              String name = "Ringo";
+
+              System.out.printf("Your name is %s\n", name);
+
+
+❑This code produces the following output:
+
+
+                               Your name is Ringo
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 30
+===== PAGE 31 =====
+             Printing Formatted String Values
+
+
+
+❑You can also use a field width when printing strings. For example, look at the following code:
+
+                String name1 = "George",  name2 = "Franklin";
+                String name3 = "Jay",     name4 = "Ozzy";
+                String name5 = "Carmine", name6 = "Dee";
+                System.out.printf("%10s %10s\n", name1, name2);
+                System.out.printf("%10s %10s\n", name3, name4);
+                System.out.printf("%10s %10s\n", name5, name6);
+
+❑This code displays the values of the variables in a table with three rows and two columns. Each column has a width
+    of ten spaces. Here is the output of the code:
+
+                                           %10s → right-aligned in a 10-character field            George   Franklin
+                                          %-10s → left-aligned in a 10-character field
+               Jay       Ozzy
+                                                        George   Franklin           Carmine        Dee
+                                                           Jay    Ozzy
+                                                          Carmine  Dee
+
+
+
+                                                                                                                                                                    Unit 4 - 31
+===== PAGE 32 =====
+• Use the IntelliJ Idea IDE to create a new Java project and name it AboutMe. The program
+   should declare the following identifiers:
+
+    •  a string constant named myName
+    •  an integer variable named yearOfBirth
+
+•  The program asks you to enter your name from the keyboard and assigns it to the
+    identifier myName.
+•  The program asks you to enter your year of birth from the keyboard and assigns it to the
+    identifier yearOfBirth.
+• Use the above two identifiers and the printf method to print the following short statement.
+
+
+Welcome put your name here to, you are put your age years old.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 34

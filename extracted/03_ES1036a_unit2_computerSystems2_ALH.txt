@@ -1,0 +1,574 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 2.2
+Intro to Computer Programming
+
+Languages Level – Object Oriented
+
+
+
+
+
+                                 Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+     Unit 2: Introduction to Computers & Java
+
+2.1                        2.2
+ Introduction to           Introduction to
+   Computer Systems          Computer
+   Hardware                  Programming
+
+
+
+
+
+                                                                                                                                                          Unit 2- 2
+===== PAGE 3 =====
+2.2 Computer
+ Programing
+
+
+
+
+
+                                                                                                                              Unit 2- 3
+===== PAGE 4 =====
+              Why Program?
+
+
+•  Computers are tools that can be programmed to perform many functions, such
+   as:
+
+                •   spreadsheets                 •  Games
+                                                          •   Browser                •   databases
+                                                          •   Etc…
+                •   word processing
+
+
+•  Computers are versatile because they can be programmed.
+
+
+•  Computer Programmers implement programs that perform these functions or
+   solve a problem.
+
+
+
+
+                                                                                                                                                                Unit 2- 4
+===== PAGE 5 =====
+   Computer Systems:
+        Software
+
+●  Software refers to the programs
+   that run on a computer.
+
+●  There are two classifications of
+   software:
+
+        ○  Operating Systems
+        ○  Application Software
+
+
+
+
+
+                                                                                                                                                                Unit 2- 5
+===== PAGE 6 =====
+                  Operating Systems
+
+
+❑An operating system is a set of programs that manages the computer’s hardware devices and
+
+    controls their processes.
+
+❑Most all modern operating systems are multitasking
+
+   ➢Capable of running multiple programs at once.
+
+❑Multitasking Operating Systems include:
+
+            UNIX                 Windows
+
+                Linux                Mac
+
+
+
+
+
+                                                                                                                                                                     Unit 2- 6
+===== PAGE 7 =====
+                   Application Software
+
+
+❑Application software refers to programs that make the computer useful to the user.
+
+❑Application software provides a more specialized type of environment for the user to
+  work in.
+
+❑Common application software:
+
+    ➢Spreadsheets
+
+   ➢Word processors
+
+    ➢Accounting software
+
+   ➢Tax software
+
+   ➢Games
+
+
+
+
+                                                                                                                                                                     Unit 2- 7
+===== PAGE 8 =====
+    Whatis
+    computer
+  programming?
+
+Tell the computer how to solve a
+problem
+
+
+
+
+
+                                                                                                                                                                Unit 2- 8
+===== PAGE 9 =====
+             What is programming
+
+
+
+
+
+                                        Program
+A problem          A Computer
+                                                               Programming is solving a
+Described in human                              Is a machine
+                                                                 problem by giving the
+language
+                                                                   computer the instructions to
+                           A machine does not
+                                                                    implement a solution – A program
+                                      understand English
+
+
+
+                                                                                                                                                                Unit 2- 9
+===== PAGE 10 =====
+    How to solve a problem using a computer
+                   program?
+
+
+●In order to solve a problem using a computer program we
+  have to ask ourselves:
+
+
+  ○What are the data?
+  ○How to process them to get desired results?
+
+
+
+
+
+                                                                                                                                                                     Unit 2- 10
+===== PAGE 11 =====
+               What is a Program
+
+Aspects of a computer program that must be designed:
+
+                                 The logical flow of the instructions
+
+                                    The mathematical procedures
+
+                                      The layout of the programming statements
+
+                                      The layout of the programming statements
+
+                                      The appearance of the screens
+
+                                    The way information is presented to the user
+
+                                 The program’s “user friendliness”
+
+
+
+
+                                                                                                                                                                    Unit 2- 11
+===== PAGE 12 =====
+            What is a Program
+
+
+•  Programs must be analytically correct as well.
+
+•  Programs rarely work the first time they are programmed.
+
+•  Programmers must perform the following on a continual basis:
+            a.  analyze,
+            b.  experiment,
+                c.  correct, and
+            d.  redesign.
+
+•  Programming languages have strict rules, known as syntax, that must be
+   carefully followed.
+
+
+
+
+
+                                                                                                                                                               Unit 2- 12
+===== PAGE 13 =====
+   What is a Programming
+        Language ?
+
+
+A way of communication with the computer
+
+
+
+
+
+                                                                                                                                                               Unit 2- 13
+===== PAGE 14 =====
+         Machine language
+
+
+
+
+Machines operate by electricity
+      ○  1 = on
+      ○  0 = off
+
+
+
+
+
+                                                                                                                                                                  Unit 2- 14
+===== PAGE 15 =====
+        Machine language
+
+
+
+•  A computer consists of a group of switches
+
+•   Each switch is called a bit and can take
+   value of zero or one
+
+•   The more the switches the bigger the
+   memory
+
+
+
+
+
+                                                                                                                                                            Unit 2- 15
+===== PAGE 16 =====
+         Machine language
+
+•  Binary code
+    •  uses two different states, on and off,
+       to translate instructions to its
+       processors.
+
+
+
+
+
+                                                                                                                                                               Unit 2- 16
+===== PAGE 17 =====
+     What is Programming?
+
+
+                                   High Level Language
+To translate a solution of a
+                                    Human            • “What’s the                                                                                                                   result of addingproblem from human language to                                         Language       5 to 7?”
+a computer/machine
+language
+                                      Machine                                                                                                                           • 0110100101010
+                                        language
+                             Low Level Language
+
+
+
+
+
+                                                                                                                                                                    Unit 2- 17
+===== PAGE 18 =====
+     What is Programming?
+
+                                   High Level Language
+
+
+                                                     Human         •“What’s theTo translate a solution of a                                                                                   result of adding
+                                                           Language       5 to 7?”
+problem from human language to
+a computer/machine                                                         Assembly
+language                                           Language
+
+
+                                                              Machine                                                                                                                   •0110100101010
+                                                                 language
+
+                             Low Level Language
+
+
+
+
+
+                                                                                                                                                                    Unit 2- 18
+===== PAGE 19 =====
+            Assembly
+
+
+●Example problem:
+  ○Save the number 97 for later use
+      ■Data: the constant value 97
+       ■Process: save that value
+
+
+
+
+
+                                                                                                                                                                        Unit 2- 19
+===== PAGE 20 =====
+         Assembly Language
+●Example problem:
+  ○Save the number 97 for
+      later use
+      ■Data: the constant value 97                                                                                                                                    Binary representation
+       ■Process: save that value                                                                               of the number 97
+
+
+
+
+                                                Binary code for saving instruction
+
+
+
+                                                                Code for the AL register where the
+                                                                                value is stored
+
+
+
+
+
+                                                                                                                                                                           Unit 2- 20
+===== PAGE 21 =====
+      Assembly Language
+
+                                                                                    Binary representation
+                                                                                     of the number 97
+
+
+
+
+Binary code for saving instruction
+
+
+
+                          Code for the AL register where the
+                                 value is stored
+
+
+
+
+
+                                                                          Hexadecimal            Assembly Language
+                                                                                      representation of
+                                                                                     the number 97           ○MOV AL, 61h
+
+Meaningful name for instruction
+- Easier to recognize and remember                                             Register name instead of binary code
+
+
+
+
+                                                                                                                                                         Unit 2- 21
+===== PAGE 22 =====
+       Assembly language
+
+
+
+
+
+         Program written in                                                Assembler                      Binary Code
+       symbolic
+     representation
+
+
+
+We still need to translate to binary language.
+
+
+An Assembler is a program that does the translation
+
+
+
+
+
+                                                                                                                                                                  Unit 2- 22
+===== PAGE 23 =====
+ What is Programming?
+                                      High Level Language
+
+To translate a solution of a problem from
+
+                                                                    Human         •“What’s thehuman language to a computer/machine                                                                                      result of adding
+                                                                              Language       5 to 7?”
+language
+
+                                                                            Assembly                                                                                                                •MOV AL, 61h
+                                                                         Language
+
+
+                                                                                 Machine                                                                                                                                                 •0110100101010
+                                                                                     language
+
+                                Low Level Language
+
+
+
+
+                                                                                                                                                                         Unit 2- 23
+===== PAGE 24 =====
+                                     High Level Language
+ What is Programming?
+                                                                            Human            •“What’s the result
+                                                                                        Language            of adding 5 to 7?”
+
+To translate a solution of a problem from                                                                                                  Structured
+human language to a computer/machine                  ProgrammingLanguages         •C, Pascal
+language
+
+                                                                                          Assembly                                                                                                             •MOV AL, 61h
+                                                                                        Language
+
+
+
+
+                                                                                     Machine                                                                                                                              •0110100101010
+                                                                                         language
+
+
+                                Low Level Language
+
+
+
+                                                                                                                                                                         Unit 2- 24
+===== PAGE 25 =====
+          Structured programming languages
+
+Added extra features to make programming
+                                 Functions and Procedures
+easier
+                                                          ○   Passing and returning variables
+                                 Meaningful variable names
+                                 Data types
+                                                          ○   Range of values
+                                                          ○    Specific operations
+                                 Control flow statements
+                                                          ○    for-loop, while-loop, if-statements, case-statement
+                                 Block
+                                                          ○   Begin-End , {}
+                                 Re-usable libraries
+
+
+
+
+
+                                                                                                                                                                              Unit 2- 25
+===== PAGE 26 =====
+                                                              The program is organized in
+                                                                                    multiple files
+
+Structured programming
+   languages (e.g C)
+
+
+
+compilation = translation +
+linking
+
+
+
+
+
+                                                                                                                                                             Unit 2- 26
+===== PAGE 27 =====
+                                     High Level Language
+ What is Programming?
+                                                                            Human            •“What’s the result
+                                                                                        Language            of adding 5 to 7?”
+
+To translate a solution of a problem from                                                                                                  Structured
+human language to a computer/machine                  ProgrammingLanguages         •C, Pascal
+language
+
+                                                                                          Assembly                                                                                                             •MOV AL, 61h
+                                                                                        Language
+
+
+
+
+                                                                                     Machine                                                                                                                              •0110100101010
+                                                                                         language
+
+
+                                Low Level Language
+
+
+
+                                                                                                                                                                         Unit 2- 27
+===== PAGE 28 =====
+                                     High Level Language
+
+
+
+
+
+                                                                                                                 Human                 • “What’s the result What is Programming?
+                                                                                                                                 Language              of adding 5 to 7?”
+
+
+
+
+                                                                                                                                                      Object-
+                                                                                                                                              Oriented                • JavaTo translate a solution of a problem from                                        Programming
+human language to a computer/machine
+
+                                                                                                                                                             Structured
+                                                                                                                                 Programming            • C, Pascallanguage                                                                                                                                  Languages
+
+
+
+
+                                                                                                                               Assembly                                                                                                                                                                                                                                                                                      • MOV AL, 61h
+                                                                                                                           Language
+
+
+
+
+                                                                                                                                     Machine                                                                                                                                                                                                                                                                                                 • 0110100101010
+                                                                                                                                             language
+
+
+                                Low Level Language
+
+
+
+                                                                                                                                                                         Unit 2- 28
+===== PAGE 29 =====
+      Object Oriented
+      Programming
+
+Introduced to enhance the organization and maintainability of software
+programs
+
+
+
+
+
+                                                                                                                                                                       Unit 2- 29

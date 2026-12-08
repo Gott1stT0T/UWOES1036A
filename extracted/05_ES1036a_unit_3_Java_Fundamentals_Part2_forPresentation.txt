@@ -1,0 +1,822 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 3-2
+Java Fundamentals – Part 2
+Variables – Primitives – Operations
+
+
+
+
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+       Unit 3: Java Fundamentals
+
+
+3.1: The Parts of a Java Program
+
+3.2: Variables and Literals
+
+3.3: Primitive Data Types
+
+3.4: Arithmetic Operators
+
+3.5: Comments
+
+3.6: Programming style
+
+
+
+
+
+                                                                                                                                          Unit 3 - 2
+===== PAGE 3 =====
+3.4: Arithmetic Operators
+
+
+
+
+
+                                                                                                               Unit 3 - 3
+===== PAGE 4 =====
+Arithmetic Operators
+
+
+
+
+
+                                                                                                            Unit 3 - 4
+===== PAGE 5 =====
+               Arithmetic Operators (cont’d.)
+
+
+❑The operators are called binary operators because they must have two operands.
+
+❑Each operator must have a left and right operand.
+
+❑The arithmetic operators work as one would expect.
+
+   ➢It is an error to try to divide any number by zero.
+
+
+❑When working with two integer operands, the division operator requires special
+   attention.
+
+
+
+
+
+                                                                                                                                                                     Unit 3 - 5
+===== PAGE 6 =====
+                      Integer Division
+
+
+❑Division can be tricky.
+
+   ➢In a Java program, what is the value of 1/2?
+
+❑You might think the answer is 0.5…
+
+❑But, that’s wrong.
+
+❑The answer is simply 0.
+
+❑Integer division will truncate any decimal remainder.
+
+
+
+
+
+                                                                                                                                                                     Unit 3 - 6
+===== PAGE 7 =====
+           Operator Precedence
+
+
+ ❑Mathematical expressions can be very complex.
+
+ ❑There is a set order in which arithmetic operations will be
+    carried out.
+
+
+           Operator      Associativity             Example               Result
+
+Higher       -                                 right to left    x = -4 + 3;                 -1Priority   (unary negation)
+
+          * / %         left to right    x = -4 + 4 % 3 * 13 + 2;    11
+Lower
+           + -           left to right    x = 6 + 3 – 4 + 6 * 3;      23Priority
+
+
+
+
+
+                                                                                                                                                 Unit 3 - 7
+===== PAGE 8 =====
+              Grouping with Parenthesis
+
+
+❑When parenthesis are used in an expression, the inner most parenthesis are processed
+    first.
+
+❑If two sets of parenthesis are at the same level, they are processed left to right.
+
+
+              3
+ x = ((4*5) / (5-2) ) – 25;  // result = -19
+
+
+
+          1        2
+
+
+                  4
+
+
+
+                                                                                                                                                                     Unit 3 - 8
+===== PAGE 9 =====
+         Operators with equal precedence
+
+
+❑Multiplication, division and remainder share a level. Addition and subtraction share a
+   lower level.
+
+     System.out.println(21 / 5 * 2);
+
+     Output: 8
+
+     The grouping is (21 / 5) * 2.
+
+
+     System.out.println(10 - 3 + 2);
+
+     Output: 9
+
+     The grouping is (10 - 3) + 2.
+
+
+      Note: Integer division: 7 / 2 gives 3. With a double: 7 / 2.0 gives 3.5.
+
+
+
+                                                                                                                                                                     Unit 3 - 9      03
+===== PAGE 10 =====
+           The + operator with String
+
+
+❑For each + operation, a String operand makes Java join text. Otherwise, numeric
+  operands add.
+
+     System.out.println("Sum: " + 2 + 3);
+
+     Output: Sum: 23
+
+       Left grouping: ("Sum: " + 2) + 3. The first result is "Sum: 2".
+
+
+     System.out.println(2 + 3 + " total");
+
+     Output: 5 total
+
+       Left grouping: (2 + 3) + " total". The first result is the number 5.
+
+
+      Note: Integer division: 7 / 2 gives 3. With a double: 7 / 2.0 gives 3.5.
+
+
+
+                                                                                                                                                                    Unit 3 - 10      03
+===== PAGE 11 =====
+          Combined Assignment Operators
+
+
+❑Java has some combined assignment operators.
+
+❑These operators allow the programmer to perform an arithmetic operation and
+   assignment with a single operator.
+
+❑Although not required, these operators are popular since they shorten simple
+   equations.
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 15
+===== PAGE 12 =====
+Combined Assignment Operators (cont’d.)
+
+
+
+
+
+                                                                                                                                           Unit 3 - 16
+===== PAGE 13 =====
+        Conversion between Primitive Data Types
+
+
+❑Java is a strongly typed language.
+
+   ➢Before a value is assigned to a variable, Java checks the data types of the variable and the value
+       being assigned to it to determine if they are compatible.
+
+   ➢When you try to assign an incompatible value to a variable, an error occurs at compile-time.
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 17
+===== PAGE 14 =====
+        Conversion between Primitive Data Types
+
+
+❑For example, look at the following statements:
+
+
+         int x;
+
+         double y = 2.5;                                                   This statement will cause a
+                                           compiler error because it is         x = y;
+                                              trying to assign a double value
+                                                (2.5) in an int variable.
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 18
+===== PAGE 15 =====
+        Conversion between Primitive Data Types
+
+
+❑The Java primitive data types are ranked, as shown here:
+
+
+                   double
+                   float
+                   long
+                   int
+                   short
+                   byte
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 19
+===== PAGE 16 =====
+        Conversion between Primitive Data Type
+
+
+❑Widening conversions are allowed.
+
+    ➢This is when a value of a lower-ranked data type is assigned to a variable of a higher-ranked
+      data type.
+
+❑Example:
+
+       double x;
+
+       int y = 10;
+
+        x = y;                     Widening Conversion
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 20
+===== PAGE 17 =====
+        Conversion between Primitive Data Types
+
+
+❑Narrowing conversions are not allowed.
+
+    ➢This is when a value of a higher-ranked data type is assigned to a variable of a lower-ranked
+      data type.
+
+❑Example:
+
+        int x;
+
+        double y = 2.5;
+
+        x = y;                                      Narrowing Conversion
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 21
+===== PAGE 18 =====
+        Conversion between Primitive Data Types
+
+
+❑Cast Operators
+
+   ➢Let you manually convert a value, even if it means that a narrowing conversion will take place.
+
+❑Example:
+
+
+              int x;
+
+              double y = 2.5;
+
+              x = (int) y;
+
+
+                    Cast Operator
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 22
+===== PAGE 19 =====
+Conversion between Primitive Data Types
+
+
+
+
+
+                                                                                                                                          Unit 3 - 23
+===== PAGE 20 =====
+        Conversion between Primitive Data Types
+
+
+❑Mixed Integer Operations
+
+   ➢When values of the byte or short data types are used in arithmetic expressions, they are
+       temporarily converted to int values.
+
+   ➢The result of an arithmetic operation using only a mixture of byte, short, or int values will always
+      be an int.
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 24
+===== PAGE 21 =====
+        Conversion between Primitive Data Types
+
+
+❑Mixed Integer Operations
+
+   ➢For example:
+
+    short a;                                           This statement will cause an
+    short b = 3;                                      error because the result of
+    short c = 7;                            b + c is an int. It cannot be
+    a = b + c;                                   assigned to a short variable.
+
+
+    a = (short)(b + c);
+
+                          To fix the statement, rewrite the
+                           expression using a cast operator.
+
+
+
+                                                                                                                                                                    Unit 3 - 25
+===== PAGE 22 =====
+        Conversion between Primitive Data Types
+
+
+❑Other Mixed Mathematical Expressions
+
+   ➢If one of an operator’s operands is a double, the value of the other operand will be converted to a
+       double.
+
+       ✓The result of the expression will be a double.
+
+   ➢If one of an operator’s operands is a float, the value of the other operand will be converted to a
+        float.
+
+       ✓The result of the expression will be a float.
+
+   ➢If one of an operator’s operands is a long, the value of the other operand
+         will be converted to a long.
+
+       ✓The result of the expression will be a long.
+
+
+
+
+                                                                                                                                                                    Unit 3 - 26
+===== PAGE 23 =====
+           Creating Named Constants with final
+
+
+❑Many programs have data that does not need to be changed.
+
+❑Littering programs with literal values can make the program hard do read and
+   maintain.
+
+❑Replacing literal values with constants remedies this problem.
+
+❑Constants allow the programmer to use a name rather than a value throughout the
+  program.
+
+❑Constants also give a singular point for changing those values when needed.
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 27
+===== PAGE 24 =====
+           Creating Named Constants with final
+
+
+❑Constants keep the program organized and easier to maintain.
+
+❑Constants are identifiers that can hold only a single value.
+
+❑Constants are declared using the keyword final.
+
+❑Constants need not be initialized when declared; however, they must be initialized
+  before they are used or a compiler error will be generated.
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 28
+===== PAGE 25 =====
+           Creating Named Constants with final
+
+
+❑Once initialized with a value, constants cannot be changed programmatically.
+
+❑By convention, constants are all uppercase and words are separated by the
+   underscore character.
+
+❑For example:
+
+
+
+
+                final double CAL_SALES_TAX = 0.0725;
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 29
+===== PAGE 26 =====
+                     Scope
+
+
+❑Scope refers to the part of a program that has access to a variable’s contents.
+
+❑Variables declared inside a method (like the main method) are called local variables.
+
+❑The scope of a local variable begins at the declaration of the variable and ends at
+   the end of the method in which it was declared.
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 30
+===== PAGE 27 =====
+      Scope
+
+
+
+
+
+What do you think happens here?
+
+
+
+
+
+                                                                                                              Unit 3 - 31
+===== PAGE 28 =====
+3.5: Comments
+
+
+
+
+
+                                                                                                Unit 3 - 32
+===== PAGE 29 =====
+                  Comments
+
+
+❑Comments are:
+
+   ➢notes of explanation that document lines or sections of a program.
+
+   ➢part of the program, but the compiler ignores them.
+
+    ➢intended for people who may be reading the source code.
+
+
+❑In Java, there are three types of comments:
+
+    ➢Single-line comments
+
+    ➢Multiline comments
+
+    ➢Documentation comments
+
+
+
+
+                                                                                                                                                                    Unit 3 - 33
+===== PAGE 30 =====
+                  Single-Line Comments
+
+
+
+
+               // PROGRAM: Comment1.java
+               // Written by John Doe
+               // This program calculates company payroll
+               // Last modification: 8/30/2019
+
+               public class Comment1
+                {
+                  public static void main(String[] args)
+                   {
+                     double payRate;         // Holds the hourly pay rate
+                     double hours;           // Holds the hours worked
+                     int employeeNumber;     // Holds the employee number
+
+                     // The Remainder of This Program is Omitted.
+                   }
+                }
+
+❑Place two forward slashes (//) where you want the comment to begin.
+
+   ➢The compiler ignores everything from that point to the end of the line.
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 34
+===== PAGE 31 =====
+              Multiline Comments
+
+
+
+  /*
+     PROGRAM: Comment2.java
+     Written by Jane Doe
+     This program calculates company payroll
+     Last modification: 8/31/2019
+  */
+  public class Comment2
+  {
+     public static void main(String[] args)
+     {
+        double payRate;      // Holds the hourly pay rate
+        double hours;        // Holds the hours worked
+        int employeeNumber;  // Holds the employee number
+
+        // The Remainder of This Program is Omitted.
+     }
+  }
+
+❑  Start with /* (a forward slash followed by an asterisk) and end with */ (an asterisk followed
+   by a forward slash).
+    ➢Everything between these markers is ignored.
+   ➢Can span multiple lines
+
+
+
+                                                                                                                                              Unit 3 - 35
+===== PAGE 32 =====
+                   Block Comments
+
+
+
+
+
+❑Many programmers use asterisks or other characters to draw borders or
+  boxes around their comments.
+
+❑This helps to visually separate the comments from surrounding code.
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 36
+===== PAGE 33 =====
+              Documentation Comments
+
+
+❑Any comment that starts with /** and ends with */ is considered a documentation
+  comment.
+
+
+
+❑You write a documentation comment just before:
+
+  ➢a class header, giving a brief description of the class.
+
+   ➢each method header, giving a brief description of the method.
+
+
+❑Documentation comments can be read and processed by a program
+  named javadoc, which comes with the JDK.
+
+
+
+
+                                                                                                                                                                    Unit 3 - 37
+===== PAGE 34 =====
+   Documentation Comments (cont’d.)
+
+
+/**
+ * This class creates a program that calculates company payroll.
+ */
+
+public class Comment3
+{
+   /**
+    * The main method is the program's starting point.
+    */
+
+   public static void main(String[] args)
+   {
+      double payRate;      // Holds the hourly pay rate
+      double hours;        // Holds the hours worked
+      int employeeNumber;  // Holds the employee number
+
+      // The Remainder of This Program is Omitted.
+   }
+}
+
+
+
+
+                                                                                                                                            Unit 3 - 38
+===== PAGE 35 =====
+          Documentation Comments (cont’d.)
+
+
+❑The purpose of the javadoc program is to read Java source code files and generate
+   attractively formatted HTML files that document the source code.
+
+
+
+❑To create the documentation, run the javadoc program with the source file as an
+   argument.         javadoc Comment3.java
+
+   ➢For example:
+
+
+❑The javadoc program will create index.html and several other documentation files in
+   the same directory as the input file
+
+
+
+
+                                                                                                                                                                    Unit 3 - 39
+===== PAGE 36 =====
+Documentation Comments (cont’d.)
+
+
+
+
+
+                                                                                                                                 Unit 3 - 40
+===== PAGE 37 =====
+3.6: Programming Style
+
+
+
+
+
+                                                                                                           Unit 3 - 41
+===== PAGE 38 =====
+                Programming Style
+
+
+❑Programming style refers to the way a programmer visually arranges a program’s
+   source code.
+
+❑When the compiler reads a program it:
+
+    ➢Processes it as one long stream of characters.
+
+    ➢Doesn’t care that each statement is on a separate line, or that spaces separate operators from
+       operands.
+
+   ➢Humans, on the other hand, find it difficult to read programs that aren’t written in a visually
+       pleasing manner.
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 42
+===== PAGE 39 =====
+          Programming Style
+
+
+
+
+
+      public class Compact {public static void main(String[]
+      args){int shares=220; double averagePrice=14.67;
+      System.out.println("There were "+ shares+" shares sold at
+      $"+averagePrice+ " per share.");}}
+
+
+
+
+
+Program Output
+
+There were 220 shares sold at $14.67 per share.
+
+
+
+
+
+                                                                                                                                              Unit 3 - 43
+===== PAGE 40 =====
+      Programming Style (cont’d.)
+
+
+
+      // This example is much more readable than Compact.java.
+
+      public class Readable
+      {
+         public static void main(String[] args)
+         {
+            int shares = 220;
+            double averagePrice = 14.67;
+
+            System.out.println("There were " + shares +
+                               " shares sold at $" +
+                               averagePrice + " per share.");
+         }
+      }
+
+Program Output
+
+There were 220 shares sold at $14.67 per share.
+
+
+
+
+
+                                                                                                                                             Unit 3 - 44
+===== PAGE 41 =====
+           Programming Style - Whitespace
+
+
+❑Although Java has strict syntax, whitespace characters are ignored by the compiler.
+
+❑Examples of whitespace characters are:
+
+   ➢Space
+
+   ➢Tab
+
+   ➢Newline
+
+   ➢Carriage return
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 45
+===== PAGE 42 =====
+           Programming Style – Indentation
+
+
+❑Each program should use proper indentation.
+
+
+
+❑Each block of code should indented a few spaces form its surrounding block (2 to 4
+   spaces are sufficient)
+
+
+
+❑NOTE: Try to avoid the use of tab has it can vary in size by application and devices.
+
+
+
+
+
+                                                                                                                                                                    Unit 3 - 46
+===== PAGE 43 =====
+Unit 3 - 80

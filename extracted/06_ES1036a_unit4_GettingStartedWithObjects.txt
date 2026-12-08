@@ -1,0 +1,655 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 4 -1
+Getting Started with Java Objects
+
+Object – String – Input and Output
+
+
+
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+       Unit 3: Java Fundamentals
+
+
+3.1: What is an object
+
+3.2: The String Object
+
+3.3: Input and Output
+
+
+
+
+
+                                                                                                                                          Unit 4 - 2
+===== PAGE 3 =====
+3.1: What is an object
+
+
+
+
+
+                                                                                                         Unit 4 - 3
+===== PAGE 4 =====
+              Object-Oriented Paradigm
+
+
+❑An attempt to resemble how we operate in real life
+
+❑Object = Thing
+
+❑Class = A concept or a type that things belong to
+
+❑Things (Objects) belong to the same concepts (Classes) when they share
+   similar properties and behavior
+
+
+
+
+
+                                                                                                                                                                     Unit 4 - 4
+===== PAGE 5 =====
+              Object-Oriented Paradigm
+
+
+❑An attempt to resemble how we operate in real life
+
+❑Object = Thing
+
+❑Class = A concept or a type that things belong to
+
+❑Things (Objects) belong to the same concepts (Classes) when they share
+   similar properties and behavior
+
+
+                        Data that describes        Means for us to interact with the object.
+                            the object                    Processing/Calculation that apply on the
+                                                           properties of the object in the form of
+                                               methods.
+
+
+
+
+                                                                                                                                                                     Unit 4 - 5
+===== PAGE 6 =====
+                      Classes
+
+
+❑In an object-oriented programming language, like Java, you create programs that
+  are made of objects.
+
+❑In software, an object has two capabilities:
+
+  ➢An object can store data.
+
+  ➢An object can perform operations.
+
+❑The data stored in an object are commonly called attributes or fields.
+
+❑The operations that an object can perform are called methods.
+
+
+
+
+
+                                                                                                                                                                     Unit 4 - 6
+===== PAGE 7 =====
+                Classes and Instances
+
+
+❑Many objects can be created from a class.
+
+❑Each object is independent of the others.
+
+
+
+
+
+                                                                                                                                                                     Unit 4 - 7
+===== PAGE 8 =====
+                   Objects & Classes
+
+
+To be able to understand/use real life object
+
+❑You need to have learnt the definition of the concept/class and stored it in your long-term
+  memory (equivalent to the hard-desk or secondary storage in a computer)
+
+   ➢In programming, you need to have the “.class” file stored somewhere on your hard-desk
+
+❑When you need it you bring to the working memory (equivalent to the RAM in a computer)
+
+   ➢In programming, you need to load the class from the hard-desk to the memory.
+
+❑Our brains organize real-life concepts into categories
+
+   ➢In programming, we organize classes into packages (directories)
+
+
+
+
+
+                                                                                                                                                                     Unit 4 - 8
+===== PAGE 9 =====
+                     Strings as Objects
+
+
+❑A primitive data type can only store data, as it has no other built-in capabilities.
+
+❑An object can store data and perform operations on that data.
+
+   ➢In addition to storing strings, String objects have numerous methods that perform operations on
+       the strings they hold.
+
+
+
+
+
+                                                                                                                                                                     Unit 4 - 9
+===== PAGE 10 =====
+       Simple Methods for Strings Objects
+
+
+Methods           Description with example
+
+length()            Returns the number of characters in this string.
+                      System.out.println(myString.length())//prints 9
+chartAt(index)      Returns the character at the specified index from this string.
+                      System.out.println(myString.charAt(3))//prints l; first index is 0
+concat(s1)         Returns a new string that concatenates this string with string s1.
+                      System.out.println(myString.concat(“!!!”))//prints Cool Java!!!
+toUpperCase()      Returns a new string with all letters in uppercase.
+                     System.out.println(myString.toUpperCase())//prints COOL JAVA!!!
+toLowerCase()      Returns a new string with all letters in lowercase.
+                     System.out.println(myString.toLowerCase())//prints cool java!!!
+trim()              Returns a new string without whitespace characters trimmed on both
+                      sides. System.out.println(myString.trim())//prints cool java!!!
+
+
+
+
+
+                                                                                                                                                          Unit 4 - 10
+===== PAGE 11 =====
+4.2: The String Object
+
+
+
+
+
+                                                                                                         Unit 4 - 11
+===== PAGE 12 =====
+                 The String Class
+
+
+❑Java has no primitive data type that holds a series of characters.
+
+❑The String class from the Java standard library is used for this purpose.
+
+❑In order to be useful, a variable must be created to reference a String object.
+
+
+                         String number;
+❑Notice the S in String is upper case.
+
+❑By convention, class names should always begin with an uppercase character.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 12
+===== PAGE 13 =====
+                 The String Class
+
+
+❑The Java Standard Library contains definitions of commonly used classes.
+
+❑The String class is one of them.
+
+❑Formal documentation for all Java predefined classes are available online,
+   click on this link to see the documentation page for the String class
+
+
+
+
+➢https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String
+   .html
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 13
+===== PAGE 14 =====
+                Classes and Instances
+
+
+❑Each instance of the String class contains different data.
+
+                   String city1 = "London";
+                   String city2 = "Toronto";
+
+                    System.out.println(city1); // London
+                    System.out.println(city2); // Toronto
+
+❑The instances are all share the same design.
+
+❑Each instance has all of the attributes and methods that were defined in the String
+   class.
+
+❑Classes are defined to represent a single concept or service.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 14
+===== PAGE 15 =====
+                Classes and Instances
+
+
+❑Classes are defined to represent a single concept or service.
+
+
+                    public class Student{
+                               String name;
+                                   int studentID;
+                           double grade;
+
+                            void displayInfo()
+                                       {
+                                     System.out.println(name + " " + grade);
+                                       }
+                                       }
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 15
+===== PAGE 16 =====
+        Primitive-Type Variables and Class-Type Variables
+
+
+❑Primitive variables actually contain the value that they have been assigned.
+
+                     int number = 25;
+
+❑The value 25 will be stored in the memory location associated with the variable
+  number.
+
+                The number variable holds
+                   the actual data with which     25
+                                it is associated
+
+❑Objects are not stored in variables, however.
+   Objects are referenced by variables.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 16
+===== PAGE 17 =====
+        Primitive-Type Variables and Class-Type Variables
+
+
+❑When a variable references an object, it contains the memory address of the object’s
+   location.
+
+❑Then it is said that the variable references the object.
+
+    String name = "Jane Doe";
+
+
+                                   A String object
+    The name variable
+    can hold the address    address
+     of a String object.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 17
+===== PAGE 18 =====
+             Classes and Instances (cont’d)
+
+
+❑In this example, we have one Class, String, creates three independent Objects,
+   person, pet, and favoriteColor.
+
+                     String person = "Jenny";
+                     String pet = "Fido";
+                     String favoriteColor = "Blue";
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 18
+===== PAGE 19 =====
+                 Creating a String Object
+
+
+❑A variable can be assigned a string literal.
+
+             String value = "Hello";
+
+
+❑String objects are the only objects that can be created in this way.
+
+❑A variable can be created using the new keyword.
+
+
+         String value = new String("Hello");
+
+
+
+❑This is the method that all other objects must use when they are created.
+
+
+
+                                                                                                                                                                    Unit 4 - 19
+===== PAGE 20 =====
+             Creating a String Object (cont’d.)
+
+
+❑The String class contains many methods that help with the manipulation of String objects.
+
+❑String objects are immutable, meaning that they cannot be changed.
+
+❑Many of the methods of a String object can create new versions of the object.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 20
+===== PAGE 21 =====
+             A Class is a data-type
+
+
+
+❑A Class is considered a non-primitive data-type
+
+❑We can define a variable of that type using the same syntax of defining a variable
+
+         data-type variable-name;
+
+
+❑  However, this variable would contain a reference to the memory location were the actual object is stored.
+
+❑Initially, the reference variable has a value of “null” (i.e. empty reference).
+
+❑An actual object is created using “new” keyword according to the syntax
+
+         new class-name();     // new Scanner(System.in);
+
+❑To store the location of the object in a reference variable we need to use the assignment operator “=”
+
+       variable-name = new class-name();
+
+      Scanner input = new Scanner(System.in);
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 21
+===== PAGE 22 =====
+               What happens in Memory?
+
+
+
+
+                                                                               x      5         int x = 5;
+
+
+                                                          A memory location
+                                                                                                   for an int (4 bytes) is
+                                                                             assigned the name
+                                                                             x and the value 5 is
+                                                                                  stored in it.
+
+
+
+Stores Local primitive variables (variables inside a program block)
+
+
+
+
+
+                                                                                                                                                                               Unit 4 - 22
+===== PAGE 23 =====
+               What happens in Memory?
+
+
+
+             String message = “Hello World”;
+equivalent
+             String message = new String(“Hello World”)
+
+
+
+
+                                Local reference variables (references to objects)
+
+
+           message     null
+
+
+         A reference type
+             variable is created in
+          memory and
+                initialized with the
+            value null
+
+
+
+                                                                                                                                                                                Unit 4 - 23
+===== PAGE 24 =====
+               What happens in Memory?
+
+
+
+             String message = “Hello World”;
+equivalent
+             String message = new String(“Hello World”)
+
+
+
+
+
+ Stores dynamic / Runtime variables;
+ in Java, whenever we create any
+ object, it is created in the heap                                   Reference: String@1234
+ space using new operator
+                                       Hello World
+
+
+
+                                             An object is created in the Heap area
+                                                                  of memory and a reference to its
+                                                       address is noted.
+
+
+
+
+
+                                                                                                                                                                                Unit 4 - 24
+===== PAGE 25 =====
+               What happens in Memory?
+
+
+
+             String message = “Hello World”;
+equivalent
+             String message = new String(“Hello World”)
+
+
+
+                                                                                  Reference: String@1234
+                                                                     Hello World
+        message     null
+
+
+
+
+
+                                                                                                                                                                                Unit 4 - 25
+===== PAGE 26 =====
+               What happens in Memory?
+
+
+
+             String message = “Hello World”;
+equivalent
+             String message = new String(“Hello World”)
+
+
+
+                                                                                  Reference: String@1234
+                                                                     Hello World
+    message   String@1234
+
+
+
+
+                         The reference to the object is stored
+                                    in the variable and now we can say
+                                  that the variable “message” refers to
+                               the object at String@1234
+
+
+
+
+
+                                                                                                                                                                                Unit 4 - 26
+===== PAGE 27 =====
+            What happens now?
+
+
+int x = 5;                                              x      5
+                                                            y      ?
+ int y = x;
+
+
+
+We look in memory
+what x is equal to                                             x      5
+and we set y equal                                                            y      5
+to it, in this case 5
+
+
+
+
+
+                                                                                                                                                          Unit 4 - 27
+===== PAGE 28 =====
+               What happens Now?
+
+
+
+        String message = “Hello World”;
+        String message2 = message
+
+
+
+                                                                             Reference: String@1234
+                                                                Hello World
+message    String@1234
+message2  ???
+
+
+
+  We look in memory                              NOTE: Remember that Strings
+   what message is                                         are immutable. If we change
+   equal to and we set                                 one object, a new object will
+   y equal to it, in this                                   have to be created
+   case String@1234
+
+
+
+                                                                                                                                                                      Unit 4 - 28
+===== PAGE 29 =====
+               What happens Now?
+
+
+
+        String message = “Hello World”;
+        String message2 = message
+
+
+
+                                                                             Reference: String@1234
+                                                                Hello World
+message    String@1234
+message2   String@1234
+
+
+
+                                               NOTE: Remember that Strings
+                                                            are immutable. If we change
+                                                   one object, a new object will
+                                                     have to be created
+
+
+
+
+
+                                                                                                                                                                      Unit 4 - 29
+===== PAGE 30 =====
+                 Strings as Objects (cont’d)
+
+
+❑The length() method of the String class returns and integer value that is equal to
+   the length of the string.
+
+                  int stringLength = cityName.length();
+
+
+
+❑The variable stringLength will contain 10 after this statement since the string
+   "Charleston" has 10 characters.
+
+
+
+❑Primitives can not have methods that can be run whereas objects can.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 35
+===== PAGE 31 =====
+                    Packages
+
+
+❑A folder that contains some classes, used for organization.
+
+❑A package is a group of related classes.
+
+❑The classes in the Java API are organized into packages.
+
+   ➢For example, the Scanner class is in the java.util package.
+
+❑Many of the API classes must be imported before they can be used. We will discuss
+  some of these next.
+
+                   The java.lang package is automatically imported into every Java program
+
+                   The pre-existing classes in Java are organized into packages in the
+                     Java Application Program Interface [API] Library.
+
+
+
+
+
+                                                                                                                                                                    Unit 4 - 36

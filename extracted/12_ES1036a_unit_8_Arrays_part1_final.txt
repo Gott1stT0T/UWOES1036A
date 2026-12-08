@@ -1,0 +1,1107 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 8
+Arrays – Part 1
+
+Introduction – Processing – Methods
+
+
+
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+                Unit 8: Arrays
+
+
+
+8.1: Introduction to Arrays
+
+8.2: Processing Array Contents
+
+8.3: Method Calls with Arrays
+
+8.4: Arrays of Objects (Part 2)
+
+8.5: Multi-Dimensional Arrays (Part 2)
+
+
+
+
+
+                                                                                                                                         Unit 8 - 2
+===== PAGE 3 =====
+8.1: Introduction to Arrays
+
+
+
+
+
+                                                                                                           Unit 8 - 3
+===== PAGE 4 =====
+                  Why Arrays?
+
+
+
+       Without an array                                                With an array
+
+
+     int hours1 = 40;                                      int[] hours = {40, 35, 38, 42, 30, 45};
+     int hours2 = 35;
+     int hours3 = 38;
+     int hours4 = 42;
+     int hours5 = 30;                                          40    35    38    42    30    45
+     int hours6 = 45;
+                                                                               0       1       2       3       4       5
+
+  One variable per value: no way to loop over them.                One name, numbered elements: a loop can reach them all.
+
+
+
+  Primitive variables are designed to hold only one value at a time.
+  An array is a list of data elements: a collection of like values that are indexed.
+  An array can store any type of data, but only one type of data at a time.
+
+
+
+
+
+                                                                                                                                                                       Unit 8 - 4
+===== PAGE 5 =====
+                       Creating an Array
+
+
+
+ // Step 1: declare a reference variable       numbers     address    holds the array's address
+ int[] numbers;
+
+
+                                                                                                                                                                       the array object (6 ints)
+ // Step 2: create the array (6 ints)
+ numbers = new int[6];
+                                                         0      0      0      0      0      0
+
+ // Or do both in one statement                          0        1        2        3        4        5
+ int[] numbers = new int[6];
+                                                                New elements start at 0 (0.0 for double, false for
+                                                                                Defaults
+                                                                                           boolean).
+
+
+                                                                                    The first index is 0; the last is 5, one less than the size.
+                                                                            Indexes
+
+
+
+
+An array is an object: numbers holds its address, just like a String variable holds the address of a String.
+
+
+
+
+
+                                                                                                                                                                    Unit 8 - 5
+===== PAGE 6 =====
+        What new Does: Reserving Space in the Heap
+
+
+                  Reference variable                               Element type + size
+
+
+                                                                         The type and size are used to load the right
+     int[] numbers = new int[6];        “blueprint”: 6 elements, each the size of an int.
+
+
+                                            Reserve space
+
+
+  Stack                                     Heap
+
+                                                                                            int[] object created by new
+    main's frame
+
+                                            0      0      0      0      0      0        length 6    6 ints × 4 bytes each   numbers
+
+                                                    0       1       2       3       4       5
+
+
+  new reserves space in the heap for the whole array, sets every element to its default (0), and returns the array's address.
+  The = stores that address in numbers. Without new there is no array: numbers has nothing to refer to.
+
+
+
+
+
+                                                                                                                                                                       Unit 8 - 6
+===== PAGE 7 =====
+                    Array Types and Sizes
+
+  You can declare an array reference and create it in the same statement.
+  Arrays may be of any type, but each array holds only one type.
+
+
+                                                                 Rules for the size
+  int[] numbers = new int[6];
+  float[] temperatures = new float[100];                          A literal, a constant, or a variable.                                                                                 Value
+  char[] letters = new char[41];
+  long[] units = new long[50];
+  double[] sizes = new double[1200];                                                                                     Must be a non-negative whole number.                                                                          Range
+
+
+The size can come from a constant:                                                                          Once created, an array can't grow or shrink.                                                                                     Fixed
+
+
+  final int ARRAY_SIZE = 6;
+  int[] numbers = new int[ARRAY_SIZE];
+                                                                                        Tip: a named constant makes the size easy to change and
+                                                                                reuse in loops.
+
+
+
+
+
+                                                                                                                                                                       Unit 8 - 7
+===== PAGE 8 =====
+                      Accessing Array Elements
+
+     Array name               Subscript (index)    An array is accessed by:
+                                       the reference name
+                            a subscript that identifies which element to access.
+   numbers[0] = 20;                             numbers[0] is read "numbers sub zero".
+
+
+
+
+         20            0            0            0            0            0
+
+           numbers[0]          numbers[1]          numbers[2]          numbers[3]          numbers[4]          numbers[5]
+
+Each element works like an ordinary variable: assign it, read it, print it or use it in an expression.
+
+
+
+
+
+                                                                                                                                                                       Unit 8 - 8
+===== PAGE 9 =====
+                    Example: ArrayDemo1
+
+
+
+import java.util.Scanner;                                                             Array elements can be treated as any other
+public class ArrayDemo1
+                                                                       variable.{
+   public static void main(String[] args)                        They are accessed by the same name and a
+   {
+                                                                             subscript: hours[0], hours[1], hours[2].      final int NUM_EMPLOYEES = 3;
+      int[] hours = new int[NUM_EMPLOYEES];                                                             Here every element gets its own statements.
+      Scanner keyboard = new Scanner(System.in);
+      System.out.println("Enter the hours worked by "
+                         + NUM_EMPLOYEES + " employees.");
+      System.out.print("Employee 1: ");
+                                                                                        Sample run
+      hours[0] = keyboard.nextInt();
+      System.out.print("Employee 2: ");
+      hours[1] = keyboard.nextInt();                                    Enter the hours worked by 3 employees.
+      System.out.print("Employee 3: ");                                 Employee 1: 40
+                                                                        Employee 2: 20      hours[2] = keyboard.nextInt();
+                                                                        Employee 3: 15      System.out.println("The hours you entered are:");
+                                                                        The hours you entered are:
+      System.out.println(hours[0]);
+                                                                      40
+      System.out.println(hours[1]);
+                                                                      20
+      System.out.println(hours[2]);                                                                      15
+   }
+}
+
+
+
+
+
+                                                                                                                                                                    Unit 8 - 9
+===== PAGE 10 =====
+                 Using a Loop to Process an Array
+
+
+     Without a loop                                            With a loop
+
+
+
+  System.out.print("Employee 1: ");              for (int i = 0; i < NUM_EMPLOYEES; i++)
+  hours[0] = keyboard.nextInt();                 {
+  System.out.print("Employee 2: ");                 System.out.print("Employee " + (i + 1) + ": ");
+  hours[1] = keyboard.nextInt();                    hours[i] = keyboard.nextInt();
+  System.out.print("Employee 3: ");              }
+  hours[2] = keyboard.nextInt();
+
+
+                                                           Each pass of the loop uses a different element:
+Works for 3 employees, but imagine 300.
+
+                                                   i = 0 → hours[0]    i = 1 → hours[1]    i = 2 → hours[2]
+
+They are accessed by the same name plus a subscript.
+Subscripts can be variables, such as for loop counters.
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 10
+===== PAGE 11 =====
+                    Example: ArrayDemo2
+
+
+                                                                            Create an array of 3 ints.import java.util.Scanner;                                           1
+public class ArrayDemo2
+{                                                                            The first loop reads a value into each element.
+   public static void main(String[] args)                           2
+   {
+      final int NUM_EMPLOYEES = 3;
+      int[] hours = new int[NUM_EMPLOYEES];                               The second loop prints each element.                                                                    3
+      Scanner keyboard = new Scanner(System.in);
+      System.out.println("Enter the hours worked by "
+                         + NUM_EMPLOYEES + " employees.");                                                                                        Sample run
+      for (int i = 0; i < NUM_EMPLOYEES; i++)
+      {
+                                                                        Enter the hours worked by 3 employees.
+         System.out.print("Employee " + (i + 1) + ": ");                                                                        Employee 1: 40
+         hours[i] = keyboard.nextInt();                               Employee 2: 20
+      }                                                                Employee 3: 15
+      System.out.println("The hours you entered are:");              The hours you entered are:
+                                                                      40      for (int i = 0; i < NUM_EMPLOYEES; i++)
+                                                                      20         System.out.println(hours[i]);
+                                                                      15
+   }
+}
+
+
+
+
+
+                                                                                                                                                                   Unit 8 - 11
+===== PAGE 12 =====
+                       Bounds Checking
+
+  Array indexes always start at zero and continue to (array length − 1).
+
+
+    int[] values = new int[10];
+
+  This array would have indexes 0 through 9.
+
+
+      0      0      0      0      0      0      0      0      0      0      ?     doesn't exist
+
+        0       1       2       3       4       5       6       7       8       9   values[10]
+
+  In for loops, it is typical to use i, j, and k as counting variables.
+   It might help to think of i as representing the word index.
+
+
+
+    for (int i = 0; i < 10; i++)                          i takes every valid index, 0 to 9.
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 12
+===== PAGE 13 =====
+                     Off-by-One Errors
+
+   It is very easy to be off-by-one when accessing arrays.
+
+
+     // This code has an off-by-one error.
+     int[] numbers = new int[100];
+     for (int i = 1; i <= 100; i++)
+        numbers[i] = 99;
+
+
+  Here, the equal sign allows the loop to continue on to index 100, where 99 is the last index.
+  This code would throw an ArrayIndexOutOfBoundsException:
+
+
+
+     Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException:
+     Index 100 out of bounds for length 100
+
+
+    Fix:     for (int i = 0; i < 100; i++)                See the full example on the next slide.
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 13
+===== PAGE 14 =====
+                   Example: InvalidSubscript
+
+
+                                                                                           Output
+/**
+ * This program uses an invalid subscript with an array.                                                                          I will attempt to store four numbers in a 3-
+ */                                                                        element array.
+public class InvalidSubscript                                            Now processing element 0
+{                                                                          Now processing element 1
+                                                                           Now processing element 2   public static void main(String[] args)
+                                                                           Now processing element 3
+   {
+                                                                           Exception in thread "main"
+      // Create an array with three elements.                                                                           java.lang.ArrayIndexOutOfBoundsException:
+      int[] values = new int[3];                                         Index 3 out of bounds for length 3
+                                                                         at
+      System.out.println("I will attempt to store four " +              InvalidSubscript.main(InvalidSubscript.java:17)
+                         "numbers in a 3-element array.");
+
+
+      for (int index = 0; index < 4; index++)
+      {                                                               values has indexes 0 to 2, but index < 4 lets index
+         System.out.println("Now processing element " + index);         reach 3.
+         values[index] = 10;                                                                      The program crashes on values[index] = 10; when
+      }
+                                                                            index is 3.   }
+}
+
+
+
+
+
+                                                                                                                                                                     Unit 8 - 14
+===== PAGE 15 =====
+                      Array Initialization
+
+ When relatively few items need to be initialized, an initialization list can be used to initialize the array.
+
+
+
+
+     int[] days = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+
+  The numbers in the list are stored in the array in order:
+
+
+      31      28      31      30      31      30      31      31      30      31      30      31
+
+        0         1         2         3         4         5         6         7         8         9         10        11
+
+      days[0] is assigned 31            days[1] is assigned 28           And so forth…
+
+      days[2] is assigned 31            days[3] is assigned 30
+
+
+    No new needed: Java counts the values to set the size (12 here). Example: see next slide.
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 15
+===== PAGE 16 =====
+                  Example: ArrayInitialization
+
+
+                                                                                                       Output
+/**
+ * This program shows an array being initialized.                                                                              Month 1 has 31 days.
+ */                                                                              Month 2 has 28 days.
+public class ArrayInitialization                                            Month 3 has 31 days.
+{                                                                             Month 4 has 30 days.
+   public static void main(String[] args)                                  Month 5 has 31 days.
+                                                                              Month 6 has 30 days.   {
+                                                                              Month 7 has 31 days.
+      final int MONTHS = 12;  // Number of months                                                                              Month 8 has 31 days.
+                                                                              Month 9 has 30 days.
+      // Create and initialize an array.                                    Month 10 has 31 days.
+      int[] days = { 31, 28, 31, 30, 31, 30,                               Month 11 has 30 days.
+                     31, 31, 30, 31, 30, 31 };                             Month 12 has 31 days.
+
+
+      // Display the days in each month.
+      for (int index = 0; index < MONTHS; index++)                                                                         The loop visits index 0 to 11 and prints
+      {                                                                                    days[index].
+         System.out.println("Month " + (index + 1) +
+                            " has " + days[index] + " days.");           Try it: save as ArrayInitialization.java and run it.
+      }
+   }
+}
+
+
+
+
+
+                                                                                                                                                                     Unit 8 - 16
+===== PAGE 17 =====
+                    Alternate Array Declaration
+
+
+
+   Two ways to declare                                          Watch out: several on one line
+
+
+ int[] numbers;             Typical
+                                                    int[] numbers, codes, scores;
+                                                    int numbers[], codes[], scores;
+ int numbers[];            Also allowed
+                                                                      Line 1: three arrays. int[] applies to every name.
+ Both declare an array of int. Prefer the first: the type int[] reads         Line 2: scores is just an int! Each name needs its own brackets.
+ as "array of int".
+
+
+
+
+
+Recommendation: always put the brackets on the type.
+
+
+
+
+
+                                                                                                                                                                   Unit 8 - 17
+===== PAGE 18 =====
+                      Check: Trace the Array
+
+
+                                                                                2. What is printed?
+  int[] a = new int[5];
+  for (int i = 0; i < 5; i++)
+     a[i] = i * 2;
+  a[4] = a[1] + a[2];
+  System.out.println(a[0] + " " + a[3] + " " + a[4]);
+
+                                                                                3. What if the loop used i <= 5?
+
+1. Fill in the array after the last assignment:
+
+
+
+
+
+      a[0]       a[1]       a[2]       a[3]       a[4]
+
+
+
+
+  Hint: trace one pass of the loop at a time and write each value in the boxes.
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 18
+===== PAGE 19 =====
+8.2: Processing Array Contents
+
+
+
+
+
+                                                                                                                Unit 8 - 19
+===== PAGE 20 =====
+                   Using Elements in Expressions
+
+  Processing data in an array is the same as any other variable; ++ and -- work the same.
+  Array elements can be used in relational operations and as loop conditions.
+
+
+In arithmetic and increments                                         In conditions
+
+
+
+  grossPay = hours[3] * payRate;                        if (cost[20] < cost[0])
+                                                         {
+  int[] score = {7, 8, 9, 10, 11};                         // statements
+  ++score[2];   // pre-increment                        }
+  score[4]++;   // post-increment
+                                                        while (value[count] != 0)
+                                                         {
+                                                           // statements
+before      7     8     9     10    11
+                                                         }
+
+after       7     8     10    10    12
+
+             0       1       2       3       4
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 20
+===== PAGE 21 =====
+                     Example: PayArray
+
+
+                                                                                                       Inside main. Loop 1 fills hours; loop 2 uses each element
+final int NUM_EMPLOYEES = 5;                                                                                                                         in a calculation.
+double payRate, grossPay;
+int[] hours = new int[NUM_EMPLOYEES];
+                                                                                                  Sample run
+Scanner keyboard = new Scanner(System.in);
+
+                                                                                       Employee #1: 10for (int index = 0; index < NUM_EMPLOYEES; index++)
+                                                                                       Employee #2: 20
+{                                                                                       Employee #3: 15
+   System.out.print("Employee #" + (index + 1) + ": ");                        Employee #4: 40
+   hours[index] = keyboard.nextInt();                                             Employee #5: 20
+                                                                                       Enter each employee's hourly rate: 15}
+                                                                                       Gross pay for each employee:
+                                                                                       Employee #1: $150.00
+System.out.print("Enter each employee's hourly rate: ");                       Employee #2: $300.00
+payRate = keyboard.nextDouble();                                                  Employee #3: $225.00
+                                                                                       Employee #4: $600.00
+                                                                                       Employee #5: $300.00
+System.out.println("Gross pay for each employee:");
+for (int index = 0; index < NUM_EMPLOYEES; index++)
+{
+   grossPay = hours[index] * payRate;
+   System.out.printf("Employee #%d: $%,.2f\n", (index + 1), grossPay);
+}
+
+
+
+
+
+                                                                                                                                                                   Unit 8 - 21
+===== PAGE 22 =====
+                      The length Field
+
+
+
+  double[] temperatures = new double[25];                               Don't mix them up
+  int size = temperatures.length;   // 25
+                                                                                             Array: a field
+
+Use length to bound a loop:                                                temperatures.length
+
+
+                                                                                                              String: a method
+  for (int i = 0; i < temperatures.length; i++)
+     System.out.println("Temperature " + i + ": "                                                                      name.length()
+                        + temperatures[i]);
+
+                                                                            No parentheses for arrays; parentheses for Strings.
+                  Arrays are objects with a public length field, fixed when the array is
+     Set once
+                   created.
+
+                   length − 1, so loop while i < length. Index subscripts  start at 0 and end at    Last index
+                 one less than the array length.
+
+
+ Prefer length over a hard-coded size: the loop stays correct if the array size changes.
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 22
+===== PAGE 23 =====
+                   Letting the User Choose the Size
+
+
+                                                                               The size comes from the user, so it's only known
+Scanner keyboard = new Scanner(System.in);                                                                              when the program runs.
+System.out.print("How many tests do you have? ");
+int numTests = keyboard.nextInt();
+                                                                                                     Sample run
+
+int[] tests = new int[numTests];
+                                                                                       How many tests do you have? 3
+                                                                                     Enter test score 1: 88
+for (int index = 0; index < tests.length; index++)
+                                                                                     Enter test score 2: 92
+{                                                                                    Enter test score 3: 75
+   System.out.print("Enter test score " + (index + 1) + ": ");
+                                                                                     Here are the scores you entered:   tests[index] = keyboard.nextInt();
+                                                                                       88
+}                                                                                       92
+                                                                                       75
+System.out.println();
+System.out.println("Here are the scores you entered:");
+for (int index = 0; index < tests.length; index++)
+   System.out.println(tests[index]);
+                                                                                                                                        Still fixed: once the array exists, its size can't
+                                                                                           change.
+
+
+
+
+
+                                                                                                                                                                  Unit 8 - 23
+===== PAGE 24 =====
+                    The Enhanced for Loop
+
+
+General form                                                                val takes each element in turn:
+
+
+  for (dataType elementVariable : array)                        3          6          9
+     statement;
+                                                                                      0            1            2
+
+
+Example
+
+                                                                                                     val = 3         val = 6         val = 9
+
+  int[] numbers = {3, 6, 9};
+  for (int val : numbers)                                                                    to read every element, in order, when you don't                                                                              Use it
+     System.out.println("The next value is " + val);                need the index.
+
+Output                                                                                       changing elements, skipping some, or knowing the                                                                                Not for
+                                                                                                                   position. READ ONLY, why?
+  The next value is 3
+  The next value is 6
+  The next value is 9
+
+                                                                                     val is a copy: val = 0; changes val, not the array.
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 24
+===== PAGE 25 =====
+                   Reassigning Array References
+
+
+1. Create a 10-element array                                       2. Reassign to a new 5-element array
+
+
+ int[] numbers = new int[10];                     numbers = new int[5];
+
+
+   numbers      address                               numbers      address                                                                                                                               old array: no references left, so it is garbage
+                                                                                                                                           collected
+
+
+    0    0    0    0    0    0    0    0    0    0               0    0    0    0    0    0    0    0    0    0
+
+
+
+                                                                0    0    0    0    0   new array
+
+An array reference can be assigned to another array of the same type.
+If the first (10-element) array no longer has a reference to it, it will be garbage collected.
+Reassigning doesn't resize an array: numbers now refers to a different one.
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 25
+===== PAGE 26 =====
+           Copying Arrays: Assignment Isn't a Copy
+
+
+
+ int[] array1 = {2, 4, 6, 8, 10};            array1 address                         one array, two names
+ int[] array2 = array1;   // not a copy!
+                                                                                     200     4      6      8    1000
+ array1[0] = 200;                                                                       0       1       2       3       4
+ array2[4] = 1000;                            array2 address
+
+
+
+                                                                                      Output
+
+
+                                                         The contents of array1:
+       This is not the way to copy an array.                      200 4 6 8 1000
+                                                         The contents of array2:
+                                                         200 4 6 8 1000
+
+
+
+
+Only the address is copied. Unlike a String, an array can be changed, so a change made through one name shows through the
+other (the SameArray program).
+
+
+
+
+
+                                                                                                                                                                   Unit 8 - 26
+===== PAGE 27 =====
+              Copying Arrays: Copy Each Element
+
+  You cannot copy an array by merely assigning one reference variable to another.
+  You need to copy the individual elements of one array to another.
+  This loop copies each element of firstArray to the matching element of secondArray.
+
+
+
+
+  int[] firstArray = {5, 10, 15, 20, 25};                 firstArray            5    10   15   20   25
+  int[] secondArray = new int[5];
+
+
+  for (int i = 0; i < firstArray.length; i++)
+     secondArray[i] = firstArray[i];                                                          secondArray            5    10   15   20   25
+
+
+
+
+
+ Two separate arrays. Changing secondArray[0] now leaves firstArray alone.
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 27
+===== PAGE 28 =====
+                     Comparing Arrays
+
+
+
+  int[] firstArray  = {2, 4, 6, 8, 10};
+  int[] secondArray = {2, 4, 6, 8, 10};
+  System.out.println(firstArray == secondArray);   // false
+
+
+                                                                   To compare contents:
+     firstArray             2    4    6    8    10
+
+                                                              boolean arraysEqual = true;
+                                                              int i = 0;
+                                                              if (firstArray.length != secondArray.length)
+    secondArray             2    4    6    8    10                                                                 arraysEqual = false;
+                                                              while (arraysEqual && i < firstArray.length)
+The == operator determines only whether array references point to the       {
+                                                                 if (firstArray[i] != secondArray[i])same array object.
+                                                                    arraysEqual = false;
+                                                                 i++;== compares addresses: are these the same array? Not: do they hold
+                                                             }
+the same values?
+
+  Check the lengths, then compare element by element. Stop at the first difference.
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 28
+===== PAGE 29 =====
+                      Check: Copy or Not?
+
+
+                                                      What are the three lines printed?
+int[] a = {1, 2, 3};
+int[] b = a;
+int[] c = new int[3];
+for (int i = 0; i < a.length; i++)
+   c[i] = a[i];
+
+
+b[0] = 50;
+c[1] = 70;
+
+
+System.out.println(a[0] + " " + a[1]);
+                                                                                  Hint: draw a, b and c with arrows to their arrays beforeSystem.out.println(a == b);
+                                                                    you trace the assignments.System.out.println(a == c);
+
+
+
+
+
+                                                                                                                                                                  Unit 8 - 29
+===== PAGE 30 =====
+8.3: Method Calls with Arrays
+
+
+
+
+
+                                                                                                               Unit 8 - 30
+===== PAGE 31 =====
+             Passing an Element vs. Passing the Array
+
+
+
+    Pass one element                                               Pass the whole array
+
+
+
+    public static void doubleIt(int n)                           public static void doubleAll(int[] arr)
+   {                                                           {
+      n = n * 2;                                                  for (int i = 0; i < arr.length; i++)
+   }                                                                  arr[i] = arr[i] * 2;
+                                                               }
+    doubleIt(numbers[0]);  // unchanged
+                                                                doubleAll(numbers);  // all doubled
+
+ When a single element is passed, it is handled like any
+                                               More often, you pass the entire array. The method gets a other variable: the method gets a copy of its value.
+                                                     copy of its address. You will want to write methods to
+                                                            process array data by passing the entire array, not just one
+                                                        element at a time.
+
+
+The "more to come" from Unit 7: arrays are mutable, so a method can change the caller's elements. It still can't make numbers refer to
+another array.
+
+
+
+
+
+                                                                                                                                                                   Unit 8 - 31
+===== PAGE 32 =====
+                   Passing an Array to a Method
+
+
+
+                                                                            showArray's frame                  main's frame
+  showArray(numbers);
+                                                                  array        address           numbers      address
+  public static void showArray(int[] array)
+  {
+     for (int i = 0; i < array.length; i++)
+        System.out.print(array[i] + " ");
+  }
+                                                               5    10    15   20   25   30   35    40
+
+                                                                            0      1      2      3      4      5      6      7
+
+                                                                                                                            one array object
+
+  Arrays are objects: their references are passed like any other object reference.
+  Only the address is copied into array; no new array is made.
+  Because the method uses array.length, it works for an array of any size.
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 32
+===== PAGE 33 =====
+                      Example: PassArray
+
+
+                                                                                   main creates an array of four 0s.
+public static void main(String[] args)                                      1
+{
+   final int ARRAY_SIZE = 4;
+   int[] numbers = new int[ARRAY_SIZE];                                                  getValues(numbers) passes the address.                                                                      2
+   getValues(numbers);
+   System.out.println("Here are the numbers that you entered:");
+   showArray(numbers);                                                                   getValues stores input in array[index]: main's array.
+}                                                                     3
+
+
+public static void getValues(int[] array)
+{                                                                                  Back in main, numbers holds the user's values.
+   Scanner keyboard = new Scanner(System.in);                                4
+   System.out.println("Enter a series of " + array.length + " numbers.");
+   for (int index = 0; index < array.length; index++)
+   {
+      System.out.print("Number " + (index + 1) + ": ");
+      array[index] = keyboard.nextInt();                                              before        0     0     0     0
+   }
+}
+                                                                                                       after         4     8     15    16
+public static void showArray(int[] array)
+{
+   for (int value : array)
+      System.out.print(value + " ");
+}
+
+
+
+
+
+                                                                                                                                                                     Unit 8 - 33
+===== PAGE 34 =====
+                    Check: What Is Printed?
+
+
+                                                                    Your prediction
+public static void change(int[] arr, int n)
+{
+   arr[0] = 99;
+   n = 99;
+   arr = new int[3];
+   arr[1] = 77;
+}
+
+
+public static void main(String[] args)
+{                                                                            Think about: which lines change main's array?
+   int[] data = {1, 2, 3};                                                                     Which change only the method's copies? What
+   int x = 5;                                                                        happens after arr = new int[3]?
+   change(data, x);
+   System.out.println(data[0] + " " + data[1] + " " + x);
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 8 - 34
+===== PAGE 35 =====
+                Finding the Highest and Lowest Values
+
+
+
+  int[] numbers = {5, 12, 3, 9};
+
+
+
+
+  int highest = numbers[0];                             int lowest = numbers[0];
+  for (int i = 1; i < numbers.length; i++)              for (int i = 1; i < numbers.length; i++)
+  {                                                     {
+      if (numbers[i] > highest)                              if (numbers[i] < lowest)
+        highest = numbers[i];                                  lowest = numbers[i];
+  }                                                     }
+
+
+                                       start                     i = 1                     i = 2                     i = 3
+
+numbers[i]              5           12           3           9
+                                                                                                       Start with numbers[0], not 0. If every value were
+highest                 5           12          12          12                negative, a highest starting at 0 would be wrong.
+
+lowest                  5           5           3           3
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 35
+===== PAGE 36 =====
+                  Summing and Averaging
+
+
+Sum: an accumulator                                        Average: sum, then divide
+
+
+
+  int total = 0;   // accumulator                      double total = 0;   // accumulator
+  for (int i = 0; i < units.length; i++)               double average;
+     total += units[i];                                for (int i = 0; i < scores.length; i++)
+                                                          total += scores[i];
+                                                       average = total / scores.length;units = {3, 5, 2}
+
+
+     0           3           8           10                 total is a double, so the division keeps the decimals.
+
+         start             +3             +5             +2
+
+
+
+
+  Same pattern with the enhanced for loop: for (int u : units)  total += u; (no index needed)
+
+
+
+
+
+                                                                                                                                                                      Unit 8 - 36
+===== PAGE 37 =====
+                    SalesData (1 of 3): main
+
+
+                                                              main reads like an outline. The array is passed topublic static void main(String[] args)
+{                                                                                      four methods.
+   Scanner input = new Scanner(System.in);
+   System.out.println("How many days do you have sales figures for?");
+   int days = input.nextInt();                                                     Read: create an array of size days and fill it.
+                                                                         1
+   double[] sales = new double[days];
+   for (int i = 0; i < days; i++)
+   {
+      System.out.print("Enter sales for day " + (i + 1) + ": ");                 Compute: each method receives sales and returns                                                                         2
+      sales[i] = input.nextDouble();                                               one value.
+   }
+   double total = getTotal(sales);
+                                                                                              Display: print the four results.
+   double average = getAverage(sales);                                     3
+   double highest = getHighest(sales);
+   double lowest = getLowest(sales);
+   System.out.printf("Total sales: %.2f%n", total);
+   System.out.printf("Average sales: %.2f%n", average);
+   System.out.printf("Highest sales: %.2f%n", highest);
+                                                                   Same design as SalesReport in Unit 7, but now every
+   System.out.printf("Lowest sales: %.2f%n", lowest);
+                                                                                            day's sales are kept, so we can find the highest and}
+                                                                                                     lowest.
+
+
+
+
+
+                                                                                                                                                                    Unit 8 - 37
+===== PAGE 38 =====
+          SalesData (2 of 3): getTotal and getAverage
+
+
+                                                                Reading the methods
+/** Returns the total of the values in sales. */
+public static double getTotal(double[] sales)
+                                                                                                               double[] sales receives main's array.
+{                                                                                          Parameter
+   double total = 0.0;
+   for (double value : sales)
+      total += value;
+                                                                                            an enhanced for: only reading, no
+   return total;                                                                   Loop
+                                                                                                        index needed.
+}
+
+
+/** Returns the average of the values in sales. */                                                                                                 getAverage calls getTotal instead of
+                                                                                       Reusepublic static double getAverage(double[] sales)                                                                                                          repeating the loop.
+{
+   return getTotal(sales) / sales.length;
+}
+
+
+                                                                                           Neither method changes the array; they only read
+                                                                                                                                                                     it and return a value.
+
+
+
+
+
+                                                                                                                                                                    Unit 8 - 38
+===== PAGE 39 =====
+           SalesData (3 of 3): getHighest and getLowest
+
+
+
+  /** Returns the highest value in sales. */                 /** Returns the lowest value in sales. */
+  public static double getHighest(double[] sales)            public static double getLowest(double[] sales)
+  {                                                           {
+     double highest = sales[0];                                 double lowest = sales[0];
+     for (int i = 1; i < sales.length; i++)                     for (int i = 1; i < sales.length; i++)
+     {                                                           {
+        if (sales[i] > highest)                                     if (sales[i] < lowest)
+           highest = sales[i];                                        lowest = sales[i];
+     }                                                           }
+     return highest;                                            return lowest;
+  }                                                           }
+
+
+
+Sample run
+
+
+  How many days do you have sales figures for?                          Total sales: 361.75
+  3                                                                     Average sales: 120.58
+  Enter sales for day 1: 120.50                                          Highest sales: 143.00
+  Enter sales for day 2: 98.25                                           Lowest sales: 98.25
+  Enter sales for day 3: 143.00
+
+
+
+
+
+                                                                                                                                                                        Unit 8 - 39

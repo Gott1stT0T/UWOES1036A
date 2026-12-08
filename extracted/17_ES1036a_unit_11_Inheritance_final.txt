@@ -1,0 +1,2590 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 11
+Inheritance and Polymorphism
+
+Inheritance – Overriding – Object –
+  Polymorphism – Abstract Classes –
+  Interfaces
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+    Unit 11: Inheritance and Polymorphism
+
+
+11.1: Class Inheritance
+      includes: the Object class, overriding, toString and equals
+11.2: Classes that Inherit from Subclasses
+
+11.3: Polymorphism
+
+11.4: Abstract Classes and Abstract Methods
+
+11.5: Interfaces
+
+
+
+
+
+                                                                                                                                              Unit 11 - 2
+===== PAGE 3 =====
+11.1: Class Inheritance
+
+
+
+
+
+                                                                                                             Unit 11 - 3
+===== PAGE 4 =====
+           Where Does toString Come From?
+
+
+❑In Unit 10, before we wrote toString, printing a                                                                   Stock xyzCompany = new Stock("XYZ", 9.62);
+   Stock gave Stock@15db9742.                            System.out.println(xyzCompany);
+
+❑Stock never defined a toString method. So where
+  did it come from?                                       Stock@15db9742
+❑println calls toString on any object we give it.
+                                                                                            Object
+
+                                                                               + toString() : String
+                                                                               + equals(obj : Object) : boolean
+  Answer: every class is an Object, and the Object class has a                     ...
+  toString method.
+                                                                                                                                          inherits toString
+  Stock inherits it. That is inheritance.
+
+                                                                                                      Stock
+
+
+
+
+
+                                                                                                                                                                      Unit 11 - 4
+===== PAGE 5 =====
+                  The Object Class
+
+
+❑All Java classes are directly or indirectly derived
+  from a class named Object.                                                 Object
+❑Object is in the java.lang package.
+                                                                                       extends Object
+❑Any class that does not specify the extends keyword                            (added for you)
+    is automatically derived from the Object class.
+
+                                                                      MyClass
+
+
+
+
+
+       public class MyClass
+                                                                                    Ultimately, every class is derived from the Object
+       {
+                                                                                               class.          // This class is derived from Object.
+       }
+
+
+
+
+
+                                                                                                                                                                      Unit 11 - 5
+===== PAGE 6 =====
+                  The Object Class
+
+
+❑Because every class is directly or indirectly derived from                                                                                              Object
+   the Object class:                                                                     + toString() : String
+   ➢every class inherits the Object class’s members.                   + equals(obj : Object) : boolean
+                                                                     + hashCode() : int
+   ➢example: toString and equals.                                  + getClass() ...
+
+❑In the Object class, the toString method returns a string
+   containing the object’s class name and a hash of its memory       MyClass a = new MyClass();
+   address.                                                                  MyClassSystem.out.println(a.toString());b = new MyClass();
+                                                                               System.out.println(a.equals(b));
+                                                                               System.out.println(a.equals(a));❑The equals method accepts the address of an object as its
+  argument and returns true if it is the same as the calling
+   object’s address.                                                     MyClass@15db9742
+                                                                          false
+                                                                          true
+
+
+
+
+
+                                                                                                                                                                      Unit 11 - 6
+===== PAGE 7 =====
+               Why Inheritance?
+
+❑Many classes share the same fields and               FinalExam                    CurvedActivity
+  methods.                                                 - score : double                   - score : double
+                                                                 - numQuestions : int               - rawScore : double
+❑Copying that code into every class means                                                                 + setScore(s : double) : void     + setScore(s : double) : void
+                                                                 + getScore() : double              + getScore() : double   fixing every copy when something                                                                 + getGrade() : char                + getGrade() : char
+                                                                 + getPointsEach() : double        + getRawScore() : double  changes.
+❑Inheritance: write the shared part once, in            Without inheritance: the orange methods are written twice
+  a general class.
+   ➢Specialized classes add only what is new,                                                           With inheritance: score, setScore, getScore and getGrade
+     and can change what they inherit.                       live in one class, GradedActivity, and both classes reuse them.
+
+
+
+
+
+                                                                                                                                                                      Unit 11 - 7
+===== PAGE 8 =====
+                What is Inheritance?
+
+Generalization vs. Specialization
+
+❑Real-life objects are typically specialized versions of other more
+                                                                                             Person   general objects.
+
+❑For instance: The term “person” describes a very general type of
+   people with numerous characteristics.
+
+❑Students and instructors are people
+   ➢They share the general characteristics of a person.                              Student                  Instructor
+   ➢However, they have special characteristics of their own: instructors             attends lectures, writes      conducts lectures, prepares
+       conduct lectures and prepare exams, and students attend lectures and             exams                   exams
+       write exams.
+
+❑Students and Instructors are specialized versions of a person.
+                                                                                                       general → specialized
+
+
+
+
+
+                                                                                                                                                                      Unit 11 - 8
+===== PAGE 9 =====
+                         Inheritance
+
+
+
+
+                                                                                       Contains those attributes and methods that are                                               Person
+                                                                                shared by all persons.
+
+
+
+
+
+                    Student                                                         Instructor
+
+
+
+Contains those attributes and methods that are specific to                       Contains those attributes and methods that are specific to
+a Student.                                                           an Instructor.
+
+
+
+
+
+                                                                                                                                                                   Unit 11 - 9
+===== PAGE 10 =====
+                The “is a” Relationship
+
+
+                                                                                                                                                 is a
+❑The relationship between a superclass and an inherited
+                                                                                 Student                     Person   class is called an “is a” relationship.
+  ➢A student “is a” person.
+                                                                                                                                                 is a  ➢An instructor “is a” person.
+  ➢A car “is a” vehicle.                                                             Instructor                     Person
+
+❑A specialized object has:
+                                                                                                                                                 is a   ➢all of the characteristics of the general object, plus
+   ➢additional characteristics that make it special.                           Car                         Vehicle
+
+❑In object-oriented programming, inheritance is used to
+   create an “is a” relationship among classes.
+
+                                                                                                         Test: can you say “a ___ is a ___”?
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 10
+===== PAGE 11 =====
+                The “is a” Relationship
+
+
+❑We can extend the capabilities of a class.
+
+❑Inheritance involves a superclass and a subclass.                                                                               Person
+  ➢The superclass is the general class and
+                                                                                                     superclass · base · parent
+   ➢the subclass is the specialized class.
+
+❑The subclass is based on, or extended from, the                                                                             extends
+   superclass.
+   ➢Superclasses are also called base classes, and
+   ➢subclasses are also called derived classes.
+                                                                                   Student
+❑The relationship of classes can be thought of as parent
+   classes and child classes.                                                            subclass · derived · child
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 11
+===== PAGE 12 =====
+                      Sub-Classing
+
+❑There are 2 aspects to inheritance:                                      Shape
+   ➢Sub-Classing (reusability)                                                    - x : int
+                                                                                             - y : int
+   ➢Sub-Typing (abstraction)                                                      + getX() : int
+                                                                                             + setX(x : int) : void
+                                                                                             + getY() : int❑The subclass inherits:                                                                                             + setY(y : int) : void
+   ➢Method’s definition and implementations
+   ➢Variable Declaration
+                                                                                        Circle                      Rectangle
+
+                                                                            - radius : double                  - length : double
+                                                                                                              - width : double
+                                                                            + getRadius() : double
+                                                                            + setRadius(r : double) : void     + getLength() : double
+                                                                                                              + setLength(l : double) : void
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 12
+===== PAGE 13 =====
+                     Sub-Classing
+
+
+                                                                            ShapeCircle c = new Circle();
+c.setX(5);                                                                           - x : int
+c.setY(10);                                                                         - y : int
+c.setRadius(7);                                                                   + getX() : int
+                                                                                           + setX(x : int) : void
+                                                                                           + getY() : int
+Rectangle r = new Rectangle();                                           + setY(y : int) : void
+r.setX(3);
+r.setY(7);
+r.setLength(18);
+                                                                                      Circle                      Rectangle
+
+                                                                         - radius : double                  - length : double
+                                                                                                            - width : double
+                                                                         + getRadius() : double
+                                                                         + setRadius(r : double) : void     + getLength() : double
+                                                                                                            + setLength(l : double) : void
+   inherited from Shape             defined in the subclass
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 13
+===== PAGE 14 =====
+                      Sub-Typing
+
+❑Allows us to treat objects of subclasses and                             Shape
+
+                                                                                             - x : int   those of a super-class as of the same type.
+                                                                                             - y : int
+   ➢For example, a reference to the super-class can                                                                                             + getX() : int
+       refer to any object of the subclass.                                          + setX(x : int) : void
+                                                                                             + getY() : int
+                                                                                             + setY(y : int) : void
+
+
+
+
+                                                                                        Circle                      Rectangle
+  Shape s = new Circle();
+                                                                            - radius : double                  - length : double
+                                                                                                              - width : double
+                                                                            + getRadius() : double
+                                     Circle                                   + setRadius(r : double) : void     + getLength() : double
+                                                                                                              + setLength(l : double) : void
+s     address                            x                 0
+
+                            y                 0
+
+                            radius          0.0
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 14
+===== PAGE 15 =====
+                          Inheritance
+
+❑The subclass inherits fields and methods from the superclass without any of them being
+   rewritten.
+❑New fields and methods may be added to the subclass.
+❑The Java keyword, extends, is used on the class header to define the subclass.
+
+
+
+      public class Circle extends Shape
+      public class Rectangle extends Shape                            subclass extends superclass
+      public class FinalExam extends GradedActivity
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 15
+===== PAGE 16 =====
+                      Sub-Typing
+
+
+                                                                            Shapepublic static void foo(Shape s)
+{                                                                                         - x : int
+   // Do something                                                                - y : int
+}
+                                                                                           + getX() : int
+                                                                                           + setX(x : int) : void
+Shape[] sAr = new Shape[5];                                                   + getY() : int
+                                                                                           + setY(y : int) : void
+sAr[0] = new Circle();
+sAr[1] = new Rectangle();
+
+foo(sAr[0]);
+foo(sAr[1]);                                                                    Circle                      Rectangle
+
+                                                                          - radius : double                  - length : double
+                                                                                                            - width : double
+                                                                          + getRadius() : double
+A Shape parameter or array element can refer to a Circle            + setRadius(r : double) : void     + getLength() : double
+or a Rectangle.                                                                                          + setLength(l : double) : void
+
+
+
+
+
+                                                                                                                                                                   Unit 11 - 16
+===== PAGE 17 =====
+                  Chains of Inheritance
+
+Every class sits somewhere below Object, so every object has toString and equals.
+
+
+                                                      Object
+
+
+
+
+
+             Shape                        String               Scanner                Stock              MyClass
+
+
+
+
+
+                                                            Circle is a Shape, which is an Object. String and Scanner are library classes; they        Circle               Rectangle
+                                                 extend Object too.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 17
+===== PAGE 18 =====
+             The GradedActivity Example
+
+
+A class that holds a numeric score and determines                                                    if (score >= 90)      -> 'A'
+a letter grade.                                       else if (score >= 80) -> 'B'
+                                                    else if (score >= 70) -> 'C'
+                                                    else if (score >= 60) -> 'D'
+                                                    else                  -> 'F'
+                     GradedActivity
+
+                                                                 how getGrade decides (full code next)     - score : double
+
+     + setScore(s : double) : void
+     + getScore() : double
+     + getGrade() : char
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 18
+===== PAGE 19 =====
+                    GradedActivity.java
+
+
+
+// A class that holds a grade for a graded activity.
+public class GradedActivity {
+   private double score;  // Numeric score                                                   GradedActivity
+
+   public void setScore(double s)    {                                       - score : double
+      score = s;
+   }                                                                     + setScore(s : double) : void
+   public double getScore()    {                                             + getScore() : double
+      return score;                                                                        + getGrade() : char
+   }
+   public char getGrade()    {
+      char letterGrade;  // To hold the grade
+
+      if (score >= 90)
+         letterGrade = 'A';
+      else if (score >= 80)
+         letterGrade = 'B';
+      else if (score >= 70)
+         letterGrade = 'C';
+      else if (score >= 60)
+         letterGrade = 'D';
+      else
+         letterGrade = 'F';
+
+      return letterGrade;
+   }
+}
+
+
+
+
+                                                                                                                                                                  Unit 11 - 19
+===== PAGE 20 =====
+                  GradeDemo.java
+
+
+
+import java.util.Scanner;
+// This program demonstrates the GradedActivity class.
+                                                                                 Sample run
+public class GradeDemo
+{                                                                        Enter a numeric test score: 89
+   public static void main(String[] args)                                     The grade for that test is B
+   {
+      double testScore;  // To hold a test score
+
+      // Create a Scanner object for keyboard input.                                 GradedActivity.java and GradeDemo.java go in the
+      Scanner keyboard = new Scanner(System.in);                                same folder.
+
+      // Create a GradedActivity object.
+      GradedActivity grade = new GradedActivity();
+
+      // Get a test score from the user.
+      System.out.print("Enter a numeric test score: ");
+      testScore = keyboard.nextDouble();
+
+      // Set the GradedActivity object's score.
+      grade.setScore(testScore);
+
+      // Display the letter grade for that score.
+      System.out.println("The grade for that test is "
+                        + grade.getGrade());
+   }
+}
+
+
+
+
+                                                                                                                                                                  Unit 11 - 20
+===== PAGE 21 =====
+            The GradedActivity Example
+
+
+                 GradedActivity
+                                                                  Contains those attributes and methods that are shared by all- score : double
+                                                      graded activities.
++ setScore(s : double) : void
++ getScore() : double
++ getGrade() : char
+
+
+
+                  FinalExam
+                                                                  Contains those attributes and methods that are specific to the
+- numQuestions : int                                       FinalExam class.
+- pointsEach : double
+- numMissed : int
+
++ FinalExam(questions : int, missed : int)
+                                                                                Inherits all non-private attributes and methods from the+ getPointsEach() : double
++ getNumMissed() : int                                     GradedActivity class.
+
+
+
+
+
+                                                                                                                                                                 Unit 11 - 21
+===== PAGE 22 =====
+                FinalExam.java: a Subclass
+
+
+
+public class FinalExam extends GradedActivity {
+   private int numQuestions;  // Number of questions
+   private double pointsEach; // Points for each question                                        GradedActivity
+   private int numMissed;     // Number of questions missed
+                                                                                        - score : double
+   // The constructor accepts as arguments the number of questions on the exam
+   // and the number of questions the student missed.                                                                                        + setScore(s : double) : void
+   public FinalExam(int questions, int missed) {                                                                                        + getScore() : double
+      double numericScore;  // To calculate the numeric score
+                                                                                        + getGrade() : char
+
+      numQuestions = questions;
+      numMissed = missed;
+
+      // Calculate the points for each question and
+      // the numeric score for this exam.                                                    FinalExam
+      pointsEach = 100.0 / questions;
+      numericScore = 100.0 - (missed * pointsEach);                                     - numQuestions : int
+                                                                                        - pointsEach : double
+      // Call the superclass's setScore method to set the numeric score.                                                                                        - numMissed : int
+      setScore(numericScore);
+   }
+                                                                                        + FinalExam(questions : int,   public double getPointsEach() {
+                                                                                             missed : int)      return pointsEach;
+   }                                                                                    + getPointsEach() : double
+   public int getNumMissed() {                                                          + getNumMissed() : int
+      return numMissed;
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 22
+===== PAGE 23 =====
+                 FinalExamDemo.java
+
+
+
+import java.util.Scanner;
+// This program demonstrates the FinalExam class, which inherits from the
+// GradedActivity class.                                                                  Sample run
+public class FinalExamDemo {
+   public static void main(String[] args)    {
+      int questions,  // Number of questions                                                How many questions are on
+          missed;     // Number of questions missed                                          the final exam? 20
+                                                                                      How many questions did the
+      // Create a Scanner object for keyboard input.                                          student miss? 3
+      Scanner keyboard = new Scanner(System.in);                                                                                     Each question counts 5.0 points.
+      // Get the number of questions on the final exam.                                       The exam score is 85.0
+      System.out.print("How many questions are on the final exam? ");                           The exam grade is B
+      questions = keyboard.nextInt();
+
+      // Get the number of questions the student missed.
+      System.out.print("How many questions did the student miss? ");
+      missed = keyboard.nextInt();
+
+      // Create a FinalExam object.
+      FinalExam exam = new FinalExam(questions, missed);
+                                                                     getScore and getGrade come from
+      // Display the test results.                                                              GradedActivity: inherited.
+      System.out.println("Each question counts " + exam.getPointsEach() + " points.");
+      System.out.println("The exam score is " + exam.getScore());
+      System.out.println("The exam grade is " + exam.getGrade());
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 23
+===== PAGE 24 =====
+                Inheritance, Fields and Methods
+
+
+❑Members of the superclass that are marked                                                                                        FinalExam object
+   private:
+                                                  exam     address            from GradedActivity (private)
+  ➢are not inherited by the subclass,
+                                                                                    score            85.0
+   ➢exist in memory when the object of the subclass is
+      created
+  ➢may only be accessed from the subclass by public                                  numQuestions       20
+      methods of the superclass.                                                         pointsEach        5.0
+❑Members of the superclass that are marked public:                           numMissed          3
+  ➢are inherited by the subclass, and
+  ➢may be directly accessed from the subclass.
+
+
+                                                         score is in the object, but only setScore and getScore
+                                                                        can reach it.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 24
+===== PAGE 25 =====
+                Inheritance, Fields and Methods
+
+❑When an instance of the subclass is created, the non-private methods of the superclass are
+  available through the subclass object.
+
+
+      FinalExam exam = new FinalExam(50, 7);                     Score = 85.0
+      exam.setScore(85.0);
+      System.out.println("Score = " + exam.getScore());
+
+
+❑Non-private methods and fields of the superclass are available in the subclass.
+
+
+
+
+      setScore(numericScore);   // inside FinalExam's constructor
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 25
+===== PAGE 26 =====
+                 Inheritance and Constructors
+
+❑Constructors are not inherited.
+                                                       SubClass1 obj = new SubClass1();
+❑When a subclass is instantiated, the superclass
+   default constructor is executed first.
+                                                           1   SuperClass1 constructor
+❑Example: See next slide.
+
+                                                           2   SubClass1 constructor
+
+
+
+                                                                                “Default” constructor here: the superclass no-arg
+                                                                                           constructor.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 26
+===== PAGE 27 =====
+       Inheritance and Constructors: ConstructorDemo1
+
+
+SuperClass1.java                                                                   ConstructorDemo1.java
+
+  public class SuperClass1                                              public class ConstructorDemo1
+  {                                                                   {
+     // Constructor                                                        public static void main(String[] args)
+     public SuperClass1()                                                                        {
+     {                                                                            SubClass1 obj = new SubClass1();
+        System.out.println("This is the superclass constructor.");                                                                         }
+     }
+                                                                     }
+  }
+
+                                                                                Output
+
+SubClass1.java                                                         This is the superclass constructor.
+                                                                    This is the subclass constructor.
+  public class SubClass1 extends SuperClass1
+  {
+     // Constructor
+     public SubClass1()                                                        The three files go in the same folder.
+     {
+        System.out.println("This is the subclass constructor.");
+     }
+  }                                                                           The superclass constructor runs first, even though we only
+                                                                             created a SubClass1.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 27
+===== PAGE 28 =====
+             The Superclass’s Constructor
+
+❑The super keyword refers to an object’s superclass.
+❑The superclass constructor can be explicitly called from the subclass by using the super
+  keyword.
+❑Example: next slides.
+
+
+
+       public SubClass2() {
+          super(10);    // Call the superclass constructor.                                                                                     Without super(...), Java calls the no-arg
+          ...
+                                                                                                superclass constructor for you.       }
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 28
+===== PAGE 29 =====
+       The Superclass’s Constructor: Automatic Call
+
+
+SuperClass2.java                                                                       ConstructorDemo2.java
+
+  public class SuperClass2 {                                                public class ConstructorDemo2 {
+     // No-arg constructor                                                     public static void main(String[] args) {
+     public SuperClass2() {                                                                               SubClass2 obj = new SubClass2();
+        System.out.println("This is the superclass no-arg constructor.");
+                                                                           }     }
+  }                                                                      }
+
+
+                                                                                   Output
+SubClass2.java
+
+                                                                         This is the superclass no-arg
+  public class SubClass2 extends SuperClass2 {
+                                                                         constructor.     // Constructor
+     public SubClass2() {                                                  This is the subclass constructor.
+        // super(); is added here automatically
+        System.out.println("This is the subclass constructor.");
+     }
+  }
+
+                                                            No super(...) written: Java calls the no-arg
+                                                                                         superclass constructor.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 29
+===== PAGE 30 =====
+         The Superclass’s Constructor: super(10)
+
+
+SuperClass2.java                                                                                   ConstructorDemo2.java
+
+
+  public class SuperClass2 {                                                                            public class ConstructorDemo2 {
+     // No-arg constructor                                                                                  public static void main(String[] args) {
+                                                                                                                    SubClass2 obj = new SubClass2();     public SuperClass2() {
+                                                                                                              }
+        System.out.println("This is the superclass no-arg constructor.");                                                                                                            }
+     }
+     // Constructor #2
+     public SuperClass2(int arg) {
+        System.out.println("The following argument was passed to the superclass " +                                                                                              Output
+                           "constructor: " + arg);
+     }
+  }                                                                                         The following argument was
+                                                                                           passed to the superclass
+                                                                                           constructor: 10
+                                                                                          This is the subclass constructor.
+SubClass2.java
+
+
+  public class SubClass2 extends SuperClass2 {
+     // Constructor
+     public SubClass2() {
+        super(10);    // Call the superclass constructor.
+                                                                                        The no-arg constructor does not run:
+        System.out.println("This is the subclass constructor.");                     super(10) chose the other one.
+     }
+  }
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 30
+===== PAGE 31 =====
+              Calling The Superclass Constructor
+
+❑If a parameterized constructor is defined in the superclass,
+   ➢the superclass must provide a no-arg constructor, or
+   ➢subclasses must provide a constructor, and it must call a superclass constructor.
+❑Calls to a superclass constructor must be the first java statement in the subclass constructors.
+
+
+
+
+If SuperClass2 had only SuperClass2(int arg), this
+SubClass2 would not compile:
+  public class SubClass2 extends SuperClass2 {                     SubClass2.java:2: error: constructor SuperClass2 in
+     public SubClass2() {                                          class SuperClass2 cannot be applied to given types;
+        System.out.println("This is the subclass                      public SubClass2() {
+  constructor.");                                                                          ^
+     }                                                               required: int
+  }                                                                   found:    no arguments
+                                                                      reason: actual and formal argument lists differ
+                                                                       in length
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 31
+===== PAGE 32 =====
+          Check: Inheritance and Constructors
+
+
+                                                                  1. What does new Car(); display?
+public class Vehicle {
+   public Vehicle() {
+      System.out.println("Vehicle");
+   }
+}
+public class Car extends Vehicle {
+   public Car() {
+      System.out.println("Car");                       2. Can a FinalExam method use score = 100; directly? Why?
+   }
+}
+
+
+
+
+                                                                  3. If Vehicle had only Vehicle(int wheels), what must Car’s
+                                                                constructor do?
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 32
+===== PAGE 33 =====
+               Overriding Superclass Methods
+
+❑A subclass may have a method with the same                          GradedActivity
+  signature as a superclass method.                       + setScore(s : double) : void
+                                                                + getScore() : double
+❑The subclass method overrides the superclass           + getGrade() : char
+  method.
+❑This is known as method overriding.
+                                                                                      CurvedActivity
+❑Example: next slide.
+                                                                + setScore(s : double) : void
+                                                                + getRawScore() : double
+
+
+
+                                                            Same signature: CurvedActivity’s version replaces
+                                                                                                                                   it for CurvedActivity objects.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 33
+===== PAGE 34 =====
+          CurvedActivity.java: Overriding setScore
+
+
+
+public class CurvedActivity extends GradedActivity {
+   private double rawScore;     // Unadjusted score
+   private double percentage;   // Curve percentage                                             GradedActivity
+
+   public CurvedActivity(double percent) {                                              - score : double
+      percentage = percent;
+      rawScore = 0.0;                                                                                        + setScore(s : double) : void
+   }                                                                                        + getScore() : double
+/* The setScore method overrides the superclass setScore method. This version
+                                                                                        + getGrade() : char
+ * accepts the unadjusted score as an argument. That score is multiplied by the
+ * curve percentage and the result is sent as an argument to the superclass's
+ * setScore method.
+ */
+   @Override
+   public void setScore(double s) {                                                             CurvedActivity
+      rawScore = s;
+      super.setScore(rawScore * percentage);                                            - rawScore : double
+   }                                                                                        - percentage : double
+
+   public double getRawScore() {                                                                                        + CurvedActivity(percent : double)
+      return rawScore;
+                                                                                        + setScore(s : double) : void   }
+                                                                                        + getRawScore() : double
+                                                                                        + getPercentage() : double   public double getPercentage()
+   {
+      return percentage;
+   }
+}
+                                                                                                  GradedActivity code: slide 19
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 34
+===== PAGE 35 =====
+                CurvedActivityDemo.java
+
+
+
+import java.util.Scanner;
+public class CurvedActivityDemo {
+   public static void main(String[] args) {                                                 Sample run
+      double score,        // Raw score
+             curvePercent; // Curve percentage
+                                                                                      Enter the student's raw
+      Scanner keyboard = new Scanner(System.in);                                            numeric score: 87
+                                                                                      Enter the curve percentage: 1.06
+      // Get the unadjusted exam score.                                                    The raw score is 87.0 points.
+      System.out.print("Enter the student's raw numeric score: ");                                                                                     The curved score is 92.22
+      score = keyboard.nextDouble();
+                                                                                     The exam grade is A
+      // Get the curve percentage.
+      System.out.print("Enter the curve percentage: ");
+      curvePercent = keyboard.nextDouble();
+
+      // Create a CurvedActivity object.
+      CurvedActivity curvedExam = new CurvedActivity(curvePercent);
+      // Set the exam score.                                                  setScore here runs CurvedActivity’s
+      curvedExam.setScore(score);
+                                                                                                           version.
+      // Display the test results.
+      System.out.println("The raw score is " + curvedExam.getRawScore() + " points.");
+      System.out.println("The curved score is " + curvedExam.getScore());
+      System.out.println("The exam grade is " + curvedExam.getGrade());
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 35
+===== PAGE 36 =====
+             Overriding Superclass Methods
+
+
+                 GradedActivity
+
+- score : double
+
++ setScore(s : double) : void
++ getScore() : double
++ getGrade() : char
+
+
+
+                 CurvedActivity
+
+- rawScore : double
+- percentage : double
+
++ CurvedActivity(percent : double)                           This method is a more specialized version of the setScore method
++ setScore(s : double) : void                                    in the superclass, GradedActivity.
++ getRawScore() : double
++ getPercentage() : double
+
+
+
+
+
+                                                                                                                                                               Unit 11 - 36
+===== PAGE 37 =====
+               Overriding Superclass Methods
+
+
+❑Recall that a method’s signature consists of:
+                                                                      @Override
+   ➢the method’s name                                              public void setscore(double s)
+   ➢the data types of the method’s parameters in the order that
+       they appear.
+                                                                     error: method does not override or
+❑A subclass method that overrides a superclass method must       implement a method from a supertype                                                                        @Override
+   have the same signature as the superclass method.                  ^
+
+❑An object of the subclass invokes the subclass’s version of the
+   method, not the superclass’s.
+                                                                               Typo: lowercase setscore. Without @Override, it
+❑The @Override annotation should be used just before the        would quietly become a new method.
+   subclass method declaration.
+   ➢This causes the compiler to display an error message if the
+      method fails to correctly override a method in the superclass.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 37
+===== PAGE 38 =====
+               Overriding Superclass Methods
+
+❑A subclass method can call the overridden superclass method via the super keyword.
+
+
+
+      super.setScore(rawScore * percentage);
+
+
+❑There is a distinction between overloading a method and overriding a method.
+❑Overloading is when a method has the same name as one or more other methods, but with a
+   different signature.
+❑When a method overrides another method, however, they both have the same signature.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 38
+===== PAGE 39 =====
+               Overriding Superclass Methods
+
+❑Both overloading and overriding can take place in an inheritance relationship.
+❑Overriding can only take place in an inheritance relationship.
+❑Example: See next slide.
+
+
+
+
+
+        Overloading                                                      Overriding
+
+ Same name, different parameter list                 Same signature
+ Same class, or superclass and subclass                      Subclass replaces a superclass method
+  Java picks by the arguments                            Java picks by the object
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 39
+===== PAGE 40 =====
+        Overriding and Overloading: ShowValueDemo
+
+
+SuperClass3.java                                                                   ShowValueDemo.java
+
+  public class SuperClass3 {                                                           public class ShowValueDemo {
+     public void showValue(int arg) {                                                   public static void main(String[] args) {
+                                                                                                 SubClass3 myObject = new SubClass3();        System.out.println("SUPERCLASS: The int argument was " + arg);
+                                                                                                 myObject.showValue(10);      // Pass an int.
+     }                                                                                                 myObject.showValue(1.2);     // Pass a double.
+     public void showValue(String arg) {                                                   myObject.showValue("Hello"); // Pass a String.
+        System.out.println("SUPERCLASS: The String argument was " + arg);          }
+     }                                                                                  }
+  }
+
+                                                                                    Output
+SubClass3.java
+                                                                                SUBCLASS: The int argument was 10
+  public class SubClass3 extends SuperClass3 {                                 SUBCLASS: The double argument was 1.2
+     // This method overrides one of the superclass methods.                   SUPERCLASS: The String argument was Hello
+     @Override
+     public void showValue(int arg) {
+        System.out.println("SUBCLASS: The int argument was " + arg);
+     }                                                                                          overrides                   overloads
+     // This method overloads the superclass methods.
+     public void showValue(double arg) {
+        System.out.println("SUBCLASS: The double argument was " + arg);
+     }                                                          showValue("Hello") runs the inherited String
+  }                                                                                             version.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 40
+===== PAGE 41 =====
+         Preventing a Method from Being Overridden
+
+❑The final modifier will prevent the overriding of
+                                                       public final void message()
+  a superclass method in a subclass.
+❑If a subclass attempts to override a final method,     In a subclass Child:
+   the compiler generates an error.                                                                  public void message() {
+                                                                    System.out.println("Child message");
+❑This ensures that a particular superclass method       }
+    is used by subclasses rather than a modified
+   version of it.                                                  Child.java:2: error: message() in Child
+                                                                    cannot override message() in Parent
+                                                                       public void message() {
+                                                                                 ^
+                                                                     overridden method is final
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 41
+===== PAGE 42 =====
+                 The toString Method
+
+❑All objects have a toString method (inherited from        System.out.println(xyzCompany);
+   Object) that returns the class name and a hash of the
+  memory address of the object.                                       without toString
+
+❑We can override the default method with our own to       Stock@15db9742
+   print out more useful information.
+
+                                                                               with toString
+
+
+     @Override                                                Trading symbol: XYZ
+     public String toString()                                   Share price: 9.62
+     {
+        // Create a string describing the stock.
+        String str = "Trading symbol: " + symbol +
+                     "\nShare price: " + sharePrice;
+                                                            Same signature as Object’s toString(): a true
+        return str;
+                                                                                   override.     }
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 42
+===== PAGE 43 =====
+                 The equals Method
+
+
+❑When the == operator is used with reference                                              Stock
+   variables, the memory address of the objects are                                                   stock1    address            symbol     "GMX"
+  compared.
+                                                                                           price       55.3
+❑The contents of the objects are not compared.
+
+❑All objects have an equals method (inherited from
+   Object).                                                                                              Stock
+                                                   stock2    address            symbol     "GMX"❑The default operation of the equals method is to
+  compare memory addresses of the objects (just like                                 price       55.3
+   the == operator).                                                                    Same contents, different addresses:
+
+                                                            stock1 == stock2   is false
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 43
+===== PAGE 44 =====
+                 The equals Method
+
+❑The Stock class has an equals method.
+❑If we try the following:
+
+
+       Stock stock1 = new Stock("GMX", 55.3);
+       Stock stock2 = new Stock("GMX", 55.3);
+       if (stock1 == stock2) // This is a mistake!
+          System.out.println("The objects are the same.");
+       else
+          System.out.println("The objects are not the same.");
+
+
+       Output
+
+       The objects are not the same.                                                                     only the addresses of the objects are compared
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 44
+===== PAGE 45 =====
+                 The equals Method
+
+❑Compare objects by their contents rather than by their memory addresses.
+❑Instead of simply using the == operator to compare two Stock objects, we should use the
+  equals method.
+
+  public boolean equals(Stock object2)
+  {
+     boolean status;                                                                           String: Strings are objects too: compare them
+                                                                                               with equals, not ==.
+     if (symbol.equals(object2.symbol) &&
+         sharePrice == object2.sharePrice)
+        status = true;  // Yes, the objects are equal.
+     else
+        status = false; // No, the objects are not equal.
+
+                                                                                               Private: Inside Stock, object2.symbol can     // Return the value in status.
+     return status;                                                       be used even though symbol is private.
+  }
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 45
+===== PAGE 46 =====
+        The equals Method: StockCompare.java
+
+
+
+/**                                                                                         Output
+ * This program uses the Stock class's equals
+ * method to compare two Stock objects.                                                                         Both objects are the same.
+ */
+public class StockCompare
+{
+   public static void main(String[] args)                                        Uses the Stock class with the equals method added.
+   {                                                                                       Both files go in the same folder.
+      // Create two Stock objects with the same values.
+      Stock company1 = new Stock("XYZ", 9.62);
+      Stock company2 = new Stock("XYZ", 9.62);
+
+      // Use the equals method to compare the objects.
+      if (company1.equals(company2))
+         System.out.println("Both objects are the same.");
+      else
+         System.out.println("The objects are different.");
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 46
+===== PAGE 47 =====
+                 Overriding or Overloading?
+
+
+❑Object’s version: equals(Object obj)
+                                                                 @Override
+❑Our version: equals(Stock object2)                  public boolean equals(Stock object2)
+
+❑Different parameter type, so a different signature: our
+  method overloads equals, it does not override it.            Stock.java:26: error: method does not
+                                                                   override or implement a method from a
+                                                                   supertype
+❑It works when we pass a Stock. A true override comes in        @Override
+   11.3, after casting.                                                ^
+
+
+
+                                                           @Override catches it: the signatures do not match.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 47
+===== PAGE 48 =====
+                    Protected Members
+
+❑Protected members of class:                                                                       public class GradedActivity2 {
+  ➢may be accessed by methods in a subclass, and               protected...       double score;
+                                                                       }
+  ➢by methods in the same package of the class.              public class FinalExam2 extends GradedActivity2 {
+                                                                          public void curve() {
+                                                                             score = score + 5;   // allowed: protected❑Java provides a third access specification,
+                                                                          }
+                                                                       }   protected.
+❑A protected member’s access is somewhere
+  between private and public.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 48
+===== PAGE 49 =====
+                    Protected Members
+
+
+❑Using protected instead of private makes some tasks easier.
+
+❑However, any class that is derived from the class, or is in the same package, has unrestricted access to the
+   protected member.
+
+❑It is always better to make all fields private and then provide public methods for accessing those fields.
+
+❑If no access specifier for a class member is provided, the class member is given package access by
+   default.
+  ➢Any method in the same package may access the member.
+
+
+
+
+
+        private             package (none)            protected                public
+
+                                                                       least access → most access
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 49
+===== PAGE 50 =====
+                   Access Specifiers
+
+
+Accessible to ...
+
+
+                              Subclass inside the    All other classes inside                               Subclass outside the       All other classes
+      Access Modifier                                                         Access Modifier
+                          same package?       the same package?                                  package?         outside the package?
+
+
+ default (no modifier)           Yes                   Yes          default (no modifier)         No               No
+
+ public                            Yes                   Yes          public                            Yes                   Yes
+
+ protected                        Yes                   Yes          protected                        Yes               No
+
+ private                     No               No          private                     No               No
+
+
+
+  Outside the package, protected still reaches subclasses, but not other classes.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 50
+===== PAGE 51 =====
+             Check: Overriding and Object
+
+
+                                                                  1. What does System.out.println(new Dog().speak()); display?public class Pet {
+   public String speak() {
+      return "...";
+   }
+}
+public class Dog extends Pet {
+   @Override
+   public String speak() {
+                                                                  2. Which speak method in Dog overrides, and which overloads?      return "Woof";
+   }
+   public String speak(int n) {
+      return "Woof x" + n;
+   }
+}
+
+                                                                  3. What does System.out.println(new Pet()); display?
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 51
+===== PAGE 52 =====
+11.2: Classes that Inherit from Subclasses
+
+
+
+
+
+                                                                                                                                     Unit 11 - 52
+===== PAGE 53 =====
+                  Chains of Inheritance
+
+❑A superclass can also be derived from another                                                                                     Object
+   class.
+❑PassFailExam is a PassFailActivity, which is a
+  GradedActivity, which is an Object.
+                                                                                 GradedActivity
+
+
+
+
+                                                                                        PassFailActivity
+
+
+
+
+ A PassFailExam object has everything from all three classes above
+    it.                                                                          PassFailExam
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 53
+===== PAGE 54 =====
+                     PassFailActivity.java
+
+
+// This class holds a numeric score and determines whether it is passing or failing.                     GradedActivitypublic class PassFailActivity extends GradedActivity {
+   private double minPassingScore;  // Minimum passing score
+                                                                                   - score : double
+   public PassFailActivity(double mps)
+   {                                                                               + setScore(s : double) : void
+      minPassingScore = mps;                                                           + getScore() : double
+   }                                                                               + getGrade() : char
+
+   /**
+    * The getGrade method returns a letter grade determined from the score field.
+    * This method overrides the getGrade method in the superclass.
+    */
+   @Override                                                                                        PassFailActivity
+   public char getGrade()
+   {                                                                               - minPassingScore : double
+      char letterGrade; // To hold the letter grade
+                                                                                   + PassFailActivity(mps : double)
+      if (getScore() >= minPassingScore)                                                + getGrade() : char
+         letterGrade = 'P';
+      else
+         letterGrade = 'F';
+                                                                                                  GradedActivity code: slide 19
+      return letterGrade;
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 54
+===== PAGE 55 =====
+                   PassFailExam.java
+
+
+
+
+public class PassFailExam extends PassFailActivity {
+   private int numQuestions;  // Number of questions                                                      GradedActivity
+   private double pointsEach; // Points for each question
+   private int numMissed;     // Number of questions missed
+
+   public PassFailExam(int questions, int missed, double minPassing) {
+      // Call the superclass constructor.
+      super(minPassing);
+                                                                                                             PassFailActivity
+      double numericScore;
+
+      numQuestions = questions;
+      numMissed = missed;
+
+      // Calculate the points for each question and the numeric score for this exam.
+      pointsEach = 100.0 / questions;                                                                PassFailExam
+      numericScore = 100.0 - (missed * pointsEach);
+
+      // Call the superclass's setScore method to set the numeric score.
+      setScore(numericScore);
+   }
+   public double getPointsEach() {
+      return pointsEach;
+   }                                                                      setScore comes from two
+   public int getNumMissed() {
+      return numMissed;                                                                                        levels up.
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 55
+===== PAGE 56 =====
+                  Chains of Inheritance
+
+❑Classes often are depicted graphically in a class hierarchy.
+❑A class hierarchy shows the inheritance relationships between classes.
+
+
+
+                                                         Object
+
+
+
+                                                     GradedActivity
+
+
+
+
+                              FinalExam                                      PassFailActivity
+
+
+
+                                                                         PassFailExam
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 56
+===== PAGE 57 =====
+              Check: Chains of Inheritance
+
+
+                                                                        1. What do the two println statements display? Whose
+PassFailExam exam = new PassFailExam(20, 5, 60);
+System.out.println(exam.getScore());                        getGrade runs?
+System.out.println(exam.getGrade());
+
+
+
+
+                         GradedActivity
+                                                                        2. Name every class a PassFailExam object “is a”.
+
+
+
+                          PassFailActivity
+
+
+                                                                        3. Is a FinalExam object a PassFailActivity?
+
+                        PassFailExam
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 57
+===== PAGE 58 =====
+11.3: Polymorphism
+
+
+
+
+
+                                                                                                        Unit 11 - 58
+===== PAGE 59 =====
+                     Polymorphism
+
+
+❑A reference variable can reference instances of                                                            GradedActivity exam;
+                                                            exam = new GradedActivity();   classes that are derived from the variable’s class.
+                                                            exam = new FinalExam(50, 7);
+❑We can use the exam variable to reference a
+   GradedActivity object.                                                                                               FinalExam
+❑The GradedActivity class is also used as the           exam     address             score          86.0
+   superclass for the FinalExam class.                                                                                               numMissed        7
+❑An object of the FinalExam class is a GradedActivity
+   object.
+                                                                                                                   variable type: GradedActivity
+                                                                                      GradedActivity
+                                                                                                                        object type: FinalExam
+
+
+
+
+                                                                                FinalExam
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 59
+===== PAGE 60 =====
+                     Polymorphism
+
+❑A GradedActivity variable can be used to reference a FinalExam object.
+
+
+      GradedActivity exam = new FinalExam(50, 7);
+
+
+❑This statement creates a FinalExam object and stores the object’s address in the exam variable.
+
+❑This is an example of polymorphism.
+
+❑The term polymorphism means the ability to take many forms.
+
+❑In Java, a reference variable is polymorphic because it can reference objects of types different
+  from its own, as long as those types are subclasses of its type.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 60
+===== PAGE 61 =====
+                     Polymorphism
+
+
+Other legal polymorphic references:
+                                                                     GradedActivity exam = new PassFailExam(100, 10, 70);
+
+                                                                     System.out.println(exam.getScore()); // This works.  GradedActivity exam = new FinalExam(50, 7);
+                                                                     System.out.println(exam.getGrade()); // This works.                 exam = new PassFailActivity(70);
+                                                                     System.out.println(exam.getPointsEach()); // ERROR!                 exam = new PassFailExam(100, 10, 70);
+
+❑The GradedActivity class has three methods:                                                                        error: cannot find symbol
+   setScore, getScore, and getGrade.                             symbol:   method getPointsEach()                                                                          location: variable exam of type GradedActivity
+❑A GradedActivity variable can be used to call only
+   those three methods.
+
+
+
+
+
+  To be able to access members specific to the subclass through a reference to the superclass we need to use explicit type casting:
+  ((PassFailExam) exam).getPointsEach()  // Now it’s a valid call
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 61
+===== PAGE 62 =====
+           Polymorphism and Dynamic Binding
+
+
+❑If the object of the subclass has overridden a method in                                                                          GradedActivity exam = new PassFailActivity(60);
+   the superclass:                                                       exam.setScore(70);                                                                          System.out.println(exam.getGrade());
+   ➢Then, if the reference variable makes a call to that method
+       the subclass’s version of the method will be run.
+
+❑Java performs dynamic binding or late binding when a    P
+   variable contains a polymorphic reference.
+❑The Java Virtual Machine determines at runtime which                                               PassFailActivity
+                                                    exam     address
+  method to call, depending on the type of object that the                                   score           70.0
+   variable references.                                                                                                          minPassing…     60.0
+
+
+
+
+                                                                           The object is a PassFailActivity, so its getGrade runs.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 62
+===== PAGE 63 =====
+                     Polymorphism
+
+❑It is the object’s type, rather than the reference type, that determines which method is called.
+❑Example: See next slide.
+
+
+
+❑You cannot assign a superclass object to a subclass reference variable.
+
+
+
+       FinalExam exam = new GradedActivity(); // ERROR!
+
+
+
+        error: incompatible types: GradedActivity cannot be converted to FinalExam
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 63
+===== PAGE 64 =====
+                     Polymorphic.java
+
+
+
+// This program demonstrates polymorphic behavior.
+public class Polymorphic {                                                                  Output
+   public static void main(String[] args) {
+      // Create an array of GradedActivity references.                                                                                 Test 1: score 95.0, grade A
+      GradedActivity[] tests = new GradedActivity[3];
+                                                                                 Test 2: score 75.0, grade P
+      // The first test is a regular exam with a numeric score of 95.                     Test 3: score 86.0, grade B
+      tests[0] = new GradedActivity();
+      tests[0].setScore(95);
+
+      // The second test is a pass/fail test. The student missed 5 out of 20
+      // questions, and the minimum passing grade is 60.
+      tests[1] = new PassFailExam(20, 5, 60);                                                                      GradedActivity
+
+      // The third test is the final exam. There were 50 questions and the
+      // student missed 7.
+      tests[2] = new FinalExam(50, 7);
+
+      // Display the grades.                                                                     FinalExam               PassFailActivity
+      for (int index = 0; index < tests.length; index++) {
+         System.out.println("Test " + (index + 1) + ": score " +
+                 tests[index].getScore() + ", grade " + tests[index].getGrade());
+      }
+   }
+}                                                                                                                                 PassFailExam
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 64
+===== PAGE 65 =====
+                  Overriding equals Properly
+
+
+❑To override Object’s equals, the parameter          @Override
+   must be an Object.                                    public{      boolean equals(Object obj)
+                                                                   boolean status = false;
+❑instanceof checks the type of the object: is it a
+                                                                 if (obj instanceof Stock)        // a Stock?
+   Stock?                                                        {
+                                                                      Stock object2 = (Stock) obj;  // cast
+❑A cast lets us reach the Stock fields.                         if (symbol.equals(object2.symbol) &&                                                                          sharePrice == object2.sharePrice)
+                                                                        status = true;  // Yes, the objects are equal.
+❑@Override now compiles: same signature as            }
+   Object’s.                                                    //returnReturnstatus;the value in status.
+                                                               }
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 65
+===== PAGE 66 =====
+            Why the Override Matters
+
+
+StockCompare2.java
+                                                                                                         Stock with equals(Stock) (11.1)
+  public class StockCompare2
+  {                                                                          true
+     public static void main(String[] args)                                                                          false
+     {
+        Stock company1 = new Stock("XYZ", 9.62);
+        Stock company2 = new Stock("XYZ", 9.62);
+        Object other = company2;   // same object, Object reference
+                                                                                                       Stock with equals(Object) (override)
+        System.out.println(company1.equals(company2));
+        System.out.println(company1.equals(other));                                                                          true
+     }                                                                          true
+  }
+
+
+
+
+
+  With an Object argument, only a method taking an Object can be called. An overload is skipped and Object’s address check runs; an
+  override replaces it.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 66
+===== PAGE 67 =====
+                 Check: Polymorphism
+
+
+                                                                        1. What does the code at the top display? Why?
+GradedActivity g = new PassFailActivity(70);
+g.setScore(65);
+System.out.println(g.getGrade());
+
+
+
+
+// for question 2:
+GradedActivity g = new PassFailExam(20, 5, 60);                                                                         2. Does g.getPointsEach() compile? If not, how do we
+                                                                              call it?
+
+
+
+
+
+                                                                        3. Does PassFailExam p = new GradedActivity();
+                                                              compile?
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 67
+===== PAGE 68 =====
+11.4: Abstract Classes and Abstract Methods
+
+
+
+
+
+                                                                                                                                         Unit 11 - 68
+===== PAGE 69 =====
+                      Abstract Classes
+
+
+❑An abstract class cannot be instantiated, but other classes are derived from it.
+
+❑An Abstract class serves as a superclass for other classes.
+
+❑The abstract class represents the generic or abstract form of all the classes that are derived from it.
+
+❑A class becomes abstract when you place the abstract keyword in the class definition.
+
+
+
+
+
+      public abstract class ClassName                    Student s = new Student("Ali", "123", 2026);
+
+
+                                                                   error: Student is abstract; cannot be
+                                                                  instantiated
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 69
+===== PAGE 70 =====
+                      Abstract Methods
+
+
+❑An abstract method has no body and must be overridden in a subclass.
+
+❑An abstract method is a method that appears in a superclass, but expects to be overridden in a
+   subclass.
+
+❑An abstract method has only a header and no body.
+
+
+
+
+Format:
+
+
+  AccessSpecifier abstract ReturnType MethodName(ParameterList);
+
+                                                                      No braces, no body: the header ends
+Example:                                                                                            with a semicolon.
+
+
+  public abstract int getRemainingHours();
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 70
+===== PAGE 71 =====
+               Student.java: an Abstract Class
+
+
+/**                                                                                                       Student *  The Student class is an abstract class that holds general
+ *  data about a student. Classes representing specific types
+                                                                                          - name : String *  of students should inherit from this class.
+ */                                                                                       - idNumber : String
+public abstract class Student {                                                             - yearAdmitted : int
+   private String name;      // Student name
+   private String idNumber;  // Student ID                                                   + Student(n : String, id : String,
+   private int yearAdmitted; // Year student was admitted                                              year : int)
+                                                                                          + toString() : String
+   // The Constructor accepts as arguments the student's                                                                                          + getRemainingHours() : int
+   // name, ID number, and the year admitted.
+   public Student(String n, String id, int year) {
+      name = n;
+      idNumber = id;
+      yearAdmitted = year;                                                                                                 In UML, the name of an abstract class is
+   }                                                                                                             written in an italic font.
+
+   @Override
+   public String toString() {
+      return "Name: " + name + "\nID Number: " + idNumber +
+            "\nYear Admitted: " + yearAdmitted;                                                                 Italicize method name means the method is
+   }                                                                                    an abstract method.
+
+   // The getRemainingHours method is abstract. It must be overridden in a subclass.
+   public abstract int getRemainingHours();
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 71
+===== PAGE 72 =====
+              CompSciStudent.java (part 1)
+
+
+
+public class CompSciStudent extends Student {
+   // Constants for the math, computer science and
+   // general education hours required for graduation.
+   private final int MATH_HOURS = 20, CS_HOURS = 40, GEN_ED_HOURS = 60;
+
+   // Math hours, Comp. sci. hours, and General ed hours taken
+   private int mathHours, csHours, genEdHours;
+
+   public CompSciStudent(String n, String id, int year) {
+      super(n, id, year);
+   }
+
+   public CompSciStudent(String n, String id, int year, int math, int cs, int genEd) {
+      super(n, id, year);
+      setMathHours(math);
+      setCsHours(cs);
+      setGenEdHours(genEd);
+   }
+
+   public void setMathHours(int math) { mathHours = math; }
+
+   public void setCsHours(int cs) { csHours = cs; }
+
+   public void setGenEdHours(int genEd) { genEdHours = genEd; }
+                                                                                                                                                           Continues...   ...
+
+
+
+
+                                                                                                                                                                  Unit 11 - 72
+===== PAGE 73 =====
+              CompSciStudent.java (part 2)
+
+
+   @Override                                                                                                 Student   public String toString() {
+      return super.toString() + "\nMajor: Computer Science" +                                                                                                        - name : String
+             "\nMath Hours Taken: " + mathHours + "\nComputer Science Hours Taken: " +                                                                                                        - idNumber : String
+             csHours + "\nGeneral Ed Hours Taken: " + genEdHours;                                                                                                        - yearAdmitted : int
+   }
+                                                                                                        + Student(n : String, id : String,
+   @Override                                                                                                      year : int)
+   public int getRemainingHours() {                                                                 + toString() : String
+      int reqHours,       // Total required hours                                                  + getRemainingHours() : int
+          remainingHours; // Remaining hours
+
+      // Calculate the total required hours.
+      reqHours = MATH_HOURS + CS_HOURS + GEN_ED_HOURS;
+                                                                                                CompSciStudent
+      // Calculate the remaining hours.
+      remainingHours = reqHours - (mathHours + csHours +
+                       genEdHours);
+
+      // Return the remaining hours.
+      return remainingHours;
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 73
+===== PAGE 74 =====
+             CompSciStudentDemo1.java
+
+
+
+// This program demonstrates the CompSciStudent class.                                                                                      Output
+public class CompSciStudentDemo1 {
+   public static void main(String[] args)
+                                                                            Name: Jennifer Haynes   {
+                                                                            ID Number: 167W98337      // Create a CompSciStudent object.
+                                                                            Year Admitted: 2018      CompSciStudent csStudent =
+                                                                            Major: Computer Science         new CompSciStudent("Jennifer Haynes",
+                                                                            Math Hours Taken: 12                            "167W98337", 2018);
+                                                                            Computer Science Hours Taken: 20
+                                                                            General Ed Hours Taken: 40      // Store values for math, CS, and General Ed hours.
+                                                                            Hours remaining: 48      csStudent.setMathHours(12);
+      csStudent.setCsHours(20);
+      csStudent.setGenEdHours(40);
+
+      // Display the student's data.
+      System.out.println(csStudent);
+
+      // Display the number of remaining hours.
+      System.out.println("Hours remaining: " +
+             csStudent.getRemainingHours());
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 74
+===== PAGE 75 =====
+             CompSciStudentDemo2.java
+
+
+
+// This program demonstrates the CompSciStudent class.                                                                                      Output
+public class CompSciStudentDemo2 {
+   public static void main(String[] args)
+                                                                            Name: Jennifer Haynes   {
+                                                                            ID Number: 167W98337      // Create a CompSciStudent object.
+                                                                            Year Admitted: 2018      Student csStudent = new CompSciStudent("Jennifer Haynes",
+                                                                            Major: Computer Science                                 "167W98337", 2018, 12, 20, 40);
+                                                                            Math Hours Taken: 12
+                                                                            Computer Science Hours Taken: 20      // Display the student's data.
+                                                                            General Ed Hours Taken: 40      System.out.println(csStudent);
+                                                                            Hours remaining: 48
+
+      // Display the number of remaining hours.
+      System.out.println("Hours remaining: " +
+             csStudent.getRemainingHours());
+   }
+}
+                                                             A Student variable can refer to a
+                                                                 CompSciStudent object (polymorphism).
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 75
+===== PAGE 76 =====
+                      Abstract Methods
+
+
+❑Notice that the keyword abstract appears in the                                                                   public abstract void setValue(int value);
+   header, and that the header ends with a semicolon.
+
+❑Any class that contains an abstract method is                MusicStudent.java:
+   automatically abstract.                                             public class MusicStudent extends Student {
+                                                                                   public MusicStudent(String n, String id, int year) {
+                                                                                     super(n, id, year);❑If a subclass fails to override an abstract method, a                                                                               }
+   compiler error will result.                                         }
+❑Abstract methods are used to ensure that a subclass      error: MusicStudent is not abstract and
+   implements the method.                                       does not override abstract method                                                                     getRemainingHours() in Student
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 76
+===== PAGE 77 =====
+                 Check: Abstract Classes
+
+
+
+  Student s = new CompSciStudent("Ali", "123", 2026, 12, 20, 40);
+
+
+1. Can we write new Student("Ali", "123", 2026)?
+
+
+
+
+
+2. What must a class that extends Student provide?
+
+
+
+
+
+3. In System.out.println(s); whose toString runs?
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 77
+===== PAGE 78 =====
+11.5: Interfaces
+
+
+
+
+
+                                                                                                  Unit 11 - 78
+===== PAGE 79 =====
+                           Interfaces
+
+
+❑An interface is similar to an abstract class that has all
+                                                                      public interface RetailItem
+   abstract methods.                                                 {
+                                                                         public double getRetailPrice();
+   ➢It cannot be instantiated, and                                                                     }
+   ➢all of the methods listed in an interface must be written
+       elsewhere.
+❑The purpose of an interface is to specify behavior for other      Only a header: each class that implements it
+                                                                                              writes the body.
+   classes.
+
+❑An interface looks similar to a class, except:
+   ➢the keyword interface is used instead of the keyword class,
+     and
+   ➢the methods that are specified in an interface have no bodies,
+       only headers that are terminated by semicolons.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 79
+===== PAGE 80 =====
+                           Interfaces
+
+❑The general format of an interface definition:
+                                                                                              InterfaceName
+
+      public interface InterfaceName                                      implements
+      {
+         (Method headers...)
+      }                                                                         SomeClass
+
+
+❑All methods specified by an interface are public by default.
+❑A class can implement one or more interfaces.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 80
+===== PAGE 81 =====
+                           Interfaces
+
+❑If a class implements an interface, it uses the implements keyword in the class header.
+
+
+Example:
+
+  /**
+   * Relatable interface
+                                                             equals(GradedActivity g) is another equals   */
+                                                                                overload, like equals(Stock) in 11.1: it is not  public interface Relatable
+                                                                                      Object’s equals(Object).  {
+     boolean equals(GradedActivity g);
+     boolean isGreater(GradedActivity g);
+     boolean isLess(GradedActivity g);
+  }
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 81
+===== PAGE 82 =====
+                 FinalExam3.java (part 1)
+
+
+
+public class FinalExam3 extends GradedActivity implements Relatable {
+   private int numQuestions;  // Number of questions
+   private double pointsEach; // Points for each question
+   private int numMissed;     // Questions missed
+
+   public FinalExam3(int questions, int missed) {
+      double numericScore;  // To hold a numeric score
+      numQuestions = questions;
+      numMissed = missed;
+
+      pointsEach = 100.0 / questions;
+      numericScore = 100.0 - (missed * pointsEach);
+
+      setScore(numericScore);
+   }                                                                                                 GradedActivity                Relatable
+
+   public double getPointsEach() {
+      return pointsEach;
+   }
+
+   public int getNumMissed() {
+                                                                                                          FinalExam3
+      return numMissed;
+   }
+   ...
+                                                                                                                                                           Continues...
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 82
+===== PAGE 83 =====
+                 FinalExam3.java (part 2)
+
+
+
+   public boolean equals(GradedActivity g) {
+      boolean status;
+      if (this.getScore() == g.getScore())
+         status = true;                                            A class that implements an interface must write
+      else                                                                                every method it lists.         status = false;
+
+      return status;
+   }
+   public boolean isGreater(GradedActivity g)  {
+      boolean status;
+      if (this.getScore() > g.getScore())
+         status = true;
+      else
+         status = false;
+
+      return status;
+   }
+   public boolean isLess(GradedActivity g) {
+      boolean status;
+      if (this.getScore() < g.getScore())
+         status = true;
+      else
+         status = false;
+
+      return status;
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 83
+===== PAGE 84 =====
+                  RelatableExams.java
+
+
+
+// This program demonstrates the FinalExam3 class which implements
+// the Relatable interface.                                                            Output
+public class RelatableExams {
+   public static void main(String[] args) {                                      Exam 1: 80.0
+      // Exam #1 had 100 questions and the student missed 20 questions.                                                                               Exam 2: 70.0
+      FinalExam3 exam1 = new FinalExam3(100, 20);                                                                               The Exam 1 score is the highest.
+
+      // Exam #2 had 100 questions and the student missed 30 questions.
+      FinalExam3 exam2 = new FinalExam3(100, 30);
+
+      // Display the exam scores.
+      System.out.println("Exam 1: " + exam1.getScore());
+      System.out.println("Exam 2: " + exam2.getScore());
+
+      // Compare the exam scores.
+      if (exam1.equals(exam2))
+         System.out.println("The exam scores are equal.");
+
+      if (exam1.isGreater(exam2))
+         System.out.println("The Exam 1 score is the highest.");
+
+      if (exam1.isLess(exam2))
+         System.out.println("The Exam 1 score is the lowest.");
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 84
+===== PAGE 85 =====
+                      Fields in Interfaces
+
+
+❑An interface can contain field declarations:
+                                                         public interface Doable
+   ➢all fields in an interface are treated as final and static.    {
+                                                           int FIELD1 = 1, FIELD2 = 2;
+❑Because they automatically become final, you must         (Method headers...)
+   provide an initialization value.                          }
+
+❑In this interface, FIELD1 and FIELD2 are final static int
+   variables.
+
+❑Any class that implements this interface has access to
+   these variables.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 85
+===== PAGE 86 =====
+              Implementing Multiple Interfaces
+
+
+❑A class can be derived from only one superclass.
+                                                                          public class MyClass implements Interface1,
+❑Java allows a class to implement multiple interfaces.                                          Interface2,Interface3
+❑When a class implements multiple interfaces, it must
+   provide the methods specified by all of them.
+
+❑To specify multiple interfaces in a class definition, simply             Interface1                 Interface2                 Interface3
+    list the names of the interfaces, separated by commas,
+   after the implements key word.
+
+
+
+                                                                                            MyClass
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 86
+===== PAGE 87 =====
+                      Interfaces in UML
+
+
+
+
+                     GradedActivity                                        Relatable
+
+
+
+
+
+                                                                   A dashed line with an arrow
+                                                                                                          indicates implementation of an
+                                                                                                              interface.
+                    FinalExam3
+
+
+
+
+
+A solid line: inheritance (extends).
+
+
+
+
+
+                                                                                                                                                                   Unit 11 - 87
+===== PAGE 88 =====
+              Polymorphism with Interfaces
+
+❑Java allows you to create reference variables of an interface type.
+❑An interface reference variable can reference any object that implements that interface,
+  regardless of its class type.
+❑This is another example of polymorphism.
+❑Example:
+
+
+
+
+       RetailItem item = new CompactDisc("Greatest Hits", "Joe Looney Band", 18.95);
+       item = new DvdMovie("Wheels of Fury", 137, 12.95);
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 88
+===== PAGE 89 =====
+             Polymorphism with Interfaces
+
+
+                                                              RetailItem
+
+                                     + getRetailPrice() : double
+
+
+
+
+
+                  CompactDisc                                           DvdMovie
+
+- title : String                                            - title : String
+- artist : String                                           - runningTime : int
+- retailPrice : double                                      - retailPrice : double
+
++ CompactDisc(cdTitle : String,                             + DvdMovie(dvdTitle : String,
+      cdArtist : String, cdPrice : double)                         runTime : int, dvdPrice : double)
++ getTitle() : String                                       + getTitle() : String
++ getArtist() : String                                      + getRunningTime() : int
++ getRetailPrice() : double                                 + getRetailPrice() : double
+
+
+
+
+
+                                                                                                                                                                 Unit 11 - 89
+===== PAGE 90 =====
+             RetailItem.java and CompactDisc.java
+
+
+RetailItem.java
+                                                                                                                    RetailItem
+   // RetailItem interface
+   public interface RetailItem                                                                       + getRetailPrice() : double
+   {
+      public double getRetailPrice();
+   }
+
+CompactDisc.java                                                                             CompactDisc
+
+                                                                                                - title : String   public class CompactDisc implements RetailItem {
+      private String title;       // The CD's title                                                     - artist : String
+      private String artist;      // The CD's artist                                                    - retailPrice : double
+      private double retailPrice; // The CD's retail price
+                                                                                                + CompactDisc(
+      public CompactDisc(String cdTitle, String cdArtist, double cdPrice) {
+                                                                                                  cdTitle : String,         title = cdTitle;
+         artist = cdArtist;                                                                            cdArtist : String,
+         retailPrice = cdPrice;                                                                         cdPrice : double)
+      }                                                                                          + getTitle() : String
+      public String getTitle() {                                                                                                + getArtist() : String
+         return title;
+                                                                                                + getRetailPrice() : double      }
+      public String getArtist() {
+         return artist;
+      }
+      public double getRetailPrice() {
+         return retailPrice;
+      }
+   }
+
+
+
+
+                                                                                                                                                                     Unit 11 - 90
+===== PAGE 91 =====
+                    DvdMovie.java
+
+
+// DvdMovie class                                                                                               RetailItempublic class DvdMovie implements RetailItem
+{
+                                                                                              + getRetailPrice() : double
+   private String title;       // The DVD's title
+   private int runningTime;    // Running time in minutes
+   private double retailPrice; // The DVD's retail price
+
+   public DvdMovie(String dvdTitle, int runTime, double dvdPrice)
+   {                                                                              DvdMovie
+      title = dvdTitle;
+      runningTime = runTime;                                                                - title : String
+      retailPrice = dvdPrice;                                                               - runningTime : int
+   }                                                                                         - retailPrice : double
+
+   public String getTitle() {                                                               + DvdMovie(
+      return title;                                                                            dvdTitle : String,
+   }                                                                                            runTime : int,
+                                                                                                dvdPrice : double)
+   public int getRunningTime() {                                                            + getTitle() : String
+      return runningTime;                                                                   + getRunningTime() : int
+   }                                                                                         + getRetailPrice() : double
+
+   public double getRetailPrice() {
+      return retailPrice;
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 91
+===== PAGE 92 =====
+             PolymorphicInterfaceDemo.java
+
+
+
+/*  This program demonstrates that an interface type may
+                                                                                         Output *  be used to create a polymorphic reference.
+ */
+public class PolymorphicInterfaceDemo {                                       Item #1: Greatest Hits
+   public static void main(String[] args) {                                   Price: $18.95
+                                                                              Item #2: Wheels of Fury
+      CompactDisc cd = new CompactDisc("Greatest Hits",                       Price: $12.95
+                                       "Joe Looney Band",
+                                       18.95);
+      DvdMovie movie = new DvdMovie("Wheels of Fury",
+                                    137, 12.95);
+
+      System.out.println("Item #1: " + cd.getTitle());
+      showPrice(cd);
+
+      System.out.println("Item #2: " + movie.getTitle());
+      showPrice(movie);
+   }
+
+   private static void showPrice(RetailItem item) {
+      System.out.printf("Price: $%,.2f\n", item.getRetailPrice());
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 92
+===== PAGE 93 =====
+              Polymorphism with Interfaces
+
+
+❑In the example code, the showPrice parameter item                                                                                             CompactDisc
+    is a RetailItem reference variable.
+                                                                                                                  title           "Greatest…"
+❑In the first call item references a CompactDisc object,
+                                                                                                                 retailPrice        18.95
+  and in the second call a DvdMovie object.
+                                                    item   address❑When a class implements an interface, an inheritance
+   relationship known as interface inheritance is
+                                                                                    DvdMovie   established.
+  ➢a CompactDisc object is a RetailItem, and                                                       title            "Wheels…"
+
+                                                                                                                 retailPrice        12.95  ➢a DvdMovie object is a RetailItem.
+
+
+
+                                                                                                                              first call             second call
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 93
+===== PAGE 94 =====
+              Polymorphism with Interfaces
+
+❑A reference to an interface can point to any class that implements that interface.
+❑You cannot create an instance of an interface.
+
+
+
+       RetailItem item = new RetailItem(); // ERROR!
+
+
+
+        error: RetailItem is abstract; cannot be instantiated
+
+
+❑When an interface variable references an object:
+   ➢only the methods declared in the interface are available,
+   ➢explicit type casting is required to access the other methods of an object referenced by an interface
+       reference.
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 94
+===== PAGE 95 =====
+                   Check: Interfaces
+
+
+
+  RetailItem item = new CompactDisc("Greatest Hits", "Joe Looney Band", 18.95);
+
+
+1. Does this line compile? Why?
+
+
+
+
+
+2. Can we call item.getArtist()? If not, how do we call it?
+
+
+
+
+
+3. How many classes can a class extend? How many interfaces can it implement?
+
+
+
+
+
+                                                                                                                                                                     Unit 11 - 95
+===== PAGE 96 =====
+                      Unit 11 Summary
+
+
+
+     Inheritance                                                      Overriding
+
+extends: a subclass is a superclass and inherits its non-private      Same signature replaces the superclass method; @Override
+members. Constructors are not inherited; super(...) comes first.       checks it; super.method() calls the old one.
+
+
+
+
+   Object                                                     Polymorphism
+
+Every class extends Object. Override toString and            A superclass or interface variable can refer to a subclass
+equals(Object) to make them useful.                                  object; the object’s type picks the method.
+
+
+
+
+      Abstract classes                                                        Interfaces
+
+Cannot be instantiated; abstract methods have no body and       Method headers a class promises to write (implements); a
+must be overridden.                                                      class can implement many.
+
+
+
+
+
+                                                                                                                                                                  Unit 11 - 96

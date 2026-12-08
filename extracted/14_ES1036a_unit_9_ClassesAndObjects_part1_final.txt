@@ -1,0 +1,1005 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 9
+Classes and Objects - part 1
+
+Classes – Attributes – Methods
+
+
+
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+   Unit 9: Classes and Objects (Part 1)
+
+
+
+9.0: Recall our Object Discussion
+
+9.1: Classes and Passing Arguments (Part 1)
+
+
+
+
+
+                                                                                                                                          Unit 9 - 2
+===== PAGE 3 =====
+           Why Write Our Own Classes?
+
+
+
+       Without a class                                                     With a class
+
+
+   double kitchenLength = 7;                            Rectangle kitchen = new Rectangle();
+   double kitchenWidth = 5;                             kitchen.setLength(7);
+   double bedroomLength = 10;                           kitchen.setWidth(5);
+   double bedroomWidth = 8;                             System.out.println(kitchen.getArea());
+
+
+  Two loose variables per room. Nothing in the code says          One object per room: its data and the methods that use it
+  which ones belong together.                                            travel together.
+
+
+❑So far we have used classes that others wrote: String, Scanner, Random.
+❑In this unit we write our own classes, which lets us define new data types such as
+  Rectangle.
+
+
+
+
+
+                                                                                                                                                                       Unit 9 - 3
+===== PAGE 4 =====
+9.0: Recall our Object Discussion
+
+
+
+
+
+                                                                                                                        Unit 9 - 4
+===== PAGE 5 =====
+                 Object-Oriented Paradigm
+
+❑An attempt to resemble how we operate in real life                                                                                      Rectangle (class)
+❑Object = Thing
+                                                                                                                        the concept
+❑Class = A concept or a type that things belong to
+❑Things (Objects) belong to the same concepts
+   (Classes) when they share similar properties and
+  behavior
+
+                                                                                       box
+                                                          kitchen
+
+                                                                      bedroom
+
+                                                                       Three things (objects) of one concept (class): each has its    properties     Data that describes the object
+                                                             own length and width, and each can compute its area.
+                Means for us to interact with the object.
+    behavior
+                    Processing/Calculation that apply on the properties
+                    of the object in the form of methods.
+
+
+
+
+
+                                                                                                                                                                       Unit 9 - 5
+===== PAGE 6 =====
+                        Classes
+
+❑In an object-oriented programming language, like
+                                                         An object in memory
+  Java, you create programs that are made of objects.
+❑An object exists in memory and performs specific tasks.              data (fields)
+❑In software, an object has two capabilities:
+                                                          length        7.0
+  ➢An object can store data.
+  ➢An object can perform operations.                         width         5.0
+❑The data stored in an object are commonly called
+   attributes or fields.                                                          operations (methods)
+❑The operations that an object can perform are called       getArea()
+  methods.                                                         setLength(...)
+
+
+
+                                                                A Rectangle object: what it stores, what it can do
+
+
+
+
+
+                                                                                                                                                                       Unit 9 - 6
+===== PAGE 7 =====
+                     Objects & Classes
+
+To be able to understand/use a real-life object:                                                                       Hard disk
+❑You need to have learnt the definition of the                           long-term memory
+   concept/class and stored it in your long-term memory
+                                                                  Rectangle.class   (equivalent to the hard disk or secondary storage in a
+  computer)
+   ➢In programming, you need to have the .class file stored
+                                                                                                  load     somewhere on your hard disk
+❑When you need it, you bring it to the working memory
+   (equivalent to the RAM in a computer)                    RAM
+   ➢In programming, you need to load the class from the hard              working memory
+       disk to the memory.
+                                                                  Rectangle class
+
+
+
+
+
+                                                                                                                                                                       Unit 9 - 7
+===== PAGE 8 =====
+                     Objects & Classes
+
+❑Our brains organize real-life concepts into
+   categories                                         java.util          java.lang
+   ➢In programming, we organize classes into packages          package (directory)            package (directory)
+       (directories)
+                                                             Scanner              String
+
+
+                                                              Random               System
+  You have already met two packages: import
+  java.util.Scanner; names the package of Scanner. More
+  on packages and import statements later in this unit.                                                Math
+
+
+
+
+
+                                                                       Related classes are grouped in the same package, like
+                                                                          related concepts in one category.
+
+
+
+
+
+                                                                                                                                                                       Unit 9 - 8
+===== PAGE 9 =====
+                     Objects & Classes
+
+❑You have already used the following objects:
+                                                       Scanner keyboard = new Scanner(System.in);
+  ➢Scanner objects, for reading input                                                       Random rand = new Random();
+  ➢Random objects, for generating random            String name = "Ada";
+      numbers
+                                                        int n = keyboard.nextInt();
+  ➢String objects                                                        int r = rand.nextInt(6);
+❑When a program needs the services of a         int len = name.length();
+   particular type of object, it creates that
+   object in memory, and then calls that object's
+  methods as necessary.
+
+                                                                              create the object                   call its methods
+
+
+                                                                               Imports for Scanner and Random assumed. A String literal also creates a
+                                                                                    String object.
+
+
+
+
+
+                                                                                                                                                                       Unit 9 - 9
+===== PAGE 10 =====
+                     Objects & Classes
+
+❑Classes are where objects come from, they
+                                                        public class Rectangle
+  allow us to define our own data types.             {
+  ➢A class is code that describes a particular type of        private double length;
+                                                           private double width;
+       object. It specifies the data that an object can
+      hold (the object's fields), and the actions that an          public double getArea()
+       object can perform (the object's methods).               {
+  ➢You can think of a class as a code "blueprint" that           return length * width;
+                                                            }
+      can be used to create a particular type of object.                                                         }
+
+
+
+
+
+                                                                                            fields: the data            methods: the actions
+
+                                                                                 Preview: we build this Rectangle class step by step in 9.1.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 10
+===== PAGE 11 =====
+                  Classes and Instances
+
+❑Many objects can be created from a
+   class.
+❑Each object is independent of the
+   others.
+
+
+
+
+  Each object created from a class is called an
+  instance of the class.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 11
+===== PAGE 12 =====
+                  Classes and Instances
+
+
+  Scanner keyboard = new Scanner(System.in);
+
+                                                              When running, the program uses the
+The object's memory address is   This expression creates a Scanner object in
+                                                                                                    class to create as many objects of a
+assigned to the keyboard     memory.
+                                                                                                  specific type as needed.
+variable.
+
+
+
+
+                                       Scanner
+  keyboard  address
+                                                            object
+                                                    We create an instance of the class
+            keyboard variable
+                                                            Scanner named keyboard. We can
+                                                        Scanner object (in memory)
+                                                                                      create many instances using the same
+                                                                                                            class.
+The variable does not hold the object itself; it holds the object's address.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 12
+===== PAGE 13 =====
+             A Class is a Data Type
+
+❑The Java API provides many classes for us to use.                        primitive
+  However, we can also create our own types of objects.
+                                                              int count = 5;
+❑A Class is considered a non-primitive data type
+❑We can define a variable of that type using the same
+                                                          count 5            holds the value
+  syntax as defining a variable
+
+
+                                                                                             reference
+
+
+                                                                        Rectangle box = new Rectangle();
+    data-type variable-name;
+
+                                                                                           Rectangle
+                                                                                                address❑Objects are reference type variables; therefore, this        box                                                                                                                                          object
+   variable would contain a reference to the memory
+   location where the actual object is stored.                             holds the address of the object
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 13
+===== PAGE 14 =====
+             A Class is a Data Type
+
+
+                                                                                before❑An actual object is created using the new keyword
+  according to the syntax
+                                                          Rectangle box;
+
+    new class-name();
+                                                       box
+❑To store the location of the object in a reference
+  variable we need to use the assignment operator =            after
+
+                                                          box = new Rectangle();
+
+    variable-name = new class-name();                                                       Rectangle object
+                                                       box  address                                                                                             length     0.0
+
+                                                                                             width      0.0
+
+
+ null applies to fields. A local variable such as Rectangle box; in main has no value until you assign one; using it first is a compile
+ error, but a field receives a null value. More to come.
+
+
+
+
+
+                                                                                                                                                                     Unit 9 - 14
+===== PAGE 15 =====
+             Check: Objects and References
+
+
+                                                                        1. Which variables hold an address, and which hold a
+Scanner keyboard = new Scanner(System.in);                                                              value directly?
+String word = "engineer";
+int count = word.length();
+
+
+
+
+Hint: draw each variable as a box first. Which boxes hold an
+address?
+                                                                        2. In line 1, what is the class, what creates the object,
+                                                      and what does keyboard store?
+
+
+
+
+
+                                                                                                                                                                   Unit 9 - 15
+===== PAGE 16 =====
+9.1: Classes and Passing Arguments
+
+
+
+
+
+                                                                                                                            Unit 9 - 16
+===== PAGE 17 =====
+                   Access Modifiers
+
+❑An access modifier is a Java key word that
+                                                           public class Rectangle
+   indicates how a field or method can be               {
+   accessed.                                                 private double length;
+                                                              private double width;
+❑There are three Java access modifiers:
+   ➢public                                                  public double getArea()
+                                                               {   ➢private
+                                                                 return length * width;
+   ➢protected                                                               }
+                                                            }
+
+
+
+
+
+                                                                              The modifier comes first: in front of the class, each field and each
+                                                                              method.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 17
+===== PAGE 18 =====
+                   Access Modifiers
+
+❑public: This access modifier states that any other                                                               // In another class, e.g. main:
+                                                                Rectangle r = new Rectangle();   class can access the resource.
+                                                                System.out.println(r.getArea());
+❑private: This access modifier indicates that only        System.out.println(r.length);
+  code within this class can access the resource.
+❑protected: This modifier indicates that only classes
+                                                                                   public     r.getArea() compiles
+   in the current package or a class lower in the
+   class hierarchy can access this resource.                                                                                  private    r.length does not
+
+
+                                                                          Compiler error
+
+
+                                                                AccessDemo.java:7: error: length has
+                                                                 private access in Rectangle
+
+
+These will be explained in greater detail later.                                     length is private in the Rectangle class from 9.1.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 18
+===== PAGE 19 =====
+                   Access Modifiers
+
+❑Classes that need to be used by other classes are
+                                                        Rectangle.java         file name
+   typically made public.
+❑If there is more than one class in a file, only one
+                                                       public class Rectangle
+  may be public and it must match the file name.
+                                                       {
+❑Class headers have a format:                                                         ...
+                                                       }
+
+
+
+
+
+                                                                             The public class name must match the file name
+    AccessModifier class ClassName                                                                                            exactly, including capitals. Rectangle.java
+    {                                                                              holds public class Rectangle.
+       Class Members
+    }
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 19
+===== PAGE 20 =====
+                       Encapsulation
+
+❑Classes should be as limited in scope as needed to
+  accomplish the goal.                                                           Rectangle
+❑Each class should contain all that is needed for it to
+  operate.                                                                                                attributes
+❑Enclosing the proper attributes and methods inside                length, width
+  a single class is called encapsulation.
+❑Encapsulation ensures that the class is self-                                   methods
+  contained.                                                     setLength, setWidth,
+                                                                  getLength, getWidth,
+                                                                        getArea
+
+
+
+
+
+                                                                                                      Everything a Rectangle needs, in one class
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 20
+===== PAGE 21 =====
+                    Designing a Class
+
+
+                                                              For a Rectangle class:❑When designing a class, decisions about
+   the following must be made.
+  ➢what data must be accounted for                          data        length, width
+  ➢what actions need to be performed
+  ➢what data can be modified
+                                                                            actions       set and get each side, compute the area
+  ➢what data needs to be accessible
+  ➢any rules as to how data should be modified
+❑Class design typically is done with the aid           modified      length and width
+   of a Unified Modeling Language (UML)
+                                                                          accessible     length, width and the area  diagram.
+
+
+                                                                                rules        e.g. a side cannot be negative
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 21
+===== PAGE 22 =====
+              UML Class Diagram
+
+❑A UML class diagram is a graphical tool that can
+                                                                     Class Name              1  aid in the design of a class.
+❑The diagram has three main sections.
+                                                                          Attributes                          2
+
+
+                                                          Methods                           3
+❑The class name should concisely reflect what the
+   class represents.
+
+
+
+                                                         UML diagrams are easily converted to Java class files.
+                                                                            There will be more about UML diagrams a little later.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 22
+===== PAGE 23 =====
+                            Attributes
+
+❑The attributes must be specific to the class and define it
+   completely.                                                                                       Rectangle
+❑Example: let us create a new class to represent a
+                                                            length   rectangle.
+  ➢The name of the class will be "Rectangle"                    width
+  ➢We will use two attributes to specify our class:
+                                                                                   (methods come next)  ➢length
+  ➢width
+  ➢So far the UML class diagram will be as follows
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 23
+===== PAGE 24 =====
+                      Data Hiding
+
+❑Another aspect of encapsulation is the concept of
+                                                                           Rectangle
+  data hiding.                                                      Other
+❑Classes should not only be self-contained but                classes                      public methods
+  they should be self-governing as well.                                        setLength
+❑Classes use the private access modifier on fields       calls the methods               getLength
+   to hide them from other classes.                                                getArea
+❑Classes need methods to allow access and
+   modification of the class' data.                                                                                                                   private fields
+
+                                                                     cannot reach                   length
+                                                                             the fields                      width
+
+
+
+
+
+                                                                             Other classes go through the methods; the fields stay hidden.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 24
+===== PAGE 25 =====
+                      Methods
+
+❑The class' methods define the actions that an instance of the class can perform
+❑Methods headers have a format:
+
+
+
+
+    AccessModifier ReturnType MethodName(Parameters)
+                                                                No static! In Unit 7 our methods were
+    {
+                                                                                                 public static. These methods belong to each
+       // Method body.                                                                                              object (instance methods, 9.2).
+    }
+
+
+    public double getArea()                                           an example header
+
+❑Methods that need to be used by other classes should be
+  made public.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 25
+===== PAGE 26 =====
+                      Methods
+
+❑The attributes of a class might need to be:
+   ➢changed                                                 changed
+   ➢accessed
+                                                    r.setLength(7.0);                                                                                   a mutator sets length   ➢calculated
+❑The methods that change and access
+   attributes are called accessors and                                                                       accessed
+  mutators.
+                                                    r.getLength()                                                                                                an accessor reads length
+
+
+
+                                                                             calculated
+
+                                                                                                computed from length and                                                    r.getArea()
+                                                                                                           width
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 26
+===== PAGE 27 =====
+                 Accessors and Mutators
+
+❑Because of the concept of data hiding, fields in a class are private.
+❑The methods that retrieve the data of fields are called accessors.
+❑The methods that modify the data of fields are called mutators.
+❑Each field that the programmer wishes to be viewed by other classes needs an accessor.
+❑Each field that the programmer wishes to be modified by other classes needs a mutator.
+❑Other names for these methods are getters and setters.
+
+
+
+
+
+         accessor (getter)                                                  mutator (setter)           both inside Rectangle
+
+
+  public double getLength()                            public void setLength(double len)
+  {                                                     {
+     return length;                                       length = len;
+  }                                                     }
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 27
+===== PAGE 28 =====
+                 Accessors and Mutators
+
+❑For the Rectangle example, the accessors and mutators are:
+
+
+    setLength     Sets the value of the length field.           public void setLength(double len) …
+
+
+
+     setWidth      Sets the value of the width field.            public void setWidth(double w) …
+
+
+
+    getLength     Returns the value of the length field.         public double getLength() …
+
+
+
+     getWidth      Returns the value of the width field.         public double getWidth() …
+
+
+
+ … stands for the method body, shown on the next slides.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 28
+===== PAGE 29 =====
+                 Accessors and Mutators
+
+❑So far our UML diagram of the Rectangle class can be revised as:
+
+
+                                                 Rectangle
+
+                              length
+                         attributes
+                              width
+
+                              setLength()
+                                                                                        mutators
+                              setWidth()
+
+                              getLength()
+                                                                                            accessors
+                              getWidth()
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 29
+===== PAGE 30 =====
+                          Stale Data
+
+
+                                                                                                             If Rectangle stored an area field:❑Some data is the result of a calculation.
+❑Consider the area of a rectangle.
+                                                                            before                          after setLength(20)
+  ➢length times width
+❑It would be impractical to use an area variable         length     10.0        length     20.0
+   here.                                                     width       5.0        width       5.0
+❑Data that requires the calculation of various factors     area       50.0        area       50.0
+  has the potential to become stale.                                                                         stale: should be 100.0
+
+
+
+                                                                             Changing length does not update the stored area.
+
+
+
+
+  To avoid stale data, it is best to calculate the value of that data within
+  a method rather than store it in a variable.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 30
+===== PAGE 31 =====
+                          Stale Data
+
+❑Rather than use an area variable in a rectangle class:
+
+
+                                                                                        after setLength(20)
+    public double getArea()
+    {                                                       length      20.0          getArea()
+        return length * width;                                                            width       5.0
+    }                                                                                                            returns 100.0
+
+❑This dynamically calculates the value of the            No area field: the area is computed from the current length and
+                                                                                        width every time.
+   rectangle's area when the method is called.
+❑Now, any change to the length or width
+  variables will not leave the area of the
+  rectangle stale.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 31
+===== PAGE 32 =====
+       UML Data Type and Parameter Notation
+
+❑UML diagrams are language independent.
+❑UML diagrams use an independent notation to show return types, access modifiers, etc.
+
+
+
+
+                        Rectangle                                  access modifiers
+
+                                                               Access modifiers are denoted as:   - length : double
+                                             + public  - private  # protected
+   - width : double
+
+   + setLength(len : double) : void                            types
+   + setWidth(w : double) : void                    Variable types are placed after the variable name, separated by
+                                                 a colon. Return types are shown after a colon.   + getLength() : double
+
+   + getWidth() : double
+                                                                    parameters   + getArea() : double
+                                                     Method parameters are shown inside the parentheses.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 32
+===== PAGE 33 =====
+            Converting the UML Diagram to Code
+
+❑Putting all of this information together, a Java class file can be built easily using the UML
+  diagram.
+❑The UML diagram parts match the Java class file structure.
+
+
+
+                                                         ClassName        class ClassName
+        {                                                                      Attributes
+           Attributes
+           Methods                                Methods
+        }
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 33
+===== PAGE 34 =====
+            Converting the UML Diagram to Code
+
+❑The structure of the class can be compiled and tested without         public class Rectangle
+                                                                                              {
+  having bodies for the methods. Just be sure to put in dummy            private double length;
+                                                                                                private double width;
+   return values for methods that have a return type other than
+                                                                                                public void setWidth(double w)
+                                                                                                 {   void.
+                                                                                                  }
+                                                                                                public void setLength(double len)
+                                                                                                 {
+                                                                                                 }
+                          Rectangle                                                            public double getWidth()
+                                                                                                 {
+                                                                                                   return 0.0;
+   - length : double                                                                        }
+                                                                                                public double getLength()   - width : double
+                                                                                                 {
+                                                                                                   return 0.0;
+   + setLength(len : double) : void                                                     }
+                                                                                                public double getArea()
+   + setWidth(w : double) : void                                                                                                 {
+                                                                                                   return 0.0;   + getLength() : double
+                                                                                                 }
+   + getWidth() : double                                                                }
+
+   + getArea() : double
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 34
+===== PAGE 35 =====
+            Converting the UML Diagram to Code
+
+❑Once the class structure has been tested, the method bodies          public class Rectangle
+                                                                                              {
+  can be written and tested.                                                          private double length;
+                                                                                                private double width;
+
+                                                                                                public void setWidth(double w)
+                                                                                                 {
+                                                                                                  width = w;
+                          Rectangle                                                             }
+                                                                                                public void setLength(double len)
+                                                                                                 {
+   - length : double                                                                          length = len;
+                                                                                                 }   - width : double
+                                                                                                public double getWidth()
+                                                                                                 {
+   + setLength(len : double) : void                                                       return width;
+                                                                                                 }
+   + setWidth(w : double) : void                                                                                                public double getLength()
+   + getLength() : double                                                                  {
+                                                                                                   return length;
+   + getWidth() : double                                                                   }
+                                                                                                public double getArea()
+   + getArea() : double                                                                    {
+                                                                                                   return length * width;
+                                                                                                  }
+   Rectangle.java (complete), shown on the right                                                                                              }
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 35
+===== PAGE 36 =====
+                Class Layout Conventions
+
+❑The layout of a source code file can vary by
+                                                           public class Rectangle {  employer or instructor.
+❑Generally, the layout is:
+   ➢Attributes are typically listed first                                      attributes (fields)
+   ➢Methods are typically listed second
+  ➢The main method is sometimes first, sometimes last.                                                                                 mutators: setLength, setWidth
+   ➢Accessors and mutators are typically grouped.
+
+                                                                                    accessors: getLength, getWidth
+
+
+                                                                                    other methods: getArea
+
+
+                                                          }
+
+
+                                                                                Top to bottom, the order of a typical class file
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 36
+===== PAGE 37 =====
+               A Driver Program
+
+❑An application in Java is a collection of classes that
+   interact.                                                   RectangleDemo.java
+❑The class that starts the application must have a
+                                                                           has main: the driver
+  main method.
+❑This class can be used as a driver to test the
+                                                                                                                                  creates and tests
+   capabilities of other classes.
+❑In the Rectangle class example, notice that
+   there was no main method.                                  Rectangle.java
+
+                                                                      no main: the class being tested
+
+
+
+                                                                      Both files go in the same folder.
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 37
+===== PAGE 38 =====
+               A Driver Program
+
+
+
+                                                                              public class Rectangle  public class RectangleDemo
+                                                                           {  {
+                                                                                 private double length;     public static void main(String[] args)
+                                                                                 private double width;
+      {
+        Rectangle r = new Rectangle();
+                                                                                 public void setWidth(double w)
+                                                                              {
+        r.setWidth(10);                                                                                   width = w;
+        r.setLength(10);                                                     }
+                                                                                 public void setLength(double len)
+        System.out.println("Width = " + r.getWidth());                      {
+        System.out.println("Length = " + r.getLength());                        length = len;
+        System.out.println("Area = " + r.getArea());                         }
+      }                                                                          public double getWidth()
+  }                                                                           {
+                                                                                    return width;
+                                                                              }
+Output                                After the two set calls:                           public double getLength()
+                                                                              {
+                                                     Rectangle                  return length;  Width = 10.0
+  Length = 10.0             r  address                                }                                                     length  10.0           public double getArea()
+  Area = 100.0                                                              {
+                                                     width   10.0
+                                                                                    return length * width;
+                                                                              }
+Rectangle.java and RectangleDemo.java go in the same folder.                           }
+
+
+
+
+
+                                                                                                                                                                      Unit 9 - 38
+===== PAGE 39 =====
+               Check: From UML to Code
+
+
+                                                              1. Write the Circle class in Java, with a body for each method (area                          Circle
+                                     = Math.PI × radius²).
+- radius : double
+
++ setRadius(r : double) : void
+
++ getRadius() : double
+                                                              2. Which methods are accessors, and which are mutators?
++ getArea() : double
+
+
+
+
+ Hint: follow the same steps as for Rectangle: fields
+ first, then each method header, then the bodies.
+                                                              3. Why is getArea a method instead of an area field?
+
+
+
+
+
+                                                                                                                                                                    Unit 9 - 39
+===== PAGE 40 =====
+                   Unit 9 Part 1 Summary
+
+
+
+       Classes and objects                                               Reference variables
+
+A class is the blueprint (a new data type); each object is an      A class-type variable holds an address; new creates the
+instance with its own fields.                                         object in memory.
+
+
+
+
+        Access modifiers                                                   Encapsulation
+
+public: any class; private: only code in this class; protected:        Data and the methods that use it in one class; private fields
+later.                                                           hide the data.
+
+
+
+
+     Accessors and mutators                                   UML to code
+
+Getters read a field; setters change it. Calculate values like       Name, attributes, methods map to the class file; a driver with
+area in a method.                                           main tests the class.
+
+
+
+
+
+                                                                                                                                                                   Unit 9 - 40

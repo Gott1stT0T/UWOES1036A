@@ -1,0 +1,265 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 2
+Intro to Computer Systems – part 1
+
+Hardware – Memory – Devices
+
+
+
+
+
+                                 Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+    iClicker – Section 001
+
+
+
+●   Join the iClicker class
+    ○       https://join.iclicker.com/OOFM
+    ○     Each section has a different iClicker class
+===== PAGE 3 =====
+    iClicker – Section 002
+
+
+
+●   Join the iClicker class
+    ○       https://join.iclicker.com/BYBA
+    ○     Each section has a different iClicker class
+===== PAGE 4 =====
+    iClicker – Section 003
+
+
+
+●   Join the iClicker class
+
+
+    ○     Each section has a different iClicker class
+===== PAGE 5 =====
+  Unit 2: Introduction to Computers & Java
+
+
+2.1                        2.2
+    Introduction to           Introduction to
+     Computer Systems          Computer
+     Hardware                  Programming
+===== PAGE 6 =====
+2.1
+
+ Computer Hardware Systems
+===== PAGE 7 =====
+    Definitions
+
+
+
+●  What is a Computer?
+    ○     A computer is a programmable machine to handle different tasks at a great
+      speed. These tasks can be:
+         ■          Spreadsheets, databases, word processing, games, etc.
+
+
+●  What is a Computer Program?
+    ○      Also known as a software
+    ○     A list of instructions directing the computer to perform a task
+===== PAGE 8 =====
+    Definitions
+
+
+
+
+●  What is a Hardware?
+    ○      Refers to the computer equipment, e.g., keyboard, mouse, terminal, hard disk,
+       printer.
+
+
+●  What is a Software?
+    ○      Refers to the computer programs.
+
+
+●  What is a Computer system?
+    ○     The combination of hardware and software.
+===== PAGE 9 =====
+Computer Systems: Hardware
+===== PAGE 10 =====
+    The CPU
+
+
+●  At the heart of the computer is the central
+   processing unit, or CPU
+
+    ○  The CPU’s job is to fetch instructions,
+        follow instructions, and produce some
+         resulting data
+
+
+●   Internally, the CPU consists of two parts:
+
+    ○  Control Unit: Coordinates all of
+        the computer’s operations
+
+    ○  Arithmetic and Logic Unit (ALU):
+       Performs mathematical operations
+===== PAGE 11 =====
+The CPU
+
+  •  A program is a sequence of instructions stored in the computer’s memory
+
+
+  •   The CPU performs the fetch / decode / execute cycle in order to process program information.
+
+
+          o   Fetch - the CPU’s control unit fetches, from main memory, the next instruction in the sequence of
+        program instructions.
+          o  Decode - the instruction is encoded in the form of a number. The control unit decodes the
+           instruction and generates an electronic signal.
+          o   Execute - the signal is routed to the appropriate component of the computer
+           (such as the ALU, a disk drive, or some other device). The signal causes the
+        component to perform an operation.
+===== PAGE 12 =====
+Main Memory
+
+
+  ●  Commonly known as random-access memory (RAM)
+
+  ●  RAM contains:
+
+          ○   currently running programs
+
+          ○  data used by those programs.
+
+  ●  RAM is divided into units called bytes.
+
+  ●  A byte consists of eight bits that may be either on or off.
+===== PAGE 13 =====
+Main Memory
+
+
+
+  •   A bit is either on or off:
+
+
+                 •            1 = on
+
+
+                 •      0 = off
+
+  •   The bits form a pattern that represents a
+    character or a number.
+
+  •   Each byte in memory is assigned a unique
+   number known as an address.
+
+  •   RAM is volatile, which means that when the
+   computer is turned off, the contents of RAM
+    are erased.
+===== PAGE 14 =====
+                 Main Memory
+
+•  For example, a series of bytes with their addresses:
+  o   The number 149 is stored in the byte at address 16
+  o   The number 72 is stored in the byte at address 23
+===== PAGE 15 =====
+    Secondary Storage
+
+
+●  Secondary storage devices are capable of storing information for longer periods of time (non-
+    volatile).
+
+
+●  Common Secondary Storage devices:
+
+                              Disk drive                       Optical devices
+
+                               Solid-state drive            CD / DVD
+
+                      USB drive
+===== PAGE 16 =====
+    Input Devices
+
+
+●  Input is any data the computer collects from the outside world.
+
+●  That data comes from devices known as input devices.
+
+● Common input devices:
+
+                         Keyboard           Touchscreen
+
+                         Mouse                 Digital Camera
+
+
+●  Disk drives, optical drives, and USB drives can also be considered input devices when data is
+
+   read from those devices.
+===== PAGE 17 =====
+Output Devices
+
+
+ Output is any data the computer sends to the outside world.
+
+
+
+ That data is displayed on devices known as output devices.
+
+
+
+                                                 Monitors
+ Common output devices:
+                                                         Printers
+
+
+ Disk drives, USB drives, and CD/DVD recorders can also be considered output
+ devices when data is sent to those devices to be saved.
+===== PAGE 18 =====
+Knowledge Check
+===== PAGE 19 =====
+Questions
+
+
+    A CPU consists of an ALU, scanner, and a
+     processor
+
+     a)True
+     b)False.
+===== PAGE 20 =====
+Questions
+
+
+     Instructions and data are stored in
+    _________.
+
+    a)ROM
+    b)RAM
+    c)CPU
+    d)ALU
+===== PAGE 21 =====
+Questions
+
+
+    What hardware component is referred as the
+     standard input of a computer system?
+
+    a)Keyboard
+     b)Hard-Drive
+    c)Mouse
+    d)Memory
+===== PAGE 22 =====
+Questions
+
+
+     In the RAM section, any two memory
+     locations can NOT have the same address
+     (location number)
+
+     a)True
+     b)False.
+===== PAGE 23 =====
+Questions
+
+
+    One byte has _____ bits.
+
+    Type your answer!

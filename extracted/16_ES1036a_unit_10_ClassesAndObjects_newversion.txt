@@ -1,0 +1,1659 @@
+
+===== PAGE 1 =====
+Fall 2026
+Unit 10
+Classes and Objects - part 3
+
+this – static – Overloading – toString –
+  Association – Copying
+
+
+
+                                   Dr. Alexandra L’Heureux
+                                                                                                      alheure2@uwo.caalheure2@uwo.ca
+                                                TEB 357
+===== PAGE 2 =====
+     Unit 10: Classes and Objects (Part 3)
+
+
+10.1: Scope, Shadowing and the this Reference
+
+10.2: Static Class Members
+
+10.3: Passing Objects as Arguments to Methods
+
+10.4: Method Overloading
+
+10.5: The toString Method
+
+10.6: Association
+
+10.7: Copying Objects
+
+
+
+
+
+                                                                                                                                              Unit 10 - 2
+===== PAGE 3 =====
+                 Where We Left Off
+
+
+                                                                        From Unit 9 (ShadowDemo)
+❑Earlier in the course we met scope: a variable
+
+                                                           public void setLength(double length)  can be used only in the block or method where it
+                                                            {
+    is declared.                                               length = length;   // never stored
+                                                            }
+❑Last unit, after objects, we met shadowing: a
+  parameter with the same name as an instance
+   variable.                                              0.0             r.getLength() after r.setLength(10.0)
+❑Open questions:
+  ➢The method's scope sits inside the class's scope, so                    class scope        instance variable length
+       the instance variable is visible in the method. How
+      can a parameter reuse its name?                                                                             method scope
+  ➢And how does the method reach the instance
+                                                              parameter  length   ?      variable when the names match?
+
+
+
+
+
+                                                                                                                                                                      Unit 10 - 3
+===== PAGE 4 =====
+10.1: Scope, Shadowing and the this Reference
+
+
+
+
+
+                                                                                                                                          Unit 10 - 4
+===== PAGE 5 =====
+        Scope Recap: Where a Name Can Be Used
+
+
+❑Every variable has a scope: the part of the                                                                 public class Rectangle
+                                                                  {  program where its name can be used.
+                                                                    private double length;
+❑Scopes nest inside each other:                               private double width;
+                                                                    public double getArea()
+   ➢class scope: instance variables (fields), usable in                                                                     {
+                                                                       double area = length * width;      every method
+                                                                        if (area > 100)
+   ➢method scope: parameters and local variables                   {
+                                                                          double extra = area - 100;
+   ➢block scope: variables declared inside the { } of an                  System.out.println(extra);
+          if or a loop                                                      }                                                                       return area;
+                                                                     }
+❑A variable can be used in its own scope and in          }
+  every scope nested inside it.
+
+                                                                                          class              method                 block
+
+
+
+
+
+                                                                                                                                                                      Unit 10 - 5
+===== PAGE 6 =====
+          Same Name, Different Scopes
+
+
+
+              1. Separate scopes                                                        2. Same scope
+
+
+ for (int i = 0; i < 3; i++) { ... }                       int count = 1;
+ for (int i = 0; i < 5; i++) { ... }                       int count = 2;
+
+
+OK: two separate variables                                 error: variable count is already defined in
+                                                     method main(String[])
+
+
+
+
+             3. Local inside local                                             4. Instance variable and parameter
+
+
+ int i = 5;                                                 private double length;   // instance variable
+ for (int i = 0; i < 3; i++) { ... }                        public void setLength(double length)
+
+
+error: variable i is already defined in method        Allowed: the parameter shadows the instance variable
+main(String[])
+
+
+
+
+
+                                                                                                                                                                   Unit 10 - 6
+===== PAGE 7 =====
+           How Can Shadowing Happen?
+
+
+❑The method's scope is inside the class's scope, so the                                       Rectangle (heap)                                                                                     setLength (stack)
+   instance variable is visible in the method.                                                                                    length       0.0
+❑Java's rule: a local variable cannot have the same       length     10.0                                                                                   width        0.0
+  name as another local variable still active in an
+   enclosing block (case 3).
+                                                      When setLength(10.0) starts: two variables named length, in
+❑An instance variable is not a local variable, so the        different places.
+   rule does not apply: the parameter is a second,
+   separate variable.                                      public void setLength(double length)
+                                                            {
+❑Inside the method, Java looks in the innermost scope                                                              this.length = length;
+    first, so the parameter hides the instance variable:        }
+  shadowing.
+                                                                                     instance variable (object)           parameter (frame)
+
+
+
+
+
+                                                                                                                                                                      Unit 10 - 7
+===== PAGE 8 =====
+                The Picture So Far
+
+
+                                      ❑So far, each object was drawn
+   main (stack)
+                                                              rect1's object                 with its instance variables and its
+rect1    address                         length      5.0             methods.
+                                       width       0.0
+                                                ❑rect1.setLength(5.0): go
+rect2    address
+                                            setLength(...)                   to rect1's object and run the code
+                                            getArea()
+                                                                     next to its length.
+
+
+
+
+                                                              rect2's object
+
+                                       length      0.0
+
+                                       width       0.0
+
+                                            setLength(...)
+                                            getArea()
+
+
+
+
+
+                                                                                                                                                                    Unit 10 - 8
+===== PAGE 9 =====
+              One Copy of the Code
+
+
+
+   main (stack)
+                                                            rect1's object
+rect1    address                                     length      5.0
+                                     width       0.0                                Rectangle class
+rect2    address
+                                                                            setLength(...)
+                                                                             getArea()
+
+
+                                                                                                              one copy, shared
+                                                            rect2's object
+
+                                     length      0.0
+
+                                     width       0.0
+
+
+
+1,000 Rectangles would mean 1,000 copies of the same code. Instead, each object stores only its instance variables; the methods are
+stored once, in the class.
+So if the code is not inside rect1, how does setLength find rect1's length?
+
+
+
+
+
+                                                                                                                                                                    Unit 10 - 9
+===== PAGE 10 =====
+         How Shared Code Finds the Object
+
+
+
+   main (stack)
+                                                             rect1's object
+                                                                                            Rectangle class: one copyrect1    address                                         header      class
+
+                                         length      5.0                    setLength(double length)
+rect2    address                          width       0.0                    {
+                                                                                    this.length = length;
+                                                                               }
+
+
+   setLength
+                                                             rect2's object
+this      address                                         header      class
+
+                                         length      0.0                                                                this = rect1's address: the shared code still
+length     5.0                        width       0.0                                                                                               travels to rect1.
+
+
+
+
+                               the frame runs the class's one copy of the code
+
+
+
+
+
+                                                                                                                                                                   Unit 10 - 10
+===== PAGE 11 =====
+                The this Reference
+
+
+❑The this reference is simply a name that an
+                                                    public void setLength(double length)
+   object can use to refer to itself.                     {
+                                                       this.length = length;
+❑The this reference can be used to overcome                                                    }
+  shadowing and allow a parameter to have the
+  same name as an instance variable.                                                                          shadowed instance variable           parameter variable
+
+                                                            this.length: the instance      length: the parameter
+                                                                           variable of the object
+
+
+
+
+  From Unit 9: Unit 9 said: use a different name (len) for now. With this, the parameter can keep the clearer name length.
+  Constructors often use this style: this.length = length;
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 11
+===== PAGE 12 =====
+                Into the Object, Down to the Code
+
+
+                                   this
+
+
+                             rect1's object                                                                rect2's object
+
+                  header      class                                             header      class
+
+                  length      5.0                                          length      0.0
+
+                  width       0.0                                          width       0.0
+
+
+
+
+
+                                               Rectangle class: one copy of the code
+                                                                                                                 Enter the object, follow itsthe call:
+                                            setLength(double length)                          header to the code; the code
+ rect1.setLength(5.0);                      {                                                          looks back up to this.
+                                               this.length = length;
+                                            }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 12
+===== PAGE 13 =====
+            Same Code, Different this
+
+
+                                                                                                                   this
+
+
+                             rect1's object                                                                rect2's object
+
+                  header      class                                             header      class
+
+                  length      0.0                                          length      8.0
+
+                  width       0.0                                          width       0.0
+
+
+
+
+
+                                               Rectangle class: one copy of the code
+                                                                                                                 Enter the object, follow itsthe call:
+                                            setLength(double length)                          header to the code; the code
+ rect2.setLength(8.0);                      {                                                          looks back up to this.
+                                               this.length = length;
+                                            }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 13
+===== PAGE 14 =====
+                    Plain Names and this
+
+
+                                                                               what we write
+❑When no local variable or parameter has the name,
+  Java uses the object's instance variable: plain             public double getArea()
+                                                              {
+  width means this.width.                                return length * width;
+                                                              }
+❑When a parameter or local has the name, it is found
+    first: write this. yourself to reach the instance                                                                               what Java does
+   variable.
+                                                              public double getArea()
+                                                              {
+                                                                 return this.length * this.width;
+                                                              }
+
+
+                                                                                shadowed: write it yourself
+  So: Java adds this. for you only when no closer variable has that
+  name.                                                            public void setLength(double length)
+                                                                  {
+                                                                      this.length = length;   // we must write this.
+                                                                  }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 14
+===== PAGE 15 =====
+          The this Reference: ThisDemo.java
+
+
+Rectangle.java                                                     ThisDemo.java
+
+  public class Rectangle                                   public class ThisDemo
+  {                                                     {
+     private double length;                                   public static void main(String[] args)
+     private double width;                                                           {
+                                                              Rectangle box = new Rectangle(5.0, 15.0);
+     public Rectangle(double length, double width)
+                                                               System.out.println("Area: " + box.getArea());
+     {
+        this.length = length;
+                                                              box.setLength(10.0);        this.width = width;
+     }                                                         System.out.println("Length: " + box.getLength());
+                                                               System.out.println("Area: " + box.getArea());
+     public void setLength(double length)                      }
+     {                                                  }
+        this.length = length;
+     }                                                         Output
+
+     public void setWidth(double width)                                                             Rectangle.java and ThisDemo.java go in the                                                Area: 75.0
+     {                                                                                   same folder.                                                 Length: 10.0        this.width = width;
+     }                                            Area: 150.0
+
+     public double getLength() { return length; }
+     public double getWidth() { return width; }
+     public double getArea() { return length * width; }
+  }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 15
+===== PAGE 16 =====
+                Check: Scope and this
+
+
+                                                                     1. What do a() and b() print?public class Demo
+{
+   private int x = 1;
+
+   public void a()
+   {
+      int x = 2;
+      System.out.println(x);
+   }                                                                 2. Does c compile? Why or why not?
+
+   public void b()
+   {
+      System.out.println(x);
+   }
+
+   public void c(int x)
+   {
+      for (int i = 0; i < 2; i++)                                   3. In a(), how could println show the instance variable x?      {
+         int x = i;
+      }
+   }
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 10 - 16
+===== PAGE 17 =====
+10.2: Static Class Members
+
+
+
+
+
+                                                                                                                Unit 10 - 17
+===== PAGE 18 =====
+                      Static Class Members
+
+❑Static fields and static methods do not belong to a single instance of a class.
+❑To invoke a static method or use a static field, the class name, rather than the instance name, is
+   used.
+❑Example:
+
+                                                                                            Class name            Static method     double val = Math.sqrt(25.0);
+     System.out.println(Math.PI);
+                                                                                            Class name              Static field
+
+
+
+
+        Seen before: Since Unit 7 our methods have been public static: they are called without an object.
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 18
+===== PAGE 19 =====
+                           Static Fields
+
+❑Class fields are declared using the static keyword
+                                                         private static int instanceCount = 0;
+  between the access specifier and the field type.
+❑The field is initialized to 0 only once, regardless of
+                                                                                    access specifier             static             type
+   the number of times the class is instantiated.
+   ➢Primitive static fields are initialized to 0 if no
+        initialization is performed.
+❑Examples:                                             One copy: There is only one instanceCount, shared by
+                                                                           every object of the class.
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 19
+===== PAGE 20 =====
+                  Static Fields: Countable.java
+
+Countable.java                                                    StaticDemo.java
+
+  public class Countable                               public class StaticDemo
+  {                                                      {
+                                                            public static void main(String[] args)     private static int instanceCount = 0;
+                                                            {
+                                                                int objCount;
+     public Countable()
+     {                                                        // Create three instances of the
+        instanceCount++;                                    // Countable class.
+     }                                                         Countable object1 = new Countable();
+                                                                Countable object2 = new Countable();
+                                                                Countable object3 = new Countable();
+     public int getInstanceCount()
+     {                                                              // Get the number of instances from
+        return instanceCount;                              // the class's static field.
+     }                                                         objCount = object1.getInstanceCount();
+  }                                                            System.out.println(objCount +
+                                                                  " instances of the class were " +
+                                                                  "created.");
+                                                            }
+Output                                                    }
+
+ 3 instances of the class were created.
+
+
+Both files go in the same folder.
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 20
+===== PAGE 21 =====
+                     Static Fields: One Copy
+
+
+
+
+                    object1                                     object2                                     object3
+
+           header      class                        header      class                        header      class
+
+
+
+
+
+Instance variables live in                             Countable class: one copy                                    All three objects reach the
+each object. A static field                                                                       same instanceCount.
+lives in the class, next to the                        instanceCount (static)          3                    No this needed.
+code.
+
+                                               public Countable()
+                                               {
+                                                  instanceCount++;
+                                               }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 21
+===== PAGE 22 =====
+                          Static Methods
+
+❑Methods can also be declared static by placing                                                                       public static double milesToKilometers(double miles)
+                                                                       {...}   the static keyword between the access modifier
+  and the return type of the method.
+                                                                                      declaring the method
+❑When a class contains a static method, it is not
+  necessary to create an instance of the class in
+                                                                       double kilosPerMile = Metric.milesToKilometers(1.0);
+  order to use the method.
+                                                                                             calling it: class name, no object
+❑Examples:
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 22
+===== PAGE 23 =====
+             Static Methods: Metric and MetricDemo
+
+MetricDemo.java                                                                              Metric.java (same folder)
+
+  import java.util.Scanner;                                                                     public class Metric
+                                                                                                     {
+                                                                                                        public static double milesToKilometers(double miles)
+  public class MetricDemo                                                                          {
+  {                                                                                                        return miles * 1.609;
+     public static void main(String[] args)                                                    }
+     {
+        double miles,  // A distance in miles                                                  public static double kilometersToMiles(double kilometers)
+                                                                                                        {
+               kilos;  // A distance in kilometers                                               return kilometers / 1.609;
+                                                                                                        }
+        Scanner keyboard = new Scanner(System.in);                                         }
+
+        System.out.print("Enter a distance in miles: ");
+        miles = keyboard.nextDouble();                                          Sample run
+
+        // Convert the distance to kilometers.                                      Enter a distance in miles: 10
+        kilos = Metric.milesToKilometers(miles);                                    10.00 miles equals
+        System.out.printf("%.2f miles equals %.2f kilometers.\n",                     16.09 kilometers.
+                          miles, kilos);                                            Enter a distance in kilometers: 25
+                                                                                   25.00 kilometers equals
+        System.out.print("Enter a distance in kilometers: ");                         15.54 miles.
+        kilos = keyboard.nextDouble();
+
+        // Convert the distance to miles.
+        miles = Metric.kilometersToMiles(kilos);
+        System.out.printf("%.2f kilometers equals %.2f miles.\n",
+                          kilos, miles);
+     }
+  }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 23
+===== PAGE 24 =====
+                          Static Methods
+
+❑Static methods are convenient because they may
+                                                                public class Rectangle
+                                                                {  be called at the class level.
+                                                                   private double length;
+❑They are typically used to create utility classes,           private double width;
+
+                                                                   public static double area()   such as the Math class in the Java Standard
+                                                                   {
+   Library.                                                          return length * width;
+                                                                   }
+                                                                }❑Static methods may not communicate with
+
+                                                                                Compiler error  instance fields, only static fields.
+
+                                                                    error: non-static variable length
+                                                                    cannot be referenced from a static
+                                                                    context
+
+
+  Why: A static method is not called on an object, so it has no this: there      Other Math methods: pow, abs, max, min, round, random. Full list in
+   is no object whose fields it could use.                                               the Java API (link in the notes).
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 24
+===== PAGE 25 =====
+              Check: Static Class Members
+
+
+                                                                     1. What does c.getNumber() return?
+public class Ticket
+{
+   private static int nextNumber = 1;
+   private int number;
+
+   public Ticket()
+   {
+      number = nextNumber;                                     2. How many nextNumber variables exist? How many
+      nextNumber++;
+                                                    number variables?   }
+
+   public int getNumber()
+   {
+      return number;
+   }
+}                                                                    3. Could getNumber be static? Why or why not?
+
+
+Assume:
+Ticket a = new Ticket();
+Ticket b = new Ticket();
+Ticket c = new Ticket();
+
+
+
+
+                                                                                                                                                                   Unit 10 - 25
+===== PAGE 26 =====
+10.3: Passing Objects as Arguments to Methods
+
+
+
+
+
+                                                                                                                                          Unit 10 - 26
+===== PAGE 27 =====
+              Passing Objects as Arguments
+
+
+
+                                                                                                                in main❑Objects can be passed to methods as arguments.
+
+❑Java passes all arguments by value.                   item   address
+  ➢When an object is passed as an argument, the value of
+       the reference variable is passed.                                                         InventoryItem
+  ➢The value of the reference variable is an address or                                description   "Wrench"
+       reference to the object in memory.                                                                                       units            20
+❑A copy of the object is not passed, just a pointer to the         in the method
+   object.                                                                                                      one object                                                    i       address
+❑When a method receives a reference variable as an
+   argument, it is possible for the method to modify the
+   contents of the object referenced by the variable.            More precisely: for an object, a copy of the reference
+                                                                                                                      is passed. The method reaches the same object, but
+                                                                               cannot change which object the caller's variable refers
+                                                                                                        to.
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 27
+===== PAGE 28 =====
+      Passing Objects as Arguments: InventoryItem.java
+
+InventoryItem.java: note the three constructors (overloading, 10.4)                  InventoryItem.java (continued)
+
+
+  public class InventoryItem                                                  public void setUnits(int u)
+  {                                                                        {
+     private String description;  // Item description                           units = u;
+     private int units;           // Units on-hand                           }
+
+     public InventoryItem()                                                   public String getDescription()
+     {                                                                     {
+        description = "";                                                        return description;
+        units = 0;                                                         }
+     }
+                                                                              public int getUnits()
+     public InventoryItem(String d)                                         {
+     {                                                                           return units;
+        description = d;                                                    }
+        units = 0;                                                      }
+     }
+
+     public InventoryItem(String d, int u)
+     {
+        description = d;
+        units = u;
+     }
+
+     public void setDescription(String d)
+     {
+        description = d;
+     }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 28
+===== PAGE 29 =====
+      Passing Objects as Arguments: PassObject.java
+
+PassObject.java
+
+                                                                                                 Output
+  /**
+   * This program passes an object as an argument.
+                                                                          Description: Wrench
+   */
+                                                                          Units: 20  public class PassObject
+  {
+     public static void main(String[] args)
+     {                                                                                                  PassObject.java and InventoryItem.java go in
+        // Create an InventoryItem object.                                                    the same folder.
+        InventoryItem item = new InventoryItem("Wrench", 20);
+
+        // Pass the object to the displayItem method.
+        displayItem(item);
+     }
+
+                                                                         item is copied into i: both hold the     public static void displayItem(InventoryItem i)
+     {                                                                           same address.
+        System.out.println("Description: " + i.getDescription());
+        System.out.println("Units: " + i.getUnits());
+     }
+  }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 29
+===== PAGE 30 =====
+            Returning References From Methods
+
+❑Methods are not limited to returning the primitive
+                                                                public static InventoryItem getData()
+                                                                {  data types.
+                                                                  ...
+❑Methods can return references to objects as well.
+                                                                   return new InventoryItem("Hummer", 15);
+                                                                }
+❑Just as with passing parameters, a copy of the
+   object is not returned, only its address.                                                                                      return type               a new object
+❑Method return type:
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 30
+===== PAGE 31 =====
+             Returning Objects from Methods
+
+
+
+item = getData();                                            An InventoryItem object                                item     address
+
+                                                                    description           "Hummer"
+
+                                                                   units                   15
+
+
+
+
+
+                                                                                        address returned
+public static InventoryItem getData()
+{
+   ...
+   return new InventoryItem("Hummer", 15);
+}
+
+
+
+
+
+                                                                                                                                                                  Unit 10 - 31
+===== PAGE 32 =====
+                Check: Passing Objects
+
+
+                                                                         1. What does the first println display?InventoryItem item = new InventoryItem("Wrench", 20);
+rename(item);
+System.out.println(item.getDescription());
+replace(item);
+System.out.println(item.getDescription());
+
+public static void rename(InventoryItem it)
+{
+   it.setDescription("Hammer");                                     2. What does the second println display? Why?
+}
+
+public static void replace(InventoryItem it)
+{
+   it = new InventoryItem("Saw", 5);
+}
+
+                                                                         3. How many InventoryItem objects are created?
+
+
+
+
+
+                                                                                                                                                                  Unit 10 - 32
+===== PAGE 33 =====
+10.4: Method Overloading
+
+
+
+
+
+                                                                                                              Unit 10 - 33
+===== PAGE 34 =====
+                  Overloaded Methods
+
+❑Two or more methods in a class may have the same name; however, their parameter lists must
+  be different.
+❑Example:
+
+      public class MyMath
+      {
+                                                                       same name         public static int square(int number)
+         {
+            return number * number;                                              different parameter lists
+         }
+
+         public static double square(double number)
+         {
+            return number * number;
+         }
+      }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 34
+===== PAGE 35 =====
+        Overloaded Methods: OverloadingDemo.java
+
+OverloadingDemo.java
+
+                                                                                   Sample run
+  import java.util.Scanner;
+
+                                                                                 Enter an integer: 5  public class OverloadingDemo
+                                                                                That number's square is 25  {
+                                                                                 Enter a double: 2.5     public static void main(String[] args)
+                                                                                That number's square is 6.25     {
+        int iNumber;
+        double dNumber;
+
+        Scanner keyboard = new Scanner(System.in);
+                                                                                                                  int           calls square(int)
+        // Get an integer and display its square.
+        System.out.print("Enter an integer: ");
+        iNumber = keyboard.nextInt();                                             double        calls square(double)
+        System.out.println("That number's square is " +
+                           MyMath.square(iNumber));
+                                                                                     MyMath.java and OverloadingDemo.java go in the same
+        // Get a double and display its square.                                              folder.
+        System.out.print("Enter a double: ");
+        dNumber = keyboard.nextDouble();
+        System.out.println("That number's square is " +
+                           MyMath.square(dNumber));
+     }
+  }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 35
+===== PAGE 36 =====
+                  Overloaded Methods
+
+
+
+                                                                              two different signatures❑Java uses the method signature (name, number, type of
+   parameters and order of parameters) to determine
+                                                         square(int)
+   which method to call.                                    square(double)
+❑This process of matching a method call with the correct
+  method is known as binding. The compiler uses the           same signature, different return type
+  method signature to determine which version of the
+                                                                  public static void show(int a) { }
+  overloaded method to bind the call to.                        public static int show(int a)
+                                                                  {
+❑The return type of the method is not part of the method         return a;
+   signature.                                                     }
+❑Example:                                                                  Compiler error (inside a class named Show)
+
+                                                                      error: method show(int) is already
+                                                                      defined in class Show
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 36
+===== PAGE 37 =====
+              Overloaded Methods: Pay.java
+
+Pay.java
+
+  /**
+   * This class uses overloaded methods to return an employee's                               (int, double): hourly
+   * weekly salary.
+   */
+                                                                                           Pay.getWeeklyPay(40, 25.50)  public class Pay
+  {
+     public static double getWeeklyPay(int hours, double payRate)                                                                                1020.0
+     {
+        return hours * payRate;
+     }
+                                                                                                             (double): salaried
+     public static double getWeeklyPay(double yearlySalary)
+     {                                                                                           Pay.getWeeklyPay(65000.0)
+        return yearlySalary / 52;
+     }
+  }                                                                             1250.0
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 37
+===== PAGE 38 =====
+                Overloaded Constructors
+
+
+
+                                                                         From InventoryItem (10.3):❑Class constructors are like methods.
+
+                                                                public InventoryItem()❑This means that they can also be overloaded.
+                                                                public InventoryItem(String d)
+❑Overloading constructors gives programmers           public InventoryItem(String d, int u)
+  more than one way to construct an object of that
+   class.                                                                             three ways to create one
+❑All of the previous restrictions on overloading          new InventoryItem()
+                                                               new InventoryItem("Wrench")
+                                                               new InventoryItem("Wrench", 20)  apply to constructors as well.
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 38
+===== PAGE 39 =====
+                Overloaded Constructors
+
+❑If we have both a no-arg and an overloaded constructor that accepts 2 doubles, what would
+  happen when we execute the following code:
+
+
+
+      Rectangle box1 = new Rectangle();                            public Rectangle()
+                                                                                   { ... }
+      Rectangle box2 = new Rectangle(5.0, 10.0);
+
+                                                                                  public Rectangle(double length, double width)
+                                                                                   { ... }
+
+
+
+❑The first one would use the no-arg constructor.
+❑The second one would use the other constructor.
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 39
+===== PAGE 40 =====
+               Revisiting the No-Arg Constructor
+
+
+❑Java automatically provides a default constructor for
+                                                               public Rectangle()
+  a class only if no constructor is written.                     {
+                                                                  length = 1.0;
+❑We, as programmers, can provide a no-arg                  width = 1.0;
+   constructor. This is a constructor that accepts no            }
+   arguments.                                                 public Rectangle(double length, double width)
+                                                               {
+❑If a constructor that accepts arguments is written, we          this.length = length;
+                                                                  this.width = width;
+   should also write a no-arg constructor.                     }
+
+❑If we write a no-arg constructor, we should provide
+   the initialization of all instance fields.
+                                                                               Notice: Both constructors set every field: the same work is
+                                                                                     written twice.
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 40
+===== PAGE 41 =====
+     The this Reference: Calling Another Constructor
+
+
+❑The this reference can also be used to call a
+                                                               public Rectangle()
+                                                               {   constructor from another constructor.
+                                                                  this(1.0, 1.0);
+❑Elaborate constructor chaining can be created       }
+
+                                                               public Rectangle(double length, double width)   using this technique.
+                                                               {
+❑If this(...) is used in a constructor, it must be        this.length = length;                                                                  this.width = width;
+                                                               }   the first statement.
+
+                                                                              The no-arg constructor passes 1.0, 1.0 to the other constructor.
+
+
+
+If this(...) is not first:
+
+ error: call to this must be first
+ statement in constructor
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 41
+===== PAGE 42 =====
+         Constructor Chaining: RectangleDemo.java
+
+Rectangle.java                                                      RectangleDemo.java
+
+  public class Rectangle                                   public class RectangleDemo
+  {                                                         {
+     private double length;                                   public static void main(String[] args)
+                                                               {     private double width;
+                                                                   Rectangle box1 = new Rectangle();
+                                                                   Rectangle box2 = new Rectangle(5.0, 10.0);     public Rectangle()
+     {
+                                                                   System.out.println("box1 area: " + box1.getArea());
+        this(1.0, 1.0);                                                                   System.out.println("box2 area: " + box2.getArea());
+     }                                                               }
+                                                            }
+     public Rectangle(double length, double width)
+     {
+        this.length = length;                               Output
+        this.width = width;
+     }                                                                                                    Rectangle.java and RectangleDemo.java go in
+                                                  box1 area: 1.0
+                                                                                                                 the same folder.                                                  box2 area: 50.0     public double getArea()
+     {
+        return length * width;
+     }
+  }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 42
+===== PAGE 43 =====
+                  Check: Overloading
+
+
+                                                                     1. What does each call display?
+public static void show(int a)
+{
+   System.out.println("A");
+}
+
+public static void show(double a)
+{
+   System.out.println("B");                                    2. Could we also add int show(int a)? Why or why not?
+}
+
+public static void show(int a, double b)
+{
+   System.out.println("C");
+}
+
+                                                                     3. Where must this(...) go in a constructor?
+
+
+Calls: show(5); show(5.0); show(2, 3);
+
+
+
+
+
+                                                                                                                                                                   Unit 10 - 43
+===== PAGE 44 =====
+10.5: The toString Method
+
+
+
+
+
+                                                                                                              Unit 10 - 44
+===== PAGE 45 =====
+                 The toString Method
+
+
+❑The toString method of a class can be called explicitly:
+
+      Stock xyzCompany = new Stock("XYZ", 9.62);                                      Trading symbol: XYZ
+      System.out.println(xyzCompany.toString());                                      Share price: 9.62
+
+
+❑However, the toString method does not have to be called explicitly but is
+   called implicitly whenever you pass an object of the class to println or
+  print.
+
+      Stock xyzCompany = new Stock("XYZ", 9.62);                                      Trading symbol: XYZ
+      System.out.println(xyzCompany);                                                 Share price: 9.62
+
+❑The toString method is also called implicitly whenever you concatenate an
+   object of the class with a string.
+
+      Stock xyzCompany = new Stock("XYZ", 9.62);                                      The stock data is:
+      System.out.println("The stock data is:\n" + xyzCompany);                        Trading symbol: XYZ
+                                                                                      Share price: 9.62
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 45
+===== PAGE 46 =====
+            The toString Method: Stock.java
+
+Stock.java
+
+  public class Stock                                                          ❑toString returns a String.
+  {
+     private String symbol;     // Trading symbol of stock
+     private double sharePrice; // Current price per share                  ❑It does not print: println does.
+
+     public Stock(String sym, double price)
+     {
+        symbol = sym;
+        sharePrice = price;
+     }
+
+     public String getSymbol() { return symbol; }
+
+     public double getSharePrice() { return sharePrice; }
+                                                                                                    Tip: The header must be exactly public
+     /**                                                             String toString()
+      * toString method
+      */
+     public String toString()
+     {
+        // Create a string describing the stock.
+        String str = "Trading symbol: " + symbol +                                      Caveat: Every class already has a
+                     "\nShare price: " + sharePrice;                              toString; writing our own replaces it. More
+        return str;                                                                 on this next week.
+     }
+  }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 46
+===== PAGE 47 =====
+         The toString Method: StockDemo1.java
+
+StockDemo1.java
+
+                                                                                        Output
+  /**
+   * This program demonstrates the Stock class's                                                                    Trading symbol: XYZ
+   * toString method.                                                                   Share price: 9.62
+   */
+  public class StockDemo1
+  {
+                                                                                                   Stock.java and StockDemo1.java go in the same folder.     public static void main(String[] args)
+     {
+        // Create a Stock object for the XYZ Company.
+        // The trading symbol is XYZ and the current
+        // price per share is $9.62.
+        Stock xyzCompany = new Stock("XYZ", 9.62);
+
+        // Display the object's values.
+        System.out.println(xyzCompany);
+     }
+  }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 47
+===== PAGE 48 =====
+                    Check: toString
+
+
+                                                                     1. What does System.out.println(p); display?
+public class Point
+{
+   private int x;
+   private int y;
+
+   public Point(int x, int y)
+   {
+      this.x = x;                                                2. What does System.out.println("Point is " + p); display?
+      this.y = y;
+   }
+
+   public String toString()
+   {
+      return "(" + x + ", " + y + ")";
+   }
+}                                                                    3. What would the first line display without the toString
+                                                      method?
+
+Assume: Point p = new Point(3, 4);
+
+
+
+
+
+                                                                                                                                                                   Unit 10 - 48
+===== PAGE 49 =====
+10.6: Association
+
+
+
+
+
+                                                                                                  Unit 10 - 49
+===== PAGE 50 =====
+                         Association
+
+❑Creating an instance of one class as a                                              A Course object
+  reference in another class is called object
+                                                              courseName     "ES1036a"
+   association.
+                                                              instructor      address
+❑Association creates a "has a" relationship
+                                                              textbook        address             Instructor
+  between objects.
+
+
+                                                 A Course has an Instructor and has
+                                                        a Textbook.
+                                                                                                              Textbook
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 50
+===== PAGE 51 =====
+                  Problem Statement
+
+❑Create a learning management system in which instructors teach courses and use textbooks.
+❑What do you think the classes are ?
+
+
+
+
+Hint from Unit 9: underline the nouns.
+
+
+          ?                 ?                 ?
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 51
+===== PAGE 52 =====
+                Association in UML Diagrams
+
+
+
+                    Course                                                                        Instructor
+
+ - courseName : String                                                  - lastName : String
+                                                                            - firstName : String - instructor : Instructor
+                                                                            - officeNumber : String
+ - textbook : Textbook
+
+                                                                            + Instructor(lname : String,
+ + Course(name : String,                                                                                          fname : String,
+          instr : Instructor,                                                         office : String)
+          txt : Textbook)                                               + set(lname : String, fname : String,
+ + getName() : String                                                           office : String) : void
+                                                                            + toString() : String
+ + getInstructor() : Instructor
+ + getTextBook() : Textbook
+ + toString() : String
+                                                                                     Textbook
+
+Lines connect a class to the classes it holds references to.                             - title : String
+                                                                            - author : String
+                                                                            - publisher : String
+
+                                                                            + Textbook(title : String, author : String,
+                                                                                          publisher : String)
+                                                                            + set(tit : String, auth : String,
+                                                                                     pub : String) : void
+                                                                            + toString() : String
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 52
+===== PAGE 53 =====
+                   Association: Course.java
+
+Course.java
+  public class Course                                   ❑Two fields refer to other
+  {
+     private String courseName;      // Name of the course                                   objects.
+     private Instructor instructor;  // The instructor
+     private Textbook textbook;      // The textbook                      ❑instructor and
+     public            Course(String name, Instructor instr, Textbook book)                   textbook in toString call     {
+        courseName                  =                     name;
+        instructor                  =                     instr;                                                                their own toString.
+        textbook = book;
+     }
+
+     public String getName() { return courseName; }
+
+     public Instructor getInstructor() { return instructor; }
+
+     public Textbook getTextBook() { return textbook; }
+                                                                                                 Fixed: getTextBook now returns     public String toString()
+     {                                                                         Textbook, not Instructor.
+        String str = "Course name: " + courseName +
+                     "\nInstructor Information:\n" +
+                     instructor +
+                     "\nTextbook Information:\n" +
+                     textbook;
+        return str;
+     }
+  }
+
+
+
+                                                                                                                                                                     Unit 10 - 53
+===== PAGE 54 =====
+                  Association: Instructor.java
+
+Instructor.java
+
+  public class Instructor
+  {
+                                                                                        Your turn: Textbook is left for you to     private String lastName, firstName, officeNumber;
+                                                                                                      write (Practice 1).
+     public Instructor(String lname, String fname, String office)
+     {
+        lastName = lname;
+        firstName = fname;
+        officeNumber = office;
+     }
+
+     public void set(String lname, String fname, String office)
+     {
+        lastName = lname;
+        firstName = fname;
+        officeNumber = office;
+     }
+
+     public String toString()
+     {
+        String str = "Last Name: " + lastName +
+                     "\nFirst Name: " + firstName +
+                     "\nOffice Number: " + officeNumber;
+        return str;
+     }
+  }
+
+
+
+
+                                                                                                                                                                     Unit 10 - 54
+===== PAGE 55 =====
+                Association: CourseDemo.java
+
+CourseDemo.java
+
+                                                                                            Output
+  public class CourseDemo
+  {
+                                                                                              Course name: ES1036a
+     public static void main(String[] args)                                                                                              Instructor Information:
+     {                                                                                      Last Name: Ouda
+        // Create an Instructor object.                                                First Name: Abdelkader
+        Instructor myInstructor =                                                        Office Number: ACEB 4452
+           new Instructor("Ouda", "Abdelkader", "ACEB 4452");                       Textbook Information:
+                                                                                             Starting with Java by Gaddis from Pearson
+
+        // Create a Textbook object.
+        Textbook myBook =
+           new Textbook("Starting with Java", "Gaddis", "Pearson");
+
+        // Create a Course object.
+        Course myCourse =
+                                                                                      Needs Course, Instructor and your Textbook class in           new Course("ES1036a", myInstructor, myBook);
+                                                                                                            the same folder.
+        // Display the course information.
+        System.out.println(myCourse);
+     }
+  }
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 55
+===== PAGE 56 =====
+                   Association in Memory
+
+
+                                                   Instructor main
+
+                                        lastName             "Ouda"
+myInstructor      address
+                                        firstName         "Abdelkader"
+                                        officeNumber      "ACEB 4452"              Course
+myBook             address
+                                                                              courseName        "ES1036a"
+
+                                                                              instructor         address
+myCourse           address
+                                                                              textbook           address
+
+
+                                         Textbook
+
+                                        title     "Starting with Java"
+                                                                             Has a: The Course object does not
+                                        author          "Gaddis"                       contain the other objects: it holds their
+                                                                                             addresses.
+
+
+
+
+
+                                                                                                                                                                   Unit 10 - 56
+===== PAGE 57 =====
+10.7: Copying Objects
+
+
+
+
+
+                                                                                                         Unit 10 - 57
+===== PAGE 58 =====
+              Methods That Copy Objects
+
+
+                                                                            reference only copy     Stock b = a;❑There are two ways to copy an object.
+  ➢You cannot use the assignment operator to copy                                                                                                         Stock                                                a     address
+      reference types
+                                                                                        symbol        "XYZ"
+   ➢Reference only copy
+                                                b     address
+   ➢This is simply copying the address of an object
+        into another reference variable.
+  ➢Deep copy (correct)                                          deep copy          Stock b = new Stock(a);
+   ➢This involves creating a new instance of the class
+                                                                                                         Stock
+     and copying the values from one object into the     a     address
+     new object.                                                                      symbol        "XYZ"
+
+
+                                                                                                         Stock                                                b     address
+
+                                                                                        symbol        "XYZ"
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 58
+===== PAGE 59 =====
+                 Copy Constructors
+
+❑A copy constructor accepts an existing object of the same class and clones it.
+
+
+
+                                                                                                           Stock  public Stock(Stock object2)
+  {
+                                                 company1    address           symbol       "XYZ"     symbol = object2.symbol;
+     sharePrice = object2.sharePrice;
+                                                                                          price        9.62
+  }
+
+
+
+
+  // Create a Stock object
+                                                                                                           Stock  Stock company1 = new Stock("XYZ", 9.62);
+                                                 company2    address           symbol       "XYZ"
+  // Create company2, a copy of company1
+  Stock company2 = new Stock(company1);                                                                                          price        9.62
+
+
+                                                                                              two objects, same values
+
+
+
+
+
+                                                                                                                                                                     Unit 10 - 59
+===== PAGE 60 =====
+                Check: Copying Objects
+
+
+                                                                     1. What is the value of a == b ?
+Stock a = new Stock("XYZ", 9.62);
+Stock b = new Stock(a);
+Stock c = a;
+
+
+
+                                                                     2. What is the value of a == c ? Why?Assume: Stock has the copy constructor from the previous slide.
+
+
+
+
+
+                                                                     3. How many Stock objects are there?
+
+
+
+
+
+                                                                                                                                                                   Unit 10 - 60
+===== PAGE 61 =====
+                       Practice
+
+
+1     Create the Textbook class according to the UML and the expected output.
+
+
+
+
+
+2     Implement the following class and create a driver to test all the methods and
+       concepts we have gone through. In addition to the UML methods, add a toString
+     and a copy constructor as well (equals: next week).
+
+
+
+
+
+                                                                                                                                                          Unit 10 - 61
+===== PAGE 62 =====
+                    Practice
+
+
+                                                        BankAccount
+
+                                        - balance : double
+
+                                        + BankAccount()
+   Overloaded constructors                  + BankAccount(startBalance : double)
+                                        + BankAccount(str : String)
+                                        + deposit(amount : double) : void
+ Overloaded deposit methods                                        + deposit(str : String) : void
+                                        + withdraw(amount : double) : void
+Overloaded withdraw methods               + withdraw(str : String) : void
+                                        + setBalance(b : double) : void
+Overloaded setBalance methods               + setBalance(str : String) : void
+                                        + getBalance() : double
+
+
+
+
+
+                                                                                                                                                 Unit 10 - 62
+===== PAGE 63 =====
+                      Unit 10 Summary
+
+
+
+    Scope and this                                                                 static members
+
+Same name is fine in separate scopes; the innermost wins.          Belong to the class; called with the class name; no this.
+this.name reaches a shadowed instance variable; this(...)
+chains constructors.
+
+
+     Passing objects                                               Overloading
+
+A copy of the reference is passed or returned, never the         Same name, different parameter lists; return type is not part
+object.                                                            of the signature.
+
+
+
+
+     toString                                                     Copying and association
+
+Returns a String describing the object; println and + call it for      Copy constructor makes a deep copy; a class can hold
+you. More next week.                                             references to other objects.
+
+
+
+
+
+                                                                                                                                                                  Unit 10 - 63

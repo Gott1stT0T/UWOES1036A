@@ -1,0 +1,915 @@
+
+===== PAGE 1 =====
+             DEPARTMENT OF ELECTRICAL & COMPUTER ENGINEERING
+                          FACULTY OF ENGINEERING
+                     THE UNIVERSITY OF WESTERN ONTARIO
+
+                              ES1036a Mock Exam
+
+                                     Total Marks: 100
+
+                                  Time: 3 Hours
+
+     Student Name __________________________________
+
+     Student Number __________________________________
+
+
+       Instructions (Please Read):
+
+   1.  This book contains 44 questions.
+   2.  This is a closed book examination. No calculators are permitted.
+   3. The last page contains supplementary information.
+   4.  Please do not detach any page from the exam booklet.
+   5. Read each question carefully and ration your time accordingly.
+   6.  This examination constitutes 40% of your total grade for this course.
+   7.  Please use the space provided beneath each question for your answer.
+   8.  Please write legibly.
+     Supplementary info:
+
+     Code related info:
+  •  Creating a scanner object:
+     Scanner s = new Scanner(System.in);
+  •  Using that object to input a character:
+     char c = s.next().charAt(0);
+  •  Using that object to input an integer:
+       int c = s.nextInt();
+  •  Declaration of abstract class:
+      public abstract class ClassName {  . . . }
+  •  Declaration of abstract method:
+      public abstract return_type methodName();
+  •  Inheriting class:
+      public class newClass extends oldClass {  . . . }
+  •  Implementing interfaces:
+      public class myClass implements Interface1, Interface2 {}
+  •  Inheriting class and Implementing interfaces:
+      public class myClass extends TheClass implements Interface1, Interface2 {}
+
+
+
+"University policy states that cheating on an examination is a scholastic offense. The
+commission of a scholastic offense is attended by academic penalties which might include
+expulsion from the program. If you are caught cheating, there will be no second warning".
+===== PAGE 2 =====
+TOTAL: Part I _____/35 + Part II _____/30 + Part III _____/35 = _________/100
+
+
+
+
+      Part I: Multiple choice: Identify the correct answer (1x35 = 35 Marks)
+
+     Q1.   Which of the following is a machine independent programming entity?
+     (a)  Object code
+     (b)  Bytecode
+     (c)  Binary code
+     (d)  None of the above
+
+
+     Q2.   True or False: If you define an abstract class called MyClass in Java and extends
+              that class to AnotherClass, you can use the following statement in the main()
+            method.
+
+          MyClass [] mc = new MyClass[10];
+
+     (a)  True
+     (b)  False
+
+     Q3.    In the following Java statement, in is
+
+
+           Scanner sc = new Scanner(System.in);
+
+     (a)  It’s a Scanner type object.
+     (b)  an InputStream type public static field in System
+          class.
+     (c)  a method in System class.
+     (d)  a System type object.
+
+     Q4.   What will be the output of the following code?
+
+          String[] city =  {“London“};
+          System.out.println(city[0].length());
+
+
+     (a)  1
+     (b)  5
+     (c)  6
+     (d)  7
+
+     Q5.   What will be the output of the following java code segment?
+
+
+          int[][] matrix = {
+            {1, 2, 3},
+            {2, 3, 4, 5},
+            {3},
+            {4, 5},
+            {5}
+          };
+          System.out.println(matrix.length);
+
+
+     (a)  1
+     (b)  2
+     (c)  3
+     (d)  4
+     (e)  5
+
+
+
+
+
+ES1036 Mock final exam © QMR                                              2 /16
+===== PAGE 3 =====
+     Q6.   Based on the given inheritance chain what will the output of the following code-
+           segment?
+
+      public class DriverClass{
+       public static void main(String[] k){
+        AbstractParent x = new GrandChild1();
+        boolean y = (x instanceof Interface1);
+        System.out.println(y);
+       }
+      }
+
+
+
+
+
+     (a)  true
+     (b)  false
+
+     Q7.   Which of the following statements is FALSE?
+     (a)  In Java every class we create is inherited from
+       another class.
+     (b)  In Java, the entry point for the java interpreter is
+          the main() method.
+     (c)  println() is a PrintStream type method.
+     (d)  In Java, a data field in a class definition can only
+          be initialized within the constructors.
+
+     Q8.  How many integer-array type reference-variables are created in the stack when the
+            following Java statement is executed?
+
+          int [] myArray = new int[10];
+
+     (a)  0
+     (b)  1
+     (c)  10
+
+
+     Q9.   True or False: the following Interface declaration is valid
+
+          public interface MyInterface{
+           //Contains no data field or method
+          }
+     (a)  True
+     (b)  False
+
+     Q10.  Which of the following statements is most accurate for the given code below:
+
+
+          public class Test {
+              public static void main(String[] args) {
+                  double radius;
+                  final double PI= 3.15169;
+                  double area = radius * radius * PI;
+                  System.out.println("Area is " + area);
+              }
+          }
+     (a)  The code will not compile because the variable radius
+          is not initialized.
+     (b)  The code compiles and runs fine.
+     (c)  The code has no compilation error but it will get a
+          runtime error because radius is not initialized.
+     (d)  The code has a compilation error because a constant PI
+          is defined inside a method.
+
+
+
+
+ES1036 Mock final exam © QMR                                              3 /16
+===== PAGE 4 =====
+     Q11.  True or False: In Java, if a local variable is not initialized during its declaration, it
+              will be initialized with a default value.
+     (a)  True
+     (b)  False
+
+     Q12.  Which of the following modifiers can only be used, both for a local variable/
+             reference-variable and for a field in Java?
+     (a)  public
+     (b)  private
+     (c)  protected
+     (d)  final
+     (e)  static
+     (f)  abstract
+
+     Q13.  What does the last statement in the following code segment print if the user enters
+             the string Hello World from the keyboard?
+          Scanner x = new Scanner(System.in);
+          System.out.print("Input a string: ");
+          System.out.print(new String(x.nextLine()));
+
+
+     (a)  Hello World
+     (b)  Hello
+     (c)  Nothing will be printed
+
+     Q14.  True or False: An abstract class declaration may or may not have any abstract
+            method.
+
+
+     (a)  True
+     (b)  False
+
+     Q15.  True or False: Java assigns a default value to a data field if no value is explicitly
+            assigned to it
+
+
+     (a)  True
+     (b)  False
+
+     Q16.  Which of the following choices is correct for the given java statement:
+
+          ClassA xa = new ClassB();
+
+
+     (a)  ClassA is a derived class of ClassB
+     (b)  ClassB is an implemented class of an Interface called
+          ClassA
+     (c)  An abstract class ClassB is a super class of ClassA
+     (d)  All of the above
+     (e)  None of the above
+
+
+     Q17.  YES or NO: Based on the following inheritance-chain diagram, the given java
+             statement is TRUE.
+
+           Class_1 myref = new Class_3();
+
+
+
+
+     (a)  Yes
+     (b)  No
+
+
+
+
+
+ES1036 Mock final exam © QMR                                              4 /16
+===== PAGE 5 =====
+     Q18.   In the following class declaration what is the access privilege of the method
+         doNothing()?
+
+
+           public class MyClass{
+                public static int kk;
+                static void doNothing(){
+                      System.out.println("\n"+kk);
+                }
+           }
+
+     (a)  Public
+     (b)  Private
+     (c)  Protected
+     (d)  Default
+
+
+     Q19.  What will be the output of the following code?
+
+
+          public static void main(String[] arg) {
+            int[] myArray = {3,2,4};
+            add(myArray);
+            System.out.println(myArray[0]);
+          }
+          public static void add(int[] a) {
+            for(int i = 1; i<a.length;i++)
+              a[0]=a[0]+a[i];
+          }
+
+     (a)  3
+     (b)  9
+     (c)  12
+     (d)  The code will not compile
+
+     Q20.  True or False: Any called method cannot return more than one variable (or
+             reference-variable or value) to the calling method.
+     (a)   True
+     (b)   False
+
+     Q21.  True or False: There can be more than one constructor in a class?
+     (a)  True
+     (b)  False
+
+     Q22.  Which of the following statements is most accurate for the given code below:
+
+      public class Test {
+         private int t;
+
+         public static void main(String[] args) {
+           int x;
+           System.out.println(t);
+         }
+      }
+
+     (a)  The program compiles and runs fine, and outputs 0.
+     (b)  The variable t is private and therefore cannot be
+          accessed in the main method.
+     (c)  The variable x is not initialized and therefore causes
+          errors.
+     (d)  t is a non-static variable, and it cannot be
+          referenced in a static context in the main() method.
+     (e)  The variable t is not initialized and therefore causes
+          errors.
+
+
+
+
+ES1036 Mock final exam © QMR                                              5 /16
+===== PAGE 6 =====
+     Q23.   If a class named Student has a constructor Student(String name) defined
+               explicitly, the following constructor is implicitly provided.
+
+     (a)  public Student()
+     (b)  protected Student()
+     (c)  private Student()
+     (d)  Student()
+     (e)  None of the above is provided
+
+
+     Q24.  Which of the following statements is FALSE?
+     (a) Multiple inheritances can be approximated by multiple
+         interfaces.
+     (b) Any data field declared in an interface is public,
+         final, and static by default.
+     (c) Interface methods are public and abstract by default.
+     (d) The constructor without a parameter can only be included
+         in an interface declaration.
+     (e) None of the above.
+
+
+     Q25.  The method ___ overrides the following method in a derived class.
+
+           protected double xMethod(int x) {…};
+
+     (a)  private double xMethod(int x) {…}
+     (b)  protected int xMethod(double x) {…}
+     (c)  public double xMethod(double x) {…}
+     (d)  public double xMethod(int x) {…}
+
+
+     Q26.  Given the declaration Circle[] x = new Circle[10], which of the
+            following statements is most accurate.
+
+
+     (a)  x contains an array of ten int values.
+     (b)  x contains an array of ten objects of the Circle type.
+     (c)  x contains a reference to an array and each element in
+          the array can hold a reference to a Circle object.
+     (d)  x contains a reference to an array and each element in
+          the array can hold a Circle object.
+
+
+     Q27.  Which of the following statements is most accurate for the given code below:
+
+
+          public class Test {
+           int x;
+           public Test(String t) {
+             System.out.println("Test" + t);
+           }
+           public static void main(String[] args) {
+              Test test = null;
+             System.out.println(test.x);
+          }
+       }
+     (a)  The program has a compilation error because x has not
+          been initialized.
+     (b)  The program has a compilation error because test is
+          not initialized.
+     (c)  The program will not run (runtime error) because test
+          is not pointing to anywhere (null reference).
+     (d)  The program has a compilation error because Test does
+          not have a default constructor.
+
+
+
+ES1036 Mock final exam © QMR                                              6 /16
+===== PAGE 7 =====
+     Q28.  Ture or False: Given the following codes in two packages, the reference object cR2
+              in Class C3 can access the member variable y of Class C1.
+
+         Package p1
+       public class C1 {                    public class C2 {
+         public int x;                        void aMethod() {
+         int y;                                 C1 cR1 = new C1();
+         private int z;                       }
+                                            }
+         public void m1() {
+         }
+         void m2() {
+         }
+         private void m3() {
+         }
+       }
+
+
+         Package p2
+       public class C3 {
+         void aMethod() {
+           C1 cR2 = new C1();
+         }
+       }
+
+     (a)  True
+     (b)  False
+
+
+     Q29.  [See the code in Q28] Ture or False: The reference object cR1 in Class C2 can
+             access the member variable y of Class C1.
+     (a)  True
+     (b)  False
+
+     Q30.  What will be the output of the following code segment?
+
+           double[] ma = {8,6,3};
+           double[] ya = {9,7,4,2};
+           ma = ya;
+           System.out.println(ma[2]);
+     (a)  3
+     (b)  4
+     (c)  6
+     (d)  7
+
+     Q31.  What will be the output of the following code segment?
+
+           int[][] matrix = {{1, 2},{2, 7, 8, 5},{3, 4},{9, 5},{5}};
+           System.out.println(matrix[2][2]);
+     (a)  7
+     (b)  8
+     (c)  4
+     (d)  The code will result in a run-time error.
+
+     Q32.  What will be the output of the following code segment?
+
+           int[][] matrix = {{1, 2},{2, 7, 4, 5},{3, 4},{4, 5},{5}};
+           System.out.println(matrix[2][1]);
+     (a)  2
+     (b)  7
+     (c)  3
+     (d)  4
+
+
+
+
+
+ES1036 Mock final exam © QMR                                              7 /16
+===== PAGE 8 =====
+     Q33.   In the following inheritance-chain diagram, what’s the relationship between
+            Class_2 (concrete class) and Interface_1?
+
+
+
+
+
+     (a)  There is no relationship between these two
+     (b)  Class_2 and Interface_1 have the same root.
+     (c)  Class_2 implements the methods declared in Interface_1
+       and in Interface_2.
+     (d)  Class_2 implements the methods declared in Interface_1
+       only.
+
+
+     Q34.   In the following inheritance-chain diagram, if Class_1 has a non-final public
+            method, can that method be overwritten in Class_3?
+
+
+
+
+
+     (a)  Yes
+     (b)  No
+
+
+     Q35.  What will be the output of the following code?
+
+           public class myClass {
+                public static void main(String[] args) {
+                      myInterface mi = new someClass();
+                      mi.printInfo();
+                  }
+                }
+           public interface myInterface{
+                int x = 5;
+                void printInfo();
+               }
+           public class someClass implements myInterface{
+                public void printInfo(){
+                      int z = 3; z = ++x+z;
+                      System.out.println(z);
+               }
+           }
+
+     (a)  9
+     (b)  8
+     (c)  3
+     (d)  The code will not be compiled.
+
+
+
+
+
+ES1036 Mock final exam © QMR                                              8 /16
+===== PAGE 9 =====
+      Part II: Write the output for each of the following programs. Note: There are no
+       errors in the code segments in this section [30 Marks]
+
+Q36.  Hint: Drawing the memory diagram may help solve this problem [10 Marks]
+
+       //The Code
+
+                                                                          Object
+
+
+ package InheritanceChain;                                              Person
+
+ public class Person {
+     public String name;                                          Employee
+     public int age;
+     public Person() {
+         name = "George Washington";                                MyProject
+         age = 292;
+         System.out.printf("Name: %s, Age: %d\n", name, age);;
+     }
+     public void ripAge() {
+         if(age>122)//the longest living person (Jeanne Calment) was 122 years old
+             System.out.println(name + " is resting in peace.");
+         else
+             System.out.println(name + " is still around us.");
+     }
+ }
+
+ public class Employee extends Person {
+     public double salary;
+     public Employee() {
+         this("History: First US president", 25000);//25 thousand
+         salary = 400000; //four hundred thousand.
+         System.out.println(this);;
+     }
+     public Employee(String value, double salary) {
+         System.out.printf("%s, Starting Salary: US$%.0f\n", value, salary);
+     }
+     public String toString() {
+         return String.format("Current US President's Yearly Salary:
+ US$%.0f",salary);
+     }
+ }
+
+ public class MyProject extends Employee {
+     public String background;
+     public MyProject() {
+         background = "Army Officer (Lieutenant Cornel)";
+         System.out.println(name + "'s Background: "+background);
+     }
+     public static void main(String[] args) {
+         MyProject mp = new MyProject();
+         mp.ripAge();
+     }
+ }
+       //Work space (if needed)
+
+
+
+
+
+       //Output
+
+
+
+
+
+ES1036 Mock final exam © QMR                                              9 /16
+===== PAGE 10 =====
+     Q37.  [5 Marks]
+
+public class MyClass{
+     public static Scanner input = new Scanner(System.in);
+     public static void main(String[] args){
+           AbstractIdea nn = new AnotherClass();
+           AnotherClass an = new AnotherClass(7);
+           nn.doNothing();
+           nn = an;
+           nn.doNothing();
+     }
+}
+public abstract class AbstractIdea{
+     int fun;
+     AbstractIdea(){fun = 1;}
+     AbstractIdea(int fun){this.fun = this.fun + fun;}
+     abstract void doNothing();
+}
+public class AnotherClass extends AbstractIdea{
+     AnotherClass(){System.out.println("Do nothing");}
+     AnotherClass(int fun){super(fun);}
+     void doNothing() {System.out.println("Have a fun value of
+"+fun);}
+}
+
+      Output:
+
+
+
+
+     Q38.  [4 Marks] What will be the output of the following code segment? Assume that all
+             the required classes have been added.
+
+            public class testClass {
+            public static void main(String[] args){
+              Rectangle r = new Rectangle(3, 2);
+              Triangle t = new Triangle(5, 2);
+              GeometricObject figref;
+              figref=new Triangle(5, 8);
+              printArea(figref);figref = r;
+              printArea(r);printArea(t);
+              printArea(figref);
+             }
+            public static void printArea(GeometricObject k){
+               System.out.println(k.area());
+             }
+            }
+            abstract class GeometricObject {
+              double dim1; double dim2;
+              GeometricObject(double a, double b) {
+              dim1 = a; dim2 = b;
+             }
+             abstract double area();
+            }
+            class Rectangle extends GeometricObject {
+              Rectangle(double a, double b) {
+              super(a, b);
+             }
+             double area() {
+              return dim1 * dim2;
+             }
+            }
+            class Triangle extends GeometricObject {
+              Triangle(double a, double b) {
+              super(a, b);
+
+
+ES1036 Mock final exam © QMR                                              10 /16
+===== PAGE 11 =====
+             }
+             double area() {
+              return dim1 * dim2 / 2;
+             }
+            }
+      Output:
+
+
+
+
+
+     Q39.   [2 Marks] What will be the output of the following code segment? Assume that all
+             the required classes have been added.
+
+ public class testClass {
+  public static void main(String[] args) {
+     NameInterface n = new Name(); System.out.println(n);
+  }
+ }
+ public interface NameInterface {
+    public static final String msg = "Welcome";
+    public String toString();
+ }
+ public class Name implements NameInterface{
+    private String first;// first name
+    private String last; // last name
+    public Name (){first = "Matt"; last = "Turner";}
+    public Name (String firstName, String lastName){
+      first = firstName; last = lastName;
+    }
+     public String toString(){
+         return msg+" "+first+" "+last;
+    }
+ }
+      Output:
+
+
+
+
+     Q40.  [3 Marks] What will be the output of the following code segment? Assume that all
+             the required classes have been added.
+
+      public class MyExam {
+           public static void main(String[] args) {
+                GrandChild gc = new GrandChild();
+                gc.doNothing();
+           }
+      }
+      class Parent{
+           public int k; Parent(){k=10;}
+           public void display() {
+                System.out.println("I am a parent");
+           }
+           public void doNothing(){
+                System.out.println("The number is: "+k);
+                System.out.println("Do nothing");
+                display();
+           }
+      }
+      class Child extends Parent{
+           public double p; Child(){super(); p = 12.7;}
+
+
+
+ES1036 Mock final exam © QMR                                              11 /16
+===== PAGE 12 =====
+      }
+      class GrandChild extends Child{
+           public double g; GrandChild(){super(); g = 3.4;}
+      }
+      Output:
+
+
+
+
+
+     Q41.   [6 Marks] What will be the output of the following code segment? Assume that all
+             the required classes have been added.
+
+       public class MyClass {
+                   public static int snum = 1, myNum = -1, x = 1;
+           public static void main(String[] args) {
+               int num1 = -2, num2 = 1;
+               System.out.println(FunctionOne(num1));
+               System.out.println(FunctionOne(num2));
+               System.out.println(FunctionTwo(-1) - x);
+               System.out.println(FunctionTwo(num2));
+           }
+           public static int FunctionOne(int f1){
+               int k = myNum + f1 + snum++;
+               myNum = FunctionTwo(k);
+               return myNum++;
+           }
+           public static int FunctionTwo(int f2){
+               int k = snum + f2 + myNum;
+               return k;
+           }
+       }
+      Output:
+
+
+
+
+
+ES1036 Mock final exam © QMR                                              12 /16
+===== PAGE 13 =====
+Part III: Code Writing in Java. [35 Marks]
+
+     Q42.  [10 Marks] Define a public static method matrixManipulation() that will accept two
+            double-type 2D array references a and b of same sizes, and two integer type scalar
+              quantities x and y. This method will return a double-type 2D array-reference. Inside
+             the method, the calculation outlined below must be made considering a and b to be
+           two matrices, and the result must be assigned to a new 2D array (the 3rd matrix).
+          Once done, the new 2D array reference needs to be returned.
+               result = a/x + b*y, where result is a 2D array, and a, b and result represent 3
+             matrices (2D arrays) of same dimensions.
+            Note:
+               •  When multiplying or dividing a matrix by a scalar quantity, each of the
+                   matrix elements is either multiplied or divided by the scalar quantity.
+               •  When adding or subtracting two matrices, each element of a matrix is either
+                  added to (for addition as the above expression suggests) or subtracted from
+                      (for subtraction) the corresponding element of the other matrix.
+
+
+
+
+
+ES1036 Mock final exam © QMR                                              13 /16
+===== PAGE 14 =====
+     Q43.  [15 Marks] Given the Circle class below, do the following:
+             a.  Create a public class called CircleDemo.
+            b.  Declare a public static Scanner type field and instantiate it.
+             c.  Create a public static method findMax() that will accept a Circle type array
+               reference and return a Circle type object reference that has the highest radius
+               value. Inside this method find the Circle object with the highest radius value and
+               return the reference of this object. Also, keep track of the index of the Circle
+               object that has the highest value, with the aid of the maxIndex field.
+            d.  Create a public static method printAll() that will accept a Circle type array
+               reference and print each of the circle-object information on the screen.
+             e.  Create the driver method and do the following:
+                             i.  ask the user to enter the number of Circle object s/he wants to compare.
+                            ii.  Create an array of Circle type reference variables with the value, the
+                      user just entered in step i.
+                          iii.  Instantiate every Circle type object with any positive radius-value by
+                   prompting the user. You can assume that the user will enter positive non-
+                     zero real numbers only.
+                     iv.  Print each of the Circle object information on the screen by calling the
+                       printAll() method.
+                    v.  After populating the array with all the values, call the findMaxV() method
+                   and receive the reference that corresponds to the Circle type object with
+                      the maximum radius value.
+                     vi. Now with the aid of that returned value received in step iv, and the
+                       toString() method print the radius and area values of the Circle Object that
+                    has the highest radius.
+     Sample output:
+     How many circle object do you want to compare: 4
+       Enter radius 1: 1.54
+       Enter radius 2: 2.675
+       Enter radius 3: 3.8
+       Enter radius 4: 2
+
+       Circle-array information:
+        c[0]: Radius: 1.54 cm; Area: 7.45 cm-square
+        c[1]: Radius: 2.68 cm; Area: 22.48 cm-square
+        c[2]: Radius: 3.80 cm; Area: 45.36 cm-square
+        c[3]: Radius: 2.00 cm; Area: 12.57 cm-square
+
+       Information on the max-circle:
+        c[2]: Radius: 3.80 cm; Area: 45.36 cm-square
+
+                Circle
+
+                 -radius: double
+              +maxIndex: int
+
+                +Circle(radius: double)
+                +getRadius(): double
+                +getArea(): double
+                 +toString():String
+
+
+     The given code:
+     package CircleClassInMockExam;
+     import java.util.Scanner;
+
+             public class Circle {
+                private double radius;
+               public static int maxIndex;
+               public Circle(double radius) {
+                    this.radius = radius;
+             }
+               public double getRadius(){
+
+
+ES1036 Mock final exam © QMR                                              14 /16
+===== PAGE 15 =====
+                  return radius;
+             }
+               public double getArea() {
+                  return radius * radius * Math.PI;
+             }
+               public String toString(){
+                  return String.format("Radius: %.2f cm; Area: %.2f cm-square", radius,
+             getArea());
+             }
+           }
+
+
+
+
+
+ES1036 Mock final exam © QMR                                              15 /16
+===== PAGE 16 =====
+     Q44.  [10 Marks] Given the following Main class and GeometricObject abstract class,
+             create a new class named Hexagon that extends the abstract
+              class GeometricObject.
+
+    You must also override the .toString() method in your Hexagon class so that when the
+     main method is executed, the code produces the results for the area, perimeter and colour
+      values. The numerical results need to be printed with 2 decimal places.
+
+      Hints:
+      1. In the Object class the header of the toString() method is: public String toString();
+      2. For a hexagon: area = 1/2*5.196*side2 and perimeter = 6*side
+
+     Given code:
+
+      public class MyClass {
+        public static void main(String args[]) {
+        Hexagon h = new Hexagon(3.2, "red");
+           System.out.println(h.toString());
+       }
+     }
+
+      abstract class GeometricObject {
+       double side;
+        String colour;
+
+       GeometricObject(double a, String c) {
+           side = a; colour = c;
+       }
+
+         abstract double area();
+         abstract double perimeter();
+         abstract String getColour();
+     }
+
+
+
+
+
+ES1036 Mock final exam © QMR                                              16 /16

@@ -1,0 +1,248 @@
+
+===== PAGE 1 =====
+ES1036a Programming Fundamentals for Engineers
+Practice: Writing Your Own Classes
+
+Problem 1: TransitCard
+
+Write a class TransitCard for a bus card that pays fares and keeps count of the rides taken.
+
+                     TransitCard
+
+  - cardId : String
+  - balance : double
+  - rides : int
+
+  + TransitCard(id : String, startBalance : double)
+  + getBalance() : double
+  + getRides() : int
+  + tap(fare : double) : boolean
+  + reload(amount : double) : void
+  + ridesLeft(fare : double) : int
+
+Fields: cardId is the card's number; balance is the money on the card, in dollars; rides is how many rides have been paid with this card.
+
+   1. Constructor: sets cardId to id and balance to startBalance. A new card has not been used for any ride yet.
+   2. Accessors: getBalance and getRides return the balance and the number of rides.
+   3. tap: pays one ride at this fare, but only if the card has enough money for it. Returns true if the ride was paid, and false otherwise.
+   4. reload: adds amount to the card. A card can never hold more than $200: if the reload would take it past $200, nothing is added.
+   5. ridesLeft: returns how many complete rides at this fare the current balance can pay for.
+
+Test program (PracticeTest.java):                                                                                         Expected output:
+
+ public class PracticeTest {                                                                                                  true
+     public static void main(String[] args) {                                                                                 true
+         TransitCard c = new TransitCard("C-118", 10.00);                                                                     Balance: $3.40, rides: 2
+         System.out.println(c.tap(3.30));                                                                                     Rides left: 1
+         System.out.println(c.tap(3.30));                                                                                     true
+         System.out.printf("Balance: $%.2f, rides: %d%n", c.getBalance(), c.getRides());                                      false
+         System.out.println("Rides left: " + c.ridesLeft(3.30));                                                              Balance: $50.10, rides: 3
+         System.out.println(c.tap(3.30));                                                                                     Rides left: 15
+         System.out.println(c.tap(3.30));
+         c.reload(250.00);
+         c.reload(50.00);
+         System.out.printf("Balance: $%.2f, rides: %d%n", c.getBalance(), c.getRides());
+         System.out.println("Rides left: " + c.ridesLeft(3.30));
+     }
+ }
+===== PAGE 2 =====
+Problem 2: ParkingMeter
+
+Write a class ParkingMeter for a meter that sells parking time with quarters.
+
+                ParkingMeter
+
+  - location : String
+  - minutesLeft : int
+  - maxMinutes : int
+
+  + ParkingMeter(place : String, limit : int)
+  + getLocation() : String
+  + getMinutesLeft() : int
+  + addCoins(quarters : int) : void
+  + passTime(minutes : int) : void
+  + isExpired() : boolean
+
+Fields: location is the street; minutesLeft is the parking time left on the meter; maxMinutes is the most time the meter can hold.
+
+   1. Constructor: sets location to place and maxMinutes to limit. A new meter has no time on it.
+   2. Accessors: getLocation and getMinutesLeft return the location and the time left.
+   3. addCoins: each quarter buys 6 minutes. The meter never holds more than its limit: minutes that would go past the limit are lost.
+   4. passTime: minutes minutes go by. The time left can never be less than 0.
+   5. isExpired: returns true if there is no time left, and false otherwise.
+
+Test program (PracticeTest.java):                                                                                  Expected output:
+
+ public class PracticeTest {                                                                                           Richmond St expired: true
+     public static void main(String[] args) {                                                                          Minutes left: 30
+         ParkingMeter m = new ParkingMeter("Richmond St", 120);                                                        Minutes left: 10, expired: false
+         System.out.println(m.getLocation() + " expired: " + m.isExpired());                                           Minutes left: 0, expired: true
+         m.addCoins(5);                                                                                                Minutes left: 120
+         System.out.println("Minutes left: " + m.getMinutesLeft());
+         m.passTime(20);
+         System.out.println("Minutes left: " + m.getMinutesLeft() + ", expired: " + m.isExpired());
+         m.passTime(15);
+         System.out.println("Minutes left: " + m.getMinutesLeft() + ", expired: " + m.isExpired());
+         m.addCoins(25);
+         System.out.println("Minutes left: " + m.getMinutesLeft());
+     }
+ }
+===== PAGE 3 =====
+Problem 3: Warehouse
+
+Write a class Warehouse that keeps how many units are in each storage bin.
+
+                    Warehouse
+
+  - name : String
+  - stock : int[]
+
+  + Warehouse(warehouseName : String, binStock : int[])
+  + getName() : String
+  + removeUnits(bin : int, units : int) : boolean
+  + getTotalUnits() : int
+  + countEmptyBins() : int
+
+Fields: name is the warehouse's name; stock holds the number of units in each bin (position 0 is bin 0). A bin can hold 0 units.
+
+   1. Constructor: sets name to warehouseName and stock to binStock.
+   2. Accessor: getName returns the name.
+   3. removeUnits: takes units units out of bin, but only if that bin has enough of them. Returns true if the units were removed, and false otherwise. Assume bin is valid.
+   4. getTotalUnits: returns the number of units in the whole warehouse.
+   5. countEmptyBins: returns how many bins are empty.
+
+The class must work for any number of bins.
+
+Test program (PracticeTest.java):                                                                                       Expected output:
+
+ public class PracticeTest {                                                                                                North: 54 units, 2 empty bins
+     public static void main(String[] args) {                                                                               true
+         int[] bins = {12, 0, 7, 30, 0, 5};                                                                                 false
+         Warehouse w = new Warehouse("North", bins);                                                                        North: 47 units, 3 empty bins
+         System.out.println(w.getName() + ": " + w.getTotalUnits() + " units, " + w.countEmptyBins() + " empty bins");
+         System.out.println(w.removeUnits(2, 7));
+         System.out.println(w.removeUnits(5, 6));
+         System.out.println(w.getName() + ": " + w.getTotalUnits() + " units, " + w.countEmptyBins() + " empty bins");
+     }
+ }
+===== PAGE 4 =====
+Problem 4: Elevator
+
+Write a class Elevator for an elevator that moves between floors and carries passengers.
+
+                   Elevator
+
+  - floor : int
+  - topFloor : int
+  - passengers : int
+  - capacity : int
+
+  + Elevator(floors : int, maxPeople : int)
+  + getFloor() : int
+  + getPassengers() : int
+  + goTo(target : int) : int
+  + board(people : int) : int
+  + leave(people : int) : void
+
+Fields: floor is the floor the elevator is at; topFloor is the highest floor of the building (the floors are numbered from 1); passengers is how many people are inside; capacity is
+the most people it can carry.
+
+   1. Constructor: sets topFloor to floors and capacity to maxPeople. A new elevator waits empty on floor 1.
+   2. Accessors: getFloor and getPassengers return the current floor and the number of people inside.
+   3. goTo: moves the elevator to target, but only if that floor exists in this building. Returns how many floors the elevator travelled, up or down (0 if it did not move).
+   4. board: people people try to get on. As many as there is room for get on; the others wait. Returns how many people could not get on.
+   5. leave: people people get off, but only if that many are inside. Otherwise nothing changes.
+
+Test program (PracticeTest.java):                                                                                                   Expected output:
+
+ public class PracticeTest {                                                                                                             Travelled: 6
+     public static void main(String[] args) {                                                                                            Travelled: 0
+         Elevator e = new Elevator(10, 8);                                                                                               Travelled: 4
+         System.out.println("Travelled: " + e.goTo(7));                                                                                  Floor 3
+         System.out.println("Travelled: " + e.goTo(12));                                                                                 Left behind: 0
+         System.out.println("Travelled: " + e.goTo(3));                                                                                  Left behind: 3
+         System.out.println("Floor " + e.getFloor());                                                                                    On board: 8
+         System.out.println("Left behind: " + e.board(5));                                                                               On board: 6
+         System.out.println("Left behind: " + e.board(6));
+         e.leave(10);
+         System.out.println("On board: " + e.getPassengers());
+         e.leave(2);
+         System.out.println("On board: " + e.getPassengers());
+     }
+ }
+===== PAGE 5 =====
+Problem 5: ExamResults
+
+Write a class ExamResults that keeps the exam marks of a class and can curve them.
+
+                     ExamResults
+
+  - course : String
+  - marks : int[]
+
+  + ExamResults(courseCode : String, studentMarks : int[])
+  + getCourse() : String
+  + indexOfHighest() : int
+  + countInRange(low : int, high : int) : int
+  + curve(bonus : int) : void
+
+Fields: course is the course code; marks holds each student's mark, 0 to 100 (position 0 is the first student).
+
+   1. Constructor: sets course to courseCode and marks to studentMarks.
+   2. Accessor: getCourse returns the course code.
+   3. indexOfHighest: returns the position of the highest mark. If several students share the highest mark, returns the first of them.
+   4. countInRange: returns how many marks are from low to high, both included.
+   5. curve: adds bonus to every mark, but no mark may end up above 100.
+
+The class must work for any number of students (at least one). Think about it: the test program prints marks[...] from its own list after curve, and sees the curved mark. Why?
+
+Test program (PracticeTest.java):                                                                                           Expected output:
+
+ public class PracticeTest {                                                                                                    ES1036 top student: 3
+     public static void main(String[] args) {                                                                                   50 to 79: 3
+         int[] marks = {67, 88, 45, 91, 73, 91, 52};                                                                            Top student: 3 with 100
+         ExamResults r = new ExamResults("ES1036", marks);                                                                      50 to 79: 3
+         System.out.println(r.getCourse() + " top student: " + r.indexOfHighest());                                             80 to 100: 4
+         System.out.println("50 to 79: " + r.countInRange(50, 79));
+         r.curve(10);
+         System.out.println("Top student: " + r.indexOfHighest() + " with " + marks[r.indexOfHighest()]);
+         System.out.println("50 to 79: " + r.countInRange(50, 79));
+         System.out.println("80 to 100: " + r.countInRange(80, 100));
+     }
+ }
+===== PAGE 6 =====
+Problem 6: Playlist
+
+Write a class Playlist that keeps two lists that go together: the title and the length of each song.
+
+                              Playlist
+
+  - titles : String[]
+  - seconds : int[]
+
+  + Playlist(songTitles : String[], songSeconds : int[])
+  + getLongestTitle() : String
+  + formatTotal() : String
+  + songsThatFit(limitSeconds : int) : int
+
+Fields: titles[i] is the title of song i and seconds[i] is its length in seconds. Both lists have the same number of songs, at least one.
+
+   1. Constructor: sets titles to songTitles and seconds to songSeconds.
+   2. getLongestTitle: returns the title of the longest song (the first one if there is a tie).
+   3. formatTotal: returns the total length of the playlist as minutes and seconds, written m:ss. For example, 905 seconds is "15:05" and 3600 seconds is "60:00".
+   4. songsThatFit: the songs are played in order from the first one. Returns how many complete songs can be played within limitSeconds.
+
+Test program (PracticeTest.java):                                                                                                 Expected output:
+
+ public class PracticeTest {                                                                                                           Total: 15:05
+     public static void main(String[] args) {                                                                                          Longest: Echoes
+         String[] titles = {"Intro", "Skyline", "Rain", "Echoes", "Outro"};                                                            Fit in 10 min: 3
+         int[] secs = {65, 241, 198, 305, 96};                                                                                         Fit in 1 min: 0
+         Playlist p = new Playlist(titles, secs);                                                                                      Fit in 1 hour: 5
+         System.out.println("Total: " + p.formatTotal());
+         System.out.println("Longest: " + p.getLongestTitle());
+         System.out.println("Fit in 10 min: " + p.songsThatFit(600));
+         System.out.println("Fit in 1 min: " + p.songsThatFit(60));
+         System.out.println("Fit in 1 hour: " + p.songsThatFit(3600));
+     }
+ }

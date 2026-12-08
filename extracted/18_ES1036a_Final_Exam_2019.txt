@@ -1,0 +1,597 @@
+
+===== PAGE 1 =====
+                      WESTERN UNIVERSITY
+                     FACULTY OF ENGINEERING
+         DEPARTMENT OF ELECTRICAL & COMPUTER ENGINEERING
+
+               ES1036a – Programming Fundamentals for Engineers
+
+                            FINAL EXAMINATION
+
+             Sunday, December 8, 2019, Location: AH 201 and AH Stage
+                      Time: 3 hours (7:00pm-10:00pm)
+
+
+ Student Name:
+
+ Student Number:
+
+
+            INSTRUCTIONS: Important - Please read this section first!
+
+1. This is a closed book examination.
+2. The complete exam book consists of sixteen (16) pages and twenty (20) questions.
+3.  All work MUST be contained in the exam book.
+4. Please use the space provided beneath each question for you answer.
+5. Programmable calculators, all types of cell phones and other personal communication devices
+   are not allowed in the exam hall.
+6. No textbook or notes are allowed.
+7. Write you name at the top of each page of this exam book.
+8. Answer all questions. Read each question carefully and ration your time accordingly.
+
+    "University   policy   states   that   cheating,   including       Q1       /2
+     plagiarism, on an examination is a scholastic offence. The       Q2       /2
+    commission of a scholastic offence is attended by academic       Q3       /2
+    penalties which might include expulsion from the program.       Q4       /2
+       If you are caught cheating, there will be no second warning".       Q5       /2
+
+                                                    Q6       /2
+
+                                                    Q7       /2
+
+                                                    Q8       /2
+
+                                                    Q9       /2
+
+                                                       Q10      /2
+
+                                                       Q11      /4
+
+                                                       Q12      /4
+
+                                                       Q13      /4
+
+                                                       Q14      /4
+
+                                                       Q15      /4
+
+                                                       Q16      /10
+
+                                                       Q17      /10
+
+                                                       Q18      /10
+
+                                                       Q19      /15
+
+                                                       Q20      /15
+
+                                                                                     Total:
+===== PAGE 2 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Part 1: Given the following Java code segments, write their execution outputs beneath each code.
+Note that, the given codes in this Part has no syntax errors and can be used as a guide to remember the
+syntax of Java statements to answer questions in Part2.
+
+Q1.  (2 marks)
+
+     public class IntArray {
+         public static void main(String[] args) {
+             int[] x = new int[3];
+             System.out.println("x[0] is " + x[0]);
+         }
+     }
+
+
+
+
+
+Q2.  (2 marks)
+
+     public class WhileLoop {
+         public static void main(String[] args) {
+             System.out.println(xMethod(6301));
+         }
+         public static int xMethod(int number) {
+             int result = 0;
+             while (number != 0) {
+                 int remainder = number % 10;
+                 result = result * 10 + remainder;
+                 number = number / 10;
+             }
+             return result;
+         }
+     }
+
+
+
+
+
+Q3.  (2 marks)
+
+     public class IfStatement {
+         public static void main(String[] args) {
+             int temp = 40;
+             if(temp == 30 && temp/0 == 4) {
+                 System.out.println(1);
+             }
+             else {
+                 System.out.println(2);
+             }
+         }
+     }
+
+
+
+
+
+                                             2/17
+===== PAGE 3 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Q4.  (2 marks)
+
+     public class Equals {
+         public static void main(String[] args) {
+             String s1 = "ES1036a";
+             String s2 = "ES1036a";
+             System.out.println(s1.equals(s2));
+             System.out.println(s1 == s2);
+         }
+     }
+
+
+
+
+
+Q5.  (2 marks)
+
+     public class Array {
+         public static void main(String[] args) {
+             int[] x = { 1, 2, 3, 4 };
+             int[] y = x;
+
+             x = new int[2];
+
+             for (int i = 0; i < x.length; i++)
+                 System.out.print(y[i] + " ");
+         }
+     }
+
+
+
+
+
+Q6.  (2 marks)
+
+     public class Calculator {
+         private int num = 100;
+         public void calc(int num)  {
+             this.num = num * 10;
+         }
+         public void printNum() {
+             System.out.println(num);
+         }
+
+         public static void main(String[] args) {
+             Calculator obj = new Calculator();
+             obj.calc(2);
+             obj.printNum();
+         }
+     }
+
+
+
+
+
+                                             3/17
+===== PAGE 4 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Q7.  (2 marks)
+
+     public class WhoAmI {
+         public static void method1() {
+             System.out.println("I am method 1.");
+         }
+         public static void method2() {
+             method1();
+             System.out.println("I am method 2.");
+         }
+         public static void method3() {
+             method2();
+             System.out.println("I am method 3.");
+             method1();
+         }
+         public static void main(String[] args) {
+             method1();
+             method3();
+         }
+     }
+
+
+
+
+
+Q8.  (2 marks)
+
+     public class Base {
+         public void Print() {
+             System.out.println("Base");
+         }
+     }
+     public class Derived extends Base {
+         public void Print() {
+             System.out.println("Derived");
+         }
+
+     public class Main {
+         public static void DoPrint( Base o ) {
+             o.Print();
+         }
+         public static void main(String[] args) {
+             Base x = new Base();
+             Base y = new Derived();
+             Derived z = new Derived();
+             DoPrint(x);
+             DoPrint(y);
+             DoPrint(z);
+         }
+     }
+
+
+
+
+
+                                             4/17
+===== PAGE 5 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Q9.  (2 marks)
+
+     public class First {
+         public First() {  System.out.println("I am first"); }
+     }
+
+     public class Second extends First{
+         public Second()  {  System.out.println("I am second"); }
+     }
+
+     public class Third extends Second {
+         public Third()   {  System.out.println("I am third"); }
+     }
+
+     public class MainClass {
+         public static void main(String[] args) {
+             Third c = new Third();
+         }
+     }
+
+
+
+
+
+Q10. (2 marks)
+
+     package Q10;
+     public class First {
+         int i = 100;
+
+         public First(int j) {
+             System.out.println(i);
+             this.i = j * 10;
+         }
+     }
+
+     public class Second extends First {
+         public Second(int j) {
+             super(j);
+             System.out.println(i);
+             this.i = j * 20;
+         }
+     }
+
+     public class MainClass {
+         public static void main(String[] args) {
+             Second n = new Second(20);
+             System.out.println(n.i);
+         }
+     }
+
+
+
+
+
+                                             5/17
+===== PAGE 6 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Part 2:
+Q11. (4 marks) Using the below code skeleton, write a program that asks the user to enter the name of his
+     or her favorite city. Use a String variable to store the input. The program should display the
+     following:
+             a.  The number of characters in the city name
+            b. The name of the city in all uppercase letters
+             c.  The name of the city in all lowercase letters
+            d. The first character in the name of the city.
+
+     import java.util.Scanner;
+     public class StringManipulator {
+         public static void main(String[] args) {
+             String city;   // To hold user input
+
+             // Create a Scanner object for keyboard input.
+             Scanner keyboard = new Scanner(System.in);
+
+
+
+
+
+         }
+     }
+
+Q12. (4 marks) Write a Java method, named isSorted, that takes an integer array as a parameter and
+      returns true if the array is sorted, in an ascending order, or false otherwise.
+
+
+
+
+
+                                             6/17
+===== PAGE 7 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Q13. (4 marks) Re-write the following method using switch statement instead of if-else-if statement:
+
+    public char getLetterGrade(double score) {
+        char grade;
+
+        if (score < 60) {
+            grade = 'F';
+        }
+        else {
+            if (score < 70) {
+                grade = 'D';
+            }
+            else {
+                if (score < 80) {
+                    grade = 'C';
+                }
+                else {
+                    if (score < 90) {
+                        grade = 'B';
+                    }
+                    else {
+                        grade = 'A';
+                    }
+                }
+            }
+        }
+        return grade;
+    }
+
+
+
+
+
+                                             7/17
+===== PAGE 8 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Q14. (4 marks) Write a Java method that takes a person’s weight and height, as two double parameters,
+      calculates, and displays a person’s body mass index (BMI). The BMI is used to determine whether a
+     person is overweight or underweight for his or her height. The BMI is calculated using the formula:
+
+    BMI = weight * 703/height2
+
+     where weight is measured in pounds and height is in inches. The method should display the BMI
+     and a message indicating whether the person has optimal weight, is underweight, or is overweight. A
+      person’s weight is optimal if his or her BMI is between 18.5 and 25. If the BMI is less than 18.5, the
+     person is underweight. If the BMI value is greater than 25, the person is overweight.
+
+
+
+
+
+Q15. (4 marks) Using do-while loop, write a Java method that asks the user to enter two numbers. The
+     numbers should be added, and the sum is displayed. The user should be asked to enter “yes” if
+     he/she wishes to perform the operation again. If so, the loop should repeat, otherwise it should
+      terminate.
+
+
+
+
+
+                                             8/17
+===== PAGE 9 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Q16. (10 marks) Consider the following UML class diagram. Write a
+     Java class for this diagram such that:
+        a.  The constructor should accept the car’s year model and make
+          as arguments. These values should be assigned to the object’s
+         yearModel and make fields. The constructor should also assign
+        0 to the speed field.
+       b.  Accessor. The appropriate accessor methods get the values
+          stored in an object’s yearModel, make, and speed fields.
+        c.  The accelerate method should add 5 to the speed field each
+         time it is called.
+       d. The brake method should subtract 5 from the speed field each
+         time it is called.
+
+
+
+
+
+                                             9/17
+===== PAGE 10 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Q17. (10 marks) You are given a text file named “courses.txt”. This file has 50 lines, each line is
+      consisting of a course number followed by a course title. A sample data of this file is shown below.
+      (notice the white spaces between the words).
+
+            ES1036a Programming Fundamentals
+            SE2203b Software Design
+            SE3352a Software Requirements and Analysis
+
+     Consider this UML class diagram, write a Java class to represent this
+     diagram, then in another class write a main program that define an
+      array, of size 50, of type course. The program should open and read the
+       file contents, so that for each line in the file, a new object course will be created and initialized by
+      the courses number and title and then is saved in the array. This program should also scan the entire
+      array to print out its elements (each element in a separate line). The following is a sample line of the
+      output. Assume that the required Java libraries are already imported.
+
+                     ES1036a: Programming Fundamentals
+
+
+
+
+
+                                            10/17
+===== PAGE 11 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Q18. (10 marks) Consider this UML diagram,
+     write three Java classes to represent this
+     diagram (no need to write a main
+     program).
+    The sameAge() method returns true if
+      the current age value is equal to the
+     given one, or false otherwise. The
+    isOlder() method returns true if the
+      current age value is greater than the given one, or
+      false otherwise. The isYounger() method returns
+      true of the current age value is less than the given
+     age value, or false otherwise.
+
+
+
+
+
+                                            11/17
+===== PAGE 12 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Q19. (15 marks) Consider
+      this UML class
+     diagram, write four Java
+      classes to represent this
+     diagram. Then write one
+    more class named
+    Canvas to represent the
+     main program. This
+     program needs to define
+     an array of type Shape,
+     having three elements,
+      initializes the first
+     element in the array by
+     an object of type Circle,
+      the second element by
+     an object of type Triangle and the last element by an object of type Square. This program should also
+     scan the entire array and print out the value of each element in a separate line. If we assume that the
+      radius of the circle object is 3, the base and the height of the triangle object are 6 and 4, and the
+     width of the square object is 5, then the toString() methods of the subclasses need to be
+     implemented so that the output of the main program should be as follows.
+
+                             I am a circle of area: 28.27
+                             I am a triangle of area: 12.00
+                             I am a square of area: 25.00
+
+     Note: the area of a circle is ×radius×radius, the area of a triangle is 0.5×base×height, and the area
+     of a square is width×width. You may use Math.PI constant to represent the value of .
+
+
+
+
+
+                                            12/17
+===== PAGE 13 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+
+
+
+                                            13/17
+===== PAGE 14 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+Q20. (15 marks) Consider this UML class
+     diagram, write two Java classes to
+      represent this diagram. Then write one
+    more class named Blogger to
+      represent the main program. The
+    setPost() method is used to assign
+      the values of the title and the body of
+      the post. Each post can have up to 100
+     comments. The numberOfComments
+      field maintains the actual number of
+      post’s comments. The constructor of
+     Post class should initialize all fields in
+      this class. The Blogger class should
+      create one object of type Post, and two
+      objects of type comments to be added into the comment array. Use the following data to populate the
+      Post’s object:
+
+                                title: "ES1036a"
+                     body: "Final exam is held on Dec 8, 2019"
+                   comment1:
+                                    date: "Dec 8, 2019-7:00PM"
+                                   statement: "The exam has 20 questions"
+                   comment2:
+                                    date: "Dec 8, 2019-7:40PM"
+                                   statement: "The review sessions were very useful"
+
+     The Blogger class should then print out the value of this Post’s object. The toString() methods of
+      the Post and Comment classes need to be implemented so that the output of this print should be as
+      follows.
+
+               Post title: ES1036a
+               Post Body: Final exam is held on Dec 8, 2019
+               Post Comments:
+                   Dec 8, 2019-7:00PM: The exam has 20 questions
+                   Dec 8, 2019-7:40PM: The review sessions were very useful
+
+
+
+
+
+                                            14/17
+===== PAGE 15 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+
+
+
+                                            15/17
+===== PAGE 16 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+
+
+
+                                            16/17
+===== PAGE 17 =====
+ES1036a – Final Examination, Fall-2019         Student name: _____________________________
+
+
+
+
+
+                                            17/17
